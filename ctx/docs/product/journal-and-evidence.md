@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/product/journal-and-evidence.md`
 - Template Version: `20260910`
-- Changed: `20260911`
+- Changed: `20261211`
 
 ## Purpose
 
@@ -10,11 +10,11 @@ Define Journal/Events as the public evidence stream of the Wired Geese model and
 
 `software-estate.md` is the canonical repository inventory and defines its non-commercial evidence limits. Repository evidence is a factual current-practice input to this model; it is never a substitute for a claim-specific Event or external/commercial evidence.
 
-The Journal documents the attempt to build useful software and an economically sustainable software-making practice. It does not announce success before evidence exists, or turn observations from Alex's own practice into universal advice about how every team should use AI agents.
+The Journal documents practical research, working systems, and the attempt to sustain the activity economically. It does not announce success before evidence exists, or turn observations from Alex's own practice into universal advice about how every team should use AI agents.
 
 ## Journal As A First-Class Surface
 
-Journal is one of the site's primary strategic surfaces because it makes development and commercial learning observable over time. It must be intentionally discoverable from primary navigation or an equivalently prominent persistent surface, Home recent activity, relevant system and offer pages, and contextual links.
+Journal makes research, development and commercial learning observable over time. It must be intentionally discoverable; its presentation and navigation are later design decisions governed by `website.md`.
 
 Journal is not merely:
 
@@ -135,22 +135,18 @@ This evidence category applies to current development unless a system is explici
 
 The accepted current baseline is limited:
 
-- Alex applies human-directed development with AI agents across the current own software estate defined in `overview.md`, including wiredgeese.com itself, unless a particular system is explicitly documented otherwise.
+- Alex applies human-directed development with AI agents across the current own software estate recorded in `software-estate.md`, including wiredgeese.com itself, unless a particular system is explicitly documented otherwise.
 - Alex uses software developed along the Alarisa direction and PDE capabilities in his own digital life.
-- Selected capabilities have been installed for close or experimental users.
+- Prior product context reports installations of selected capabilities for close or experimental users; their scope, dates, and independent supporting evidence require verification before presenting them as current external-use facts.
 - Current TeqFW, PDE, Alarisa-related, TeqCMS, package, infrastructure, and site work provides working evidence that TeqFW, ADSM, and AI-agent participation are exercised in real development. wiredgeese.com is part of this evidence because its maintained context and software are developed through the model it describes.
 - The ADSM book is published through Leanpub in Russian and English; the browser book exists in print.
-- Older engineering work provides real evidence of long-term system responsibility. Santegra is a substantial Magento-based commerce system with integrations, MLM/distributor management, balances, points, and recurring bonus calculations; it was developed over roughly two years, has operated in production since 2018, and remains supported.
+- Older engineering work provides real evidence of long-term system responsibility. Santegra is a substantial Magento-based commerce system with integrations, MLM/distributor management, balances, points, and recurring bonus calculations; it was developed over roughly two years, has operated in production since 2018; the earlier context reported continued support, but current support status needs verification.
 
-These facts establish current practice and bounded internal engineering evidence. They do not establish a universal agent-development methodology, autonomous development, superior productivity or quality, broad external demand for PDE, repeatable MCP integration delivery, mature support, production-grade security, successful external cognitive-context transfer, external usability across the estate, recurring product value, or economic sustainability. Those claims require their own external, commercial, comparative, or longitudinal evidence.
+The documented sources and owner reports support only their respective bounded claims; reported external installations and current Santegra support require verification. They do not establish a universal agent-development methodology, autonomous development, superior productivity or quality, broad external demand for PDE, repeatable MCP integration delivery, mature support, production-grade security, successful external cognitive-context transfer, external usability across the estate, recurring product value, or economic sustainability. Those claims require their own external, commercial, comparative, or longitudinal evidence.
 
-## Commercial Evidence Ladder
+## Commercial Evidence
 
-Commercial development should seek stronger evidence in this approximate order without treating it as a guaranteed funnel:
-
-`working system -> external use -> paid use -> repeat delivery -> reuse -> measurable customer result -> recurring use -> recurring revenue`
-
-Each step answers a different uncertainty. Skipping a public claim ahead of the evidence is prohibited. A paid setup shows willingness to pay for that setup; it does not prove retention. Reuse shows technical or delivery leverage; it does not prove a standalone product. Recurring use suggests continuing value; it does not justify subscription until payer behavior and delivery economics also support it.
+Evidence for an offer can arise in different orders and must match the specific claim; no fixed sequence is required. A working system, external use, payment, repeated delivery, reuse, a measured outcome, recurring use and recurring payment each answer different questions. Unsupported claims are prohibited. A paid setup shows willingness to pay for that setup; it does not prove retention. Reuse shows technical or delivery leverage; it does not prove a standalone product. Recurring use suggests continuing value; it does not justify subscription until payer behavior and delivery economics also support it.
 
 ## Wired Geese Proof Responsibilities
 
@@ -166,7 +162,7 @@ The evidence stream should gradually test both engineering viability and economi
 - continuing value can eventually support recurring revenue;
 - the overall practice can become economically sustainable.
 
-Alarisa is a major engineering proof direction inside this broader test. wiredgeese.com is the surface that makes both the engineering and economic hypotheses visible. Neither is presently proven complete.
+Alarisa is one experimental direction inside this broader test. wiredgeese.com is the surface that makes both the engineering and economic hypotheses visible. Neither is presently proven complete.
 
 ## Disclosure And Trust Boundaries
 
@@ -190,10 +186,10 @@ The site must distinguish Alex's technology and decisions from third-party platf
 
 ## Distribution Responsibilities
 
-- **Home** shows recent meaningful activity with enough context to expose current work and route into the Journal.
+- **Public entry points** can surface meaningful activity with enough context to expose current work and lead to the Journal.
 - **Journal index** makes recent events, ongoing threads, statuses, and relevant categories discoverable without requiring a chronological trawl.
 - **System, product, and offer pages** link to events that support their specific current claims.
-- **Alarisa** links to its active proof threads, including failures and open questions.
+- **Project descriptions** can link to their relevant threads, including failures and open questions.
 - **How the work is made** links to events that show accountable human decisions and real agent participation.
 - **Historical surfaces** retain useful context but do not displace recent evidence from first-time attention.
 
@@ -208,4 +204,4 @@ Exact public labels, URLs, feeds, categories, metadata, visual timelines, and ev
 - Which measures can be collected ethically and consistently enough to support product and economic claims?
 - When does the evidence volume justify filters, thread pages, or a dedicated visual timeline?
 
-These questions do not weaken the first-class requirement: current activity and accumulating evidence must remain prominent even before the final presentation model is selected. Prominence requires direct discovery and meaningful selection, not a publishing quota or equal implementation effort with current commercial conversion.
+These questions do not weaken the first-class requirement: current activity and accumulating evidence remain discoverable without a publishing quota or fixed presentation model.

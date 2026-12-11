@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/architecture/constraints.md`
 - Template Version: `20260605`
-- Changed: `20260911`
+- Changed: `20261211`
 
 ## Purpose
 
@@ -52,7 +52,7 @@ Architecture must preserve these product-authorized distinctions without becomin
 - Telegram Desk may support paid early deployment and product validation, but is not assumed to be a mature offer or permanent cash engine.
 - Books are available knowledge products whose purchase paths and evidence meaning differ from software and engineering delivery.
 
-No current system, offer, or strategic emphasis may be promoted beyond the status in `../product/product-system.md` and its applicable offer authority.
+No current system, offer, or strategic emphasis may be promoted beyond the status in `../product/projects.md` and its applicable offer authority.
 
 ## Anti-Reduction Constraints
 

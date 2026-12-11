@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/architecture/structure.md`
 - Template Version: `20260605`
-- Changed: `20260924`
+- Changed: `20261211`
 
 ## Purpose
 
@@ -40,7 +40,7 @@ The persistent public shell must be capable of making these semantic destination
 - how the work is made;
 - a distinct commercial action.
 
-About and accountable-maker evidence, books, durable knowledge, projects, and history must also remain intentionally reachable. Direct discovery does not require equal navigation weight, one header link per meaning, or permanent English labels. The composition may change with evidence and viewport while preserving the visitor jobs defined by `../product/information-architecture.md`.
+About and accountable-maker evidence, books, durable knowledge, projects, and history must also remain intentionally reachable. Direct discovery does not require equal navigation weight, one header link per meaning, or permanent English labels. The composition may change with evidence and viewport while preserving the visitor jobs defined by `../product/website.md`.
 
 The architecture does not mandate `Products / How it works / Alarisa` as a permanent navigation model. Alarisa must be prominent as current proof and direction, but a current-work destination may expose it without a dedicated top-level item. A current offer must be reachable without a generic product catalogue, and Journal must not depend only on footer or archive discovery.
 

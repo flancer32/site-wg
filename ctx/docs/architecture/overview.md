@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/architecture/overview.md`
 - Template Version: `20260605`
-- Changed: `20260923`
+- Changed: `20261211`
 
 ## Purpose
 
@@ -38,15 +38,21 @@ The public system must support direct discovery of current commercial entries, c
 
 Architecture consumes rather than restates the product model:
 
-- `../product/overview.md` authoritatively defines site identity, foundation, and the three site jobs;
-- `../product/practitioner-positioning.md` authoritatively defines the practitioner-first position, feedback loop, and ADSM/TeqFW epistemic boundaries;
-- `../product/product-system.md` authoritatively defines object kinds and current status;
-- `../product/commercial-strategy.md` authoritatively defines the new-product commercial direction;
-- `../product/commercial-positioning.md` authoritatively defines the canonical proposition, fit, engineering decision authority, pricing mechanism, and exclusions;
-- `../product/journal-and-evidence.md` authoritatively defines evidence meaning and Journal semantics;
-- `../product/information-architecture.md` authoritatively defines semantic hierarchy and visitor jobs;
-- `../product/home-page-composition.md` authoritatively defines Home attention and content responsibilities;
-- `../product/transferable-development.md` authoritatively defines its bounded continuation capability.
+- `../product/overview.md` defines site identity and the product authority map;
+- `../product/identity.md`, `../product/research.md`, and `../product/practice.md` define identity, research, and practice;
+- `../product/projects.md` and `../product/software-estate.md` define project roles and repository evidence;
+- `../product/economics.md` defines economic strategy and hypotheses;
+- `../product/journal-and-evidence.md` defines evidence meaning and Journal semantics;
+- `../product/website.md` defines public projection and visitor needs.
+
+The following downstream declarations retain earlier product assumptions and must be reviewed after human acceptance of the reconstructed product context. They are not authority to override product meaning or to accept the new public presentation:
+
+- `decisions.md` fixes new-product construction as the primary commercial capability and Alarisa as major proof; `overview.md` retains Alarisa as the most ambitious proof and the earlier funding priority.
+- `constraints.md` and `structure.md` require Alarisa prominence and an earlier Home attention order; `behavior.md` retains the earlier commercial journeys and Home handoffs.
+- `../code/overview.md` Target-State Rule retains immediate aligned selling and Alarisa as major proof. `../code/web/ssr/pages/home.md`, `work-with-me.md`, and `alarisa.md` specify old new-product positioning and Alarisa prominence; `../code/web/ssr/pages/contact.md` retains the two-line handoff. Other navigation and page contracts require the same review.
+- `../verification/product/evidence.md` E1–E3 and `../verification/product/visitor-paths.md` P1 encode prior assumptions and cannot accept the reconstructed product context. P2 remains applicable to route continuity and preservation, with its documented limits.
+
+This registry identifies conflicts for the next stage; it does not redesign the downstream contracts or waive established route and history obligations.
 
 Architecture defines structural reachability, state separation, runtime boundaries, and durable downstream constraints needed to realize those authorities. It must not fix open product or presentation decisions.
 

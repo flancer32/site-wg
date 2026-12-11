@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/architecture/behavior.md`
 - Template Version: `20260605`
-- Changed: `20260924`
+- Changed: `20261211`
 
 ## Purpose
 
@@ -24,7 +24,7 @@ wiredgeese.com evolves through the product-authorized human-directed agent model
 
 AI agents are normal development participants and may support analysis, inspection, design, implementation, refactoring, testing, verification, documentation, deployment preparation, and explicitly authorized operations. Alex works mainly by directing them, while retaining intent, architecture, constraints, integration, verification, acceptance, and accountability. The flow does not require every task to be delegated, prevent Alex from writing or editing software, or transfer acceptance and accountability away from him.
 
-This is Alex's evolving practice, not a site claim that it is the universally correct way to develop with agents. `../product/practitioner-positioning.md` is authoritative for that epistemic boundary.
+This is Alex's evolving practice, not a site claim that it is the universally correct way to develop with agents. `../product/practice.md` is authoritative for that epistemic boundary.
 
 This is a development-process relationship, not a request-time or production-runtime contract. Agent participation in building and maintaining wiredgeese.com does not imply autonomous agents, agent credentials, agent state, or agent authority inside the deployed public site. Any such runtime capability would require its own upstream purpose, owner, state, trust, and integration decisions.
 
@@ -80,7 +80,7 @@ Historical material is not rewritten into disguised sales content. It remains me
 
 ## Home Behavior
 
-Home follows the attention and handoff authority in `../product/home-page-composition.md`. Its architecture must expose the proposition and commercial path early, then keep current work and recent Journal evidence prominent before long foundation, biography, or historical material.
+The existing Home attention and handoff contract below reflects the previous product model. Its future presentation requires review against `../product/website.md` after human acceptance.
 
 Responsive composition may merge or rearrange visual regions, but it must preserve semantic priority and direct paths to commercial entries, current work, and Journal. The currently leading offer may change; no offer or system is a permanent Home identity solely because it leads now.
 

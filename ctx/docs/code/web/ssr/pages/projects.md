@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/code/web/ssr/pages/projects.md`
 - Template Version: `20260910`
-- Changed: `20261030`
+- Changed: `20261211`
 
 ## Purpose
 
@@ -22,4 +22,4 @@ Current Work includes concise selected evidence and links to `/{locale}/projects
 
 ## Boundaries
 
-The route does not make every working system a product, change a status through Journal publication, create a new product runtime, or add a database, event store, analytics, CRM, payment, provisioning, or customer-data handling. PDE and Telegram Desk are the documented exception: they may be presented as early product deployments under `../../../../product/pde.md`.
+The route does not make every working system a product, change a status through Journal publication, create a new product runtime, or add a database, event store, analytics, CRM, payment, provisioning, or customer-data handling. PDE and Telegram Desk are the documented exception: they may be presented as early product deployments under `../../../../product/projects.md`.

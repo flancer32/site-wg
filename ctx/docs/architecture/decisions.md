@@ -2,13 +2,13 @@
 
 - Path: `ctx/docs/architecture/decisions.md`
 - Template Version: `20260605`
-- Changed: `20260924`
+- Changed: `20261211`
 
 ## Purpose
 
 Record the active durable architecture decisions and make revision or supersession of earlier decisions explicit.
 
-Only the current decision text in this document is normative. A `Revised` or `Supersedes` note identifies historical continuity; superseded wording is not an active alternative.
+Only the current decision text in this document is normative, subject to the product authority and transition noted in [the downstream conflict registry](overview.md#product-translation-boundary): the earlier product assumptions in Decisions 9 and 12 do not govern acceptance of the reconstructed target. A `Revised` or `Supersedes` note identifies historical continuity; superseded wording is not an active alternative.
 
 ## Decision 13: Publish The Journal From Canonical Markdown
 

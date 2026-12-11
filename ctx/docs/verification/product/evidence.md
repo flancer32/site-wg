@@ -2,11 +2,15 @@
 
 - Path: `ctx/docs/verification/product/evidence.md`
 - Template Version: `20260923`
-- Changed: `20260923`
+- Changed: `20261211`
+
+## Applicability During Product Reconstruction
+
+E1–E3 below encode the prior product and commercial model. They may help locate existing public behavior, but must not be used as acceptance criteria for the reconstructed product context until reviewed and revised after human acceptance. In particular, they do not establish a fixed commercial proposition, Alarisa prominence, or complete coverage.
 
 ## E1 — Accountable Practice And Three Site Jobs
 
-Read [product identity](../../product/overview.md), [practitioner position](../../product/practitioner-positioning.md), [architecture behavior](../../architecture/behavior.md), and [code overview](../../code/overview.md). Inspect authored Home, About, working-model, commercial, and Journal entry points in `tmpl/web/{en,ru,es}/`, then render or inspect the corresponding public pages. Confirm that Alex is the accountable maker, AI agents are development participants under his direction, TeqFW and ADSM have their distinct documented roles, and `SELL`, `DEMONSTRATE`, and `DOCUMENT` each remain directly discoverable. Confirm that publication does not imply autonomous agents operate the public runtime or that every task is delegated. Existing semantic tests in `test/integration/` are supporting probes; review the actual copy and links for claims the tests do not cover.
+Read [product identity](../../product/overview.md), [practitioner position](../../product/practice.md), [architecture behavior](../../architecture/behavior.md), and [code overview](../../code/overview.md). Inspect authored Home, About, working-model, commercial, and Journal entry points in `tmpl/web/{en,ru,es}/`, then render or inspect the corresponding public pages. Confirm that Alex is the accountable maker, AI agents are development participants under his direction, TeqFW and ADSM have their distinct documented roles, and `SELL`, `DEMONSTRATE`, and `DOCUMENT` each remain directly discoverable. Confirm that publication does not imply autonomous agents operate the public runtime or that every task is delegated. Existing semantic tests in `test/integration/` are supporting probes; review the actual copy and links for claims the tests do not cover.
 
 **Applicability:** Authored public pages in a maintained locale and a reachable build.
 
@@ -18,7 +22,7 @@ Read [product identity](../../product/overview.md), [practitioner position](../.
 
 ## E2 — Object Kind, Current Status, And Claim-Specific Proof
 
-Read [product system](../../product/product-system.md), [PDE](../../product/pde.md), [software estate](../../product/software-estate.md), [Journal evidence](../../product/journal-and-evidence.md), [architecture state](../../architecture/state.md), and [supervision](../../architecture/supervision.md). For each prominent product, capability, offer, system, and historical project in Home, Current Work, Products, Alarisa, and Journal, record its documented kind/status, the exact public claim, and the evidence supporting that claim. Compare repository links and public inventory to the canonical software-estate list. Check that Alarisa is ongoing proof rather than a completed offer, PDE v1 personal experience and v3 development status are distinguished, and a publication, payment, or repository link is not promoted to stronger validation by inference. Mark claims requiring customer or revenue records `unknown` unless the authorized record is available; do not infer them from site analytics or code.
+Read [projects and PDE](../../product/projects.md), [software estate](../../product/software-estate.md), [Journal evidence](../../product/journal-and-evidence.md), [architecture state](../../architecture/state.md), and [supervision](../../architecture/supervision.md). For each prominent product, capability, offer, system, and historical project in Home, Current Work, Products, Alarisa, and Journal, record its documented kind/status, the exact public claim, and the evidence supporting that claim. Compare repository links and public inventory to the canonical software-estate list. Check that Alarisa is ongoing proof rather than a completed offer, PDE v1 personal experience and v3 development status are distinguished, and a publication, payment, or repository link is not promoted to stronger validation by inference. Mark claims requiring customer or revenue records `unknown` unless the authorized record is available; do not infer them from site analytics or code.
 
 **Applicability:** A public object or maturity claim is present.
 
@@ -30,7 +34,7 @@ Read [product system](../../product/product-system.md), [PDE](../../product/pde.
 
 ## E3 — Commercial Truth And Human Handoff
 
-Read [commercial strategy](../../product/commercial-strategy.md), [commercial positioning](../../product/commercial-positioning.md), [transferable development](../../product/transferable-development.md), [architecture integration](../../architecture/integration.md), and [environment](../../environment/overview.md). Follow each public commercial path from discovery to contact. Verify fit, engineering authority, scope-based pricing language, and direct human handoff against the authored page and actual destination. Look for unsupported fixed packages, price, delivery promise, SLA, recurring revenue, customer result, or proven demand. Check that historical GitHub campaign routes are redirect-only and that PDE/customer operations are not presented as automatic website transactions. A working contact link proves reachability, not a successful agreement or delivery.
+Read [economic strategy and Personal Software](../../product/economics.md), [architecture integration](../../architecture/integration.md), and [environment](../../environment/overview.md). Follow each public commercial path from discovery to contact. Verify fit, engineering authority, scope-based pricing language, and direct human handoff against the authored page and actual destination. Look for unsupported fixed packages, price, delivery promise, SLA, recurring revenue, customer result, or proven demand. Check that historical GitHub campaign routes are redirect-only and that PDE/customer operations are not presented as automatic website transactions. A working contact link proves reachability, not a successful agreement or delivery.
 
 **Applicability:** A public commercial entry or handoff is present.
 

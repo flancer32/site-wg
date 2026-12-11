@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/code/web/ssr/overview.md`
 - Template Version: `20260630`
-- Changed: `20260923`
+- Changed: `20261211`
 
 ## Purpose
 
@@ -32,7 +32,7 @@ The existing templates include locale roots, standalone pages, journal pages, li
 
 The shared header currently makes commercial entries, Journal, working-model explanation, Current Work, and a distinct commercial action directly discoverable. About, books, durable knowledge, project detail, and history remain intentionally reachable. `/projects.html` is the Current Work surface: it gives current system status separately from its historical archive. Journal is active evidence, not ordinary archive material; related Events can link to a current-state anchor while chronology remains non-authoritative. Alarisa is a major ongoing proof and direction, not the foundation or a required primary destination.
 
-The two surfaces are semantic roles rendered through the same SSR system, not separate applications. Page responsibility and future route selection follow `../../../product/information-architecture.md`. Exact paths, final copy, styling, and responsive composition remain open. Retained content must remain intentionally discoverable after it leaves primary navigation.
+The two surfaces are semantic roles rendered through the same SSR system, not separate applications. Page responsibility and future route selection follow `../../../product/website.md`. Exact paths, final copy, styling, and responsive composition remain open. Retained content must remain intentionally discoverable after it leaves primary navigation.
 
 ## Product Runtime Boundary
 

@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/architecture/AGENTS.md`
 - Template Version: `20260605`
-- Changed: `20260910`
+- Changed: `20261211`
 
 ## Purpose
 
@@ -34,7 +34,7 @@ Read `overview.md` first, then the document matching the architectural question:
 - `decisions.md` — which choices are durable and why;
 - `supervision.md` — how consistency is governed and drift is detected.
 
-Before changing architecture, read the applicable authority under `../product/`, especially `overview.md`, `product-system.md`, `commercial-strategy.md`, `journal-and-evidence.md`, `information-architecture.md`, and `home-page-composition.md`. Read `transferable-development.md` and offer documents only when their boundaries are relevant.
+Before changing architecture, read the applicable authority under `../product/`, especially `overview.md`, `identity.md`, `practice.md`, `projects.md`, `economics.md`, `journal-and-evidence.md`, and `website.md`.
 
 ## Editing Rules
 

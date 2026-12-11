@@ -2,13 +2,13 @@
 
 - Path: `ctx/docs/product/software-estate.md`
 - Template Version: `20260911`
-- Changed: `20260911`
+- Changed: `20261211`
 
 ## Purpose
 
 Define the canonical, durable inventory of Alex Gusev's current software estate that is developed and evolved with AI agents under Alex's direction, verification, acceptance, and accountability.
 
-This is a factual evidence inventory. It is not an automatically generated GitHub list, a commercial catalogue, or a count-based marketing claim. The URLs below are canonical and must be preserved exactly.
+This is a factual evidence inventory. It is not an automatically generated GitHub list, a commercial catalogue, or a count-based marketing claim. The URLs below are canonical and must be preserved exactly. A listed URL does not imply public access; visibility can change.
 
 ## Working-Practice Statement
 
@@ -32,7 +32,7 @@ These repositories are part of the TeqFW technical foundation and evidence that 
 
 These repositories support Alex's human-directed development workflow with AI agents. They belong to the development-tooling and methodology-support layer, not to end-user applications and not to commercial-demand proof.
 
-- https://github.com/flancer32/skill-adsm-ctx
+- https://github.com/flancer32/skill-adsm-ctx — private as observed on 2026-12-11; the [English ADSM book](https://fly.wiredgeese.com/flancer/leanpub/adsm-en/) is a public explanatory source.
 - https://github.com/flancer32/skill-teqfw-esm-validator
 - https://github.com/flancer32/skill-teqfw-web
 - https://github.com/flancer32/skill-teqfw-platform
@@ -48,7 +48,7 @@ These are applied software, reusable components, and infrastructure. `mindstream
 
 ### Alarisa System
 
-These repositories belong to the Alarisa system. Together they are especially important evidence of a major, ongoing multi-component proof system built through `TeqFW + ADSM + accountable human + AI agents`. Alarisa remains an active long-term product direction; this evidence does not establish completion, commercial validation, market readiness, production readiness for external users, or mature-product status.
+These repositories belong to the Alarisa system. They record work on an experimental multi-component system built through `TeqFW + ADSM + accountable human + AI agents`. Alarisa remains an active long-term product direction; this evidence does not establish completion, commercial validation, market readiness, production readiness for external users, or mature-product status.
 
 - https://github.com/flancer32/alarisa
 - https://github.com/flancer32/alarisa-back-state
@@ -60,7 +60,7 @@ These repositories belong to the Alarisa system. Together they are especially im
 
 ### PDE System And Desks
 
-These repositories represent PDE and current Desk capabilities. PDE is independently useful personal infrastructure that participates in the broader Alarisa direction, but is distinct from the Alarisa repository group. Desks are functional modules through which authorized agents access selected services or resources. PDE and its Desks retain their own evidence, validation, paid early-deployment, and productization paths; MCP is a technical interface in this model, not the product proposition.
+These repositories represent PDE and Desk work. All four were private as observed on 2026-12-11, so their contents are not generally accessible; repository names and visibility do not establish which code belongs to current v3. PDE is independently useful personal infrastructure that participates in the broader Alarisa direction, but is distinct from the Alarisa repository group. Desks are functional modules through which authorized agents access selected services or resources. PDE and its Desks retain their own evidence, validation, paid early-deployment, and productization paths; MCP is a technical interface in this model, not the product proposition.
 
 - https://github.com/flancer32/pde-sdk
 - https://github.com/flancer32/pde-runtime
@@ -71,7 +71,7 @@ These repositories represent PDE and current Desk capabilities. PDE is independe
 
 These sites are real site and application contexts developed through the same practice. `site_wg` is recursive evidence: wiredgeese.com explains the Wired Geese model while itself being developed through it. This does not, by itself, prove commercial viability.
 
-- https://github.com/flancer32/site_wg
+- https://github.com/flancer32/site-wg
 - https://github.com/flancer32/site-teqfw
 
 ## Evidence Meaning And Limits
@@ -99,6 +99,6 @@ repeat use / repeat payment
 
 ## Public Projection
 
-Public pages may link to representative repositories as inspectable evidence, without requiring a prospective client to inspect GitHub before contacting Alex. Home must show system structure rather than a repository count: TeqFW foundation; applications, CMS, and infrastructure; Alarisa; PDE infrastructure and Desks; and real sites, with ADSM and agent-development skills explaining how the work is controlled. The full inventory remains authoritative here.
+Public pages may link to representative repositories as inspectable evidence, without requiring a prospective client to inspect GitHub before contacting Alex. Public representation should explain relevant system roles rather than rely on repository counts; presentation is governed by `website.md`. The full inventory remains authoritative here.
 
-`journal-and-evidence.md` remains authoritative for Journal/Event semantics and claim-specific chronology. `product-system.md` remains authoritative for object kind, maturity, and commercial status.
+`journal-and-evidence.md` remains authoritative for Journal/Event semantics and claim-specific chronology. `projects.md` defines project roles and source boundaries. Listing does not establish access to current v3 code or its correspondence to these repositories.
