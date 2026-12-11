@@ -1,7 +1,7 @@
 # Product Documentation
 
 - Path: `ctx/docs/product/AGENTS.md`
-- Template Version: `20260605`
+- Template Version: `20260708`
 - Changed: `20261211`
 
 ## Purpose

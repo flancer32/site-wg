@@ -1,7 +1,7 @@
 # Architecture Constraints
 
 - Path: `ctx/docs/architecture/constraints.md`
-- Template Version: `20260605`
+- Template Version: `20260702`
 - Changed: `20261211`
 
 ## Purpose

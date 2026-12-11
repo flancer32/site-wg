@@ -1,12 +1,12 @@
 # Crosscutting Verification
 
 - Path: `ctx/docs/verification/AGENTS.md`
-- Template Version: `20260923`
-- Changed: `20260923`
+- Template Version: `20261118`
+- Changed: `20261211`
 
 ## Purpose
 
-Route an agent through evidence-based checks of the four authoritative documentation levels. This directory is a verification projection, not an additional level of project meaning.
+Route an agent through evidence-based checks of the four authoritative documentation levels. This mandatory directory is a verification projection, not an additional level of project meaning.
 
 ## Level Map
 
@@ -41,5 +41,7 @@ Defines:
 Does NOT define:
 
 - A fifth ADSM documentation authority level or new product meaning.
+- Actual observations, evidence records, or operational feedback state; keep these outside this boundary.
+- Verification coverage or runtime correctness merely from structural conformance.
 - New architecture, environment, or source-level requirements.
 - A substitute for human acceptance of consequential claims and decisions.

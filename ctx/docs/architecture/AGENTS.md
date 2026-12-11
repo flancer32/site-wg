@@ -1,7 +1,7 @@
 # Architecture Documentation
 
 - Path: `ctx/docs/architecture/AGENTS.md`
-- Template Version: `20260605`
+- Template Version: `20261118`
 - Changed: `20261211`
 
 ## Purpose
@@ -15,7 +15,7 @@ Documents at this level translate the authoritative product model into stable we
 - `AGENTS.md` — level definition, reading order, and local editing rules for `ctx/docs/architecture/`.
 - `behavior.md` — publication, visitor-journey, evidence-navigation, commercial-handoff, preservation, and optional continuation behavior.
 - `constraints.md` — non-negotiable architecture, evidence, trust, preservation, and semantic-drift restrictions.
-- `decisions.md` — retained, revised, superseding, and added durable architecture decisions.
+- `decisions.md` — current durable architecture decisions and relevant rationale.
 - `integration.md` — site integrations, ordinary external links, external-product boundaries, and cognitive-context transfer boundaries.
 - `overview.md` — compact entry point and authority map for the architecture level.
 - `state.md` — normative, authored, derived, operational, external, commercial, and evidence-state ownership.

@@ -1,8 +1,8 @@
 # Environment Overview
 
 - Path: `ctx/docs/environment/overview.md`
-- Template Version: `20260605`
-- Changed: `20260910`
+- Template Version: `20261205`
+- Changed: `20261211`
 
 ## Purpose
 
@@ -60,3 +60,7 @@ Ordinary access logs and direct-contact conversations may remain operational evi
 - New classes of site dependency require documentation and approval before they become durable requirements.
 - Local development must not require live PDE, Telegram, customer credentials, or product-delivery infrastructure.
 - The retired GitHub offer creates no current environment requirement and must not be generalized into future environment rules.
+
+## Installation And Release Boundary
+
+Environment context owns applicable installation, release, deployment, and reproducibility requirements. Development, CI, and deployed installations may use different dependency graphs; existing commands do not by themselves establish a reproducibility guarantee. Preserve explicitly accepted requirements and assess the relevant boundary before changing dependency policy.

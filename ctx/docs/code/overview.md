@@ -1,7 +1,7 @@
 # Code Overview
 
 - Path: `ctx/docs/code/overview.md`
-- Template Version: `20260629`
+- Template Version: `20261205`
 - Changed: `20261211`
 
 ## Purpose
@@ -43,3 +43,7 @@ The current implementation expresses two commercial paths and an evidence surfac
 ## Implementation Design Gate
 
 Product-side visitor needs and public projection are governed by `../product/website.md`; existing navigation and page roles need review against it. New implementation must preserve the current route continuity, contact behavior, and authored SSR model; final labels, visual composition, later route cleanup, telemetry, payment, provisioning, and customer-data handling remain open or require approval.
+
+## Package Policy Boundary
+
+Code context owns implementation and development dependency selection, version strategy, manifest constraints, and meaningful resolution exceptions when these are established. Release, installation, deployment, and reproducibility requirements belong to the environment context. Apply the project instructions and ADSM dependency guidance without inferring a policy solely from a manifest or lockfile.

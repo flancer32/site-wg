@@ -1,7 +1,7 @@
 # Architecture Overview
 
 - Path: `ctx/docs/architecture/overview.md`
-- Template Version: `20260605`
+- Template Version: `20260702`
 - Changed: `20261211`
 
 ## Purpose
@@ -58,11 +58,7 @@ Architecture defines structural reachability, state separation, runtime boundari
 
 ## Major Boundaries
 
-- `ctx/` owns normative product and engineering context.
-- `tmpl/` and source-controlled assets own authored public content and composition.
-- `src/` plus `teqcms.config.mjs` own thin justified site-specific runtime adaptation.
-- `web/` contains derived browser-delivered or generated output.
-- `bin/` and `etc/` support site operation without defining product meaning.
+- Normative context, authored content, runtime adaptation, derived output, and operational assets have distinct authority and ownership; implementation mapping belongs to the code level.
 - Product and customer deployments own their own data, credentials, operation, and lifecycle outside the wiredgeese.com runtime.
 - Human-controlled agreements and confirmed delivery records own commercial truth; traffic and publication do not manufacture validation.
 
@@ -79,7 +75,7 @@ Detailed TeqFW promotion belongs primarily to `teqfw.com`. Alarisa is a long-ter
 - `state.md` defines sources of truth and state ownership.
 - `integration.md` defines site integrations, outbound-link semantics, and external-runtime boundaries.
 - `constraints.md` defines non-negotiable restrictions.
-- `decisions.md` records active durable choices and explicit supersession.
+- `decisions.md` records current durable choices and relevant rationale.
 - `supervision.md` defines human-agent governance and drift detection.
 
 ## Target And Legacy
