@@ -6,13 +6,13 @@
 
 ## Purpose
 
-Define the canonical, durable inventory of Alex Gusev's current software estate that is developed and evolved with AI agents under Alex's direction, verification, acceptance, and accountability.
+Define the canonical, durable evidence inventory of Alex Gusev's software estate, distinguishing verified current work, historical references, and entries whose current status is unverified. Current work is developed and evolved with AI agents under Alex's direction, verification, acceptance, and accountability.
 
 This is a factual evidence inventory. It is not an automatically generated GitHub list, a commercial catalogue, or a count-based marketing claim. The URLs below are canonical and must be preserved exactly. A listed URL does not imply public access; visibility can change.
 
 ## Working-Practice Statement
 
-These repositories are part of Alex Gusev's real current software estate. They are developed and evolved with AI agents acting as normal working participants under Alex's direction, verification, acceptance, and accountability. Together they are the primary proof that Alex practices and evolves his own agent-driven approach through real construction.
+The verified current repositories are part of Alex Gusev's real software estate. They are developed and evolved with AI agents acting as normal working participants under Alex's direction, verification, acceptance, and accountability. Together they are the primary proof that Alex practices and evolves his own agent-driven approach through real construction. Historical references and entries with unverified current status do not independently establish current development.
 
 Developed with AI agents does not mean autonomous development. Alex defines intent, controls consequential decisions, verifies results, accepts changes, and remains accountable. Repository presence and evolution are evidence of real development and practice, not proof of a universal correct methodology; they do not change any object's actual maturity, product role, or commercial eligibility.
 
@@ -60,7 +60,11 @@ These repositories belong to the Alarisa system. They record work on an experime
 
 ### PDE System And Desks
 
-These repositories represent PDE and Desk work. All four were private as observed on 2026-12-11, so their contents are not generally accessible; repository names and visibility do not establish which code belongs to current v3. PDE is independently useful personal infrastructure that participates in the broader Alarisa direction, but is distinct from the Alarisa repository group. Desks are functional modules through which authorized agents access selected services or resources. PDE and its Desks retain their own evidence, validation, paid early-deployment, and productization paths; MCP is a technical interface in this model, not the product proposition.
+PDE is independently useful personal infrastructure that participates in the broader Alarisa direction, but is distinct from the Alarisa repository group. Desks are functional modules through which authorized agents access selected services or resources. PDE and its Desks retain their own evidence, validation, paid early-deployment, and productization paths; MCP is a technical interface in this model, not the product proposition.
+
+The current v3 estate includes the locally verified first-party Gate, Office, Desk and wire packages and the Gate and Desk applications. Examples include `pde-gate-app`, `pde-gate-star`, `pde-gate-garage`, `pde-office-app-web`, `pde-desk-core`, `pde-desk-echo`, `pde-desk-telegram` and `pde-wire`; the independent PDE context owns the authoritative package inventory. These examples were private as observed on 2026-12-11 and are not generally inspectable. Local inventory and package context establish their roles, not deployment or readiness.
+
+The following legacy inventory is retained as historical references; all four were private as observed on 2026-12-11. The current local PDE context identifies Telegram as a current v3 Desk. The correspondence of `pde-sdk`, `pde-runtime` and `pde-desk-files` to current v3 is unverified; inclusion in the old list or repository visibility alone does not establish it.
 
 - https://github.com/flancer32/pde-sdk
 - https://github.com/flancer32/pde-runtime
@@ -99,6 +103,6 @@ repeat use / repeat payment
 
 ## Public Projection
 
-Public pages may link to representative repositories as inspectable evidence, without requiring a prospective client to inspect GitHub before contacting Alex. Public representation should explain relevant system roles rather than rely on repository counts; presentation is governed by `website.md`. The full inventory remains authoritative here.
+Public pages may link to representative, publicly accessible repositories as inspectable evidence, without requiring a prospective client to inspect GitHub before contacting Alex. Verify access before presenting a repository as publicly inspectable. Public representation should explain relevant system roles rather than rely on repository counts; presentation is governed by `website.md`. The full inventory remains authoritative here.
 
-`journal-and-evidence.md` remains authoritative for Journal/Event semantics and claim-specific chronology. `projects.md` defines project roles and source boundaries. Listing does not establish access to current v3 code or its correspondence to these repositories.
+`journal-and-evidence.md` remains authoritative for Journal/Event semantics and claim-specific chronology. `projects.md` defines project roles and source boundaries. Listing does not establish public access to current v3 code or the status of unverified entries.
