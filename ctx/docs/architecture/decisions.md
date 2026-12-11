@@ -8,7 +8,7 @@
 
 Record current durable architecture decisions and relevant rationale. Git preserves superseded decisions.
 
-Only the current decision text in this document is normative, subject to the product authority and transition noted in [the downstream conflict registry](overview.md#product-translation-boundary): the earlier product assumptions in Decisions 9 and 12 do not govern acceptance of the reconstructed target.
+These decisions refine product authority; Git preserves superseded decisions.
 
 ## Decision 13: Publish The Journal From Canonical Markdown
 
@@ -54,7 +54,7 @@ Only the current decision text in this document is normative, subject to the pro
 
 ## Decision 5: Separate Active Journal From Durable History
 
-- **Decision:** make Journal/Events a directly discoverable active evidence surface connected to current work, offers, hypotheses, and current status. Keep projects, older articles, books, technical material, and discontinued work on an intentionally reachable durable/history surface.
+- **Decision:** make Journal/Events a directly discoverable active evidence surface connected to current work, offers, hypotheses, and current status. Keep historical projects, older articles, books, technical material, and discontinued work intentionally reachable while current Projects remains a separate capability surface.
 - **Rejected alternatives:** erase historical material; make Journal footer-only; treat Journal as an equivalent archive collection; let retained history dominate current meaning; require a generic cross-collection hub without a demonstrated visitor job.
 - **Reasoning:** current evidence and chronology have a first-class architectural responsibility, while preservation still does not imply navigational dominance.
 
@@ -70,17 +70,15 @@ Only the current decision text in this document is normative, subject to the pro
 - **Rejected alternatives:** imply a larger organization; hide human accountability; describe agents as occasional external tools with no normal role in current development; describe them as employees, owners, autonomous developers, or independent commercial authorities; require agent execution for every task; infer autonomous agents inside the deployed site; present Alex as a guru teaching the one correct agent workflow.
 - **Reasoning:** the model must be visible as a practice applied to real software rather than only a narrative. That internal evidence does not establish unlimited capacity, superior outcomes, external demand, commercial success, a universally correct methodology, or a production-agent architecture.
 
-## Decision 8: Use Flexible Semantic Destinations Instead Of Fixed Primary Labels
+## Decision 8: Use Flexible Semantic Destinations
 
-- **Decision:** require direct discovery of Brand/Home, current commercial entry points, current work and systems, Journal/Events, how the work is made, and a distinct commercial action. Allow labels, paths, grouping, header-link count, and the prominence of particular offers or systems to evolve under product authority.
-- **Rejected alternatives:** preserve legacy personal-site navigation; require a generic Products catalogue before an offer; keep Journal in secondary navigation; freeze MCP, Telegram, or Alarisa as permanent header identity; create separate applications for semantic surfaces.
-- **Reasoning:** durable architecture should preserve visitor jobs and relationships, not provisional labels or a catalogue-centered snapshot.
+- **Decision:** expose Home, Research, Projects, Journal, Work with Me and About, and keep Books, Library, Archive and Contact intentionally reachable. Use provisional route choices in [routes](../code/web/ssr/routes.md); preserve valuable existing URLs and locale-aware redirects.
+- **Reasoning:** visitors have different needs. Semantic reachability matters more than a fixed header count, label or layout.
 
-## Decision 9: Separate Foundation, Proof, Systems, And Commercial Objects
+## Decision 9: Separate Systems, Evidence And Replaceable Offers
 
-- **Decision:** keep TeqFW as technical North Star, ADSM as complementary methodology, Alarisa as major ongoing proof and long-term product direction, PDE as an independently useful product within that direction, Desks as modules that may have separate early product value, books as separate knowledge products, and new-product construction as the primary strategic commercial capability.
-- **Rejected alternatives:** treat these objects as equivalent catalogue items; make Alarisa the foundation or universal container; present it as market-ready; turn MCP into a generic-integration offer; make every current capability an offer without product authority; or replace product construction with a service catalogue.
-- **Reasoning:** the objects have different architectural relationships and runtime boundaries. Current commercial priority may change without requiring a site-identity or platform redesign.
+- **Decision:** present human capabilities before implementation names; preserve individual project maturity and evidence. TeqCMS offers an AI-managed website example; PDE leads with person-controlled delegation; ADSM describes Alex's practice; Mindstream explores information interaction; TeqFW is the engineering foundation; Alarisa is long-term experimental work. Current offers evolve independently of site identity and architecture.
+- **Reasoning:** demonstrations, external deployment readiness and commercial hypotheses differ, and must not become a uniform catalogue or claim of customer success.
 
 ## Decision 10: Treat Product-Specific Context As An Optional Transfer Asset
 
@@ -94,8 +92,7 @@ Only the current decision text in this document is normative, subject to the pro
 - **Rejected alternatives:** use Journal as the only product-state store; rewrite old Events whenever status changes; infer canonical truth or validation from posting activity.
 - **Reasoning:** an inspectable chronology and an unambiguous current state have different lifecycle and correction semantics.
 
-## Decision 12: Preserve All Three Site Responsibilities Without Formal Symmetry
+## Decision 12: Order Home From Concrete To General
 
-- **Decision:** make Sell, Demonstrate, and Document structurally first-class, give aligned selling immediate operational priority, and avoid encoding equal visual or navigation weight as an architectural invariant.
-- **Rejected alternatives:** reduce the site to a catalogue, portfolio, consultancy, archive, technical blog, or single-offer funnel; impose a three-column or equal-link structure merely to signal conceptual equality.
-- **Reasoning:** the responsibilities reinforce one another, while the current funding stage and future evidence must be able to change attention without an architecture rewrite.
+- **Decision:** introduce Alex and his AI question, show the three capability examples, explain the four research directions, present current cooperation, then Journal and deeper discovery. Make offers and contact readily reachable in parallel.
+- **Reasoning:** visitors can recognize what the work enables before learning its theory while people with an immediate need can initiate a direct conversation. This does not prescribe final copy or a sales funnel.

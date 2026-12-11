@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/architecture/integration.md`
 - Template Version: `20260605`
-- Changed: `20260910`
+- Changed: `20261211`
 
 ## Purpose
 
@@ -35,7 +35,7 @@ Detailed implementation contracts belong in code documentation when durable and 
 
 The site may expose ordinary links to:
 
-- the Work with Alex and Contact paths for new-product or existing-PDE-capability conversations;
+- the Work with Me and Contact paths for current offers and other aligned conversations;
 - PDE, Telegram Desk, Shared Files Desk, TeqCMS, Alarisa, and other current-work, product, or evidence destinations;
 - `teqfw.com` for primary TeqFW depth;
 - confirmed book sellers such as Leanpub or the browser-book publisher;
@@ -59,7 +59,7 @@ Demonstrating PDE and Desks does not make the site their host or give it their c
 
 ## Commercial Handoff Boundary
 
-The public site may carry `product` or `pde` origin context into a direct contact action. Human-controlled qualification and agreement establish scope, price, acceptance, deployment, credentials, confidentiality, evidence disclosure, rights, support, and stopping conditions before sensitive access or external delivery begins.
+The public site may carry bounded origin context into a direct contact action; existing `product` and `pde` values do not exhaust current visitor needs. Human-controlled qualification and agreement establish scope, price, acceptance, deployment, credentials, confidentiality, evidence disclosure, rights, support, and stopping conditions before sensitive access or external delivery begins.
 
 No particular form, payment, CRM, scheduling, analytics, or provisioning system is implied. A later integration must have an explicit owner, minimum data boundary, retention and revocation semantics, and upstream approval.
 

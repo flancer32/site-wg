@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/code/web/overview.md`
 - Template Version: `20260630`
-- Changed: `20260923`
+- Changed: `20261211`
 
 ## Purpose
 
@@ -14,7 +14,7 @@ This branch isolates implementation-facing documentation for the site's web surf
 
 The current project uses a multilingual SSR site model built from authored composition templates and Markdown publications under `tmpl/`, with runtime adaptation under `src/`.
 
-The current implementation realizes the Architecture's `SELL + DEMONSTRATE + DOCUMENT` responsibilities through direct commercial entry, Current Work, Journal evidence, working-model explanation, and human commercial handoff while preserving durable/history discovery. The retained `/projects.html` route is publicly labelled Current Work and separates active systems from historical material. Exact future paths, labels, visual composition, and interaction details remain open; the retired GitHub offer remains historical only.
+The current templates predate the public-presentation target. Implement the semantic destinations and paths in [SSR pages](ssr/pages.md), preserving useful routes, evidence and human contact. Labels and final visual composition remain open; retired offers remain historical.
 
 ## Current Scope
 

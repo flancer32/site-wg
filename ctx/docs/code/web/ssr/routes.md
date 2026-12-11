@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/code/web/ssr/routes.md`
 - Template Version: `20260630`
-- Changed: `20261030`
+- Changed: `20261211`
 
 ## Purpose
 
@@ -10,7 +10,7 @@ Record current route facts and preservation constraints separately from unresolv
 
 ## Current Route Conventions
 
-Public pages use `/{locale}/...` for `en`, `es`, and `ru`; locale resolution precedes rendering. Current directory indexes use trailing slashes and standalone/detail pages use `.html`. Current families include locale roots, About, Contact, Projects, Work With Me, Journal and dated articles, books, Library, project detail, localized 404, and Products. Retired commercial pages are redirect-only continuity routes, not authored page families.
+Public pages use `/{locale}/...` for `en`, `es`, and `ru`; locale resolution precedes rendering. Canonical metadata commonly uses trailing slashes for directory indexes; actual incoming and final request paths can differ, as the Books example below shows. Standalone/detail pages generally use `.html`. Current families include locale roots, About, Contact, Projects, Work With Me, Journal and dated articles, books, Library, project detail, localized 404, and Products. Retired commercial pages are redirect-only continuity routes, not authored page families.
 
 Every dated Journal article has one locale-specific Markdown source at `tmpl/web/{locale}/blog/{year}/{slug}.md`. Every existing locale preserves its canonical URL at `/{locale}/blog/{year}/{slug}.html` and exposes the matching raw Markdown at `/{locale}/blog/{year}/{slug}.md`. `/llms.txt` specially lists the English Journal corpus for agent discovery; Russian and Spanish Markdown routes remain publicly retrievable directly.
 
@@ -22,12 +22,25 @@ The PDE Telegram Digest notice uses `tmpl/web/{locale}/products/pde/telegram-dig
 
 ## Current Commercial Route Facts
 
-The repository currently authors `/{locale}/products/`. `/{locale}/products` and `/{locale}/products.html` are redirected continuity aliases; the stale authored English `products.html` source is retired. `/{locale}/index.html` permanently redirects to the canonical locale-root directory URL. `/{locale}/products/chatgpt-telegram.html`, `/{locale}/land/agent-orchestration-poc/`, legacy GitHub Flows routes, and old MCP-integration routes permanently redirect to the closest current destination before static or template delivery. Existing `/{locale}/work-with-me.html`, `/{locale}/projects/alarisa.html`, `/{locale}/about.html`, and `/{locale}/contact.html` are localized, canonical, indexable, and sitemap inputs where authored. `/{locale}/contacts.html` permanently redirects to the canonical Contact route and has no authored template.
+Books use the authored `tmpl/web/{locale}/products/index.html` page. Its canonical metadata identifies `/{locale}/products/`, while the current redirect handler normalizes incoming `/{locale}/products/` and `/{locale}/products.html` to the final request path `/{locale}/products`; the redirect map and handler normalization together yield this result. The stale authored English `products.html` source is retired. Distinguish the SEO canonical declaration from the accepted incoming aliases and actual final path; these observations do not mandate a new redirect. `/{locale}/index.html` permanently redirects to the canonical locale-root directory URL. `/{locale}/products/chatgpt-telegram.html`, `/{locale}/land/agent-orchestration-poc/`, legacy GitHub Flows routes, and old MCP-integration routes permanently redirect to the closest current destination before static or template delivery. Existing `/{locale}/work-with-me.html`, `/{locale}/projects/alarisa.html`, `/{locale}/about.html`, and `/{locale}/contact.html` are localized, canonical, indexable, and sitemap inputs where authored. `/{locale}/contacts.html` permanently redirects to the canonical Contact route and has no authored template.
 
 `/{locale}/projects.html` is also retained, canonical, indexable, and now publicly serves as Current Work with stable status anchors for its current systems; historical material is reachable through localized portfolio and development archive routes. These facts do not prove permanent labels, a generic Products catalogue, a permanent ChatGPT + Telegram product family, a top-level Alarisa route, or final commercial IA. They remain subject to later reviewed migration.
 
-## Target And Preservation Rules
+## Target Destinations And Preservation Rules
 
-Target semantics require locale-aware access to Home, commercial entries and offer detail, current work/detail, Journal/Event chronology, working-model explanation, commercial handoff, and intentionally reachable About, books, durable knowledge, projects, and history. They do not authorize a symmetrical page tree or invent routes.
+The provisional, locale-prefixed route design is:
 
-Every migration decision preserves multilingual equivalence, clean canonical URLs, alternate links, inbound search value, reviewed redirects, localized 404 behavior, sitemap determinism, and truthful historical access. A discontinued route may remain accessible only as a redirect or intentional historical page and cannot be promoted as current solely because it exists.
+| Destination | Candidate path | Treatment |
+| --- | --- | --- |
+| Home | `/{locale}/` | Retain canonical locale root. |
+| Research | `/{locale}/research.html` | New semantic destination; no existing public route is assumed. |
+| Projects | `/{locale}/projects.html` | Retain the established route, refocus on capabilities, status and evidence; preserve useful fragment targets according to the rules below. |
+| Journal | `/{locale}/blog/` | Retain the canonical index and dated article HTML and raw Markdown URLs and chronology. `/{locale}/blog.html` is also a supported noncanonical index alias and must remain reachable or be deliberately redirected; `blog.html` is also the authored template name. |
+| Work with Me | `/{locale}/work-with-me.html` | Retain route; replace current offer content locally as hypotheses change. |
+| About | `/{locale}/about.html` | Retain route for personal identity, path and motivations. |
+| Books | `/{locale}/products/` canonical metadata, current final request `/{locale}/products`, and existing book detail | Retain both incoming forms and legacy alias continuity as described above; retain discovery and purchase boundaries. The future label is not fixed. |
+| Library | `/{locale}/library/` and existing article paths | Preserve index, HTML and raw Markdown. |
+| Archive | `/{locale}/projects/archive.html` and portfolio | Retain historical access and chronology. |
+| Contact | `/{locale}/contact.html` | Retain direct handoff; preserve `contacts.html` redirect. |
+
+These are practical design candidates, not an invariant on exact wording or header membership. Any later change to a candidate requires the same continuity review. Before migration inventory affected locale URLs, anchors, internal links, search value, article chronology and existing redirect-map entries; retain, repurpose, or permanently redirect each valuable old path to the closest truthful equivalent in the same locale. Preserve retired campaign redirects without reviving their offers. Preserve separate historical continuity aliases, including `/posts.html` to About and article aliases with their mapped destinations in `etc/redirect-map.json`. Preserve canonical/alternate links, sitemap and raw Markdown access, and verify response targets and meaningful internal discovery. Where an equivalent does not exist, preserve the old material or obtain human review instead of redirecting to a misleading destination. HTTP redirects cannot inspect a URL fragment: for a whole-page move, preserve each valuable old fragment ID on the equivalent destination so the browser can resolve the inherited fragment. If an old page is split, retain a compatible landing page at the old URL containing the original anchor IDs and direct links to the corresponding new content, or use separately human-approved client-side fragment handling. Do not silently drop valuable fragments or history.

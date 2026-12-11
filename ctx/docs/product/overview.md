@@ -14,4 +14,4 @@ The site represents the person and research directions, documents research, demo
 
 `identity.md` owns durable self-definition; `research.md` owns research questions; `practice.md` owns method and human-agent governance; `projects.md` owns project roles and source boundaries; `software-estate.md` records repository evidence; `economics.md` owns economic strategy and hypotheses; `journal-and-evidence.md` owns evidence and publication integrity; `website.md` owns audience needs and projection. External project specifications remain authoritative for their own systems. Architecture, code and verification refine product context and must not redefine it.
 
-The existing downstream page and visitor contracts reflect an earlier commercial model and Alarisa prominence. They need review after human acceptance of this product reconstruction; existing routes and historical material remain preserved pending that review.
+Existing public templates may lag the designed target. Valuable routes and historical material remain preserved during implementation.

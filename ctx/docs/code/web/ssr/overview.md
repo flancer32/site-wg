@@ -26,13 +26,9 @@ It:
 
 Stable enrichments include locale metadata, route classification, journal-index assembly, and pipeline-level permanent redirects. A redirect map resolves locale-preserving legacy destinations before static or template rendering and responds with HTTP 301; it is never an internal rewrite.
 
-## Current Public Families
+## Public Families
 
-The existing templates include locale roots, standalone pages, journal pages, library material, project pages, book pages, and historical material.
-
-The shared header currently makes commercial entries, Journal, working-model explanation, Current Work, and a distinct commercial action directly discoverable. About, books, durable knowledge, project detail, and history remain intentionally reachable. `/projects.html` is the Current Work surface: it gives current system status separately from its historical archive. Journal is active evidence, not ordinary archive material; related Events can link to a current-state anchor while chronology remains non-authoritative. Alarisa is a major ongoing proof and direction, not the foundation or a required primary destination.
-
-The two surfaces are semantic roles rendered through the same SSR system, not separate applications. Page responsibility and future route selection follow `../../../product/website.md`. Exact paths, final copy, styling, and responsive composition remain open. Retained content must remain intentionally discoverable after it leaves primary navigation.
+The existing templates include locale roots, standalone pages, Journal, Library, project and book pages, and historical material. The target semantic families and provisional paths are in [pages](pages.md) and [routes](routes.md). Existing templates may lag this target. All families use the same SSR system and preserve meaningful historical discovery.
 
 ## Product Runtime Boundary
 

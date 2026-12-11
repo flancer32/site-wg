@@ -36,53 +36,17 @@ Work-with-Alex, current work, Journal, foundation explanation, history, and book
 
 ## Visitor Journeys
 
-The architecture must keep these flows possible without prescribing exact routes or labels.
+The shell and contextual links support independent paths, with no compulsory sequence:
 
-### Immediate Commercial Need
-
-`entry -> new product need -> approach and evidence -> fit -> direct human conversation`
-
-The visitor can understand the product-building proposition without first learning Alarisa, PDE internals, TeqFW, or ADSM. Alex and the customer agree the first scope, price, deployment, access, and trust outside the public page.
-
-`entry -> existing PDE/Desk capability need -> current capability and status -> deployment fit -> direct human conversation`
-
-The existing-product journey must make PDE useful without requiring a visitor to understand MCP. It can explain that a compatible agent connects through a controlled PDE interface, while product deployment, credentials, access, price, and support remain a direct human agreement.
-
-### Current Work And Demonstration
-
-`entry -> current work or system -> honest status and working evidence -> related Events, foundation, or Work with Alex`
-
-A working system can be inspected without being represented as purchasable.
-
-### Journal And Evidence
-
-`recent activity or Event -> affected system or hypothesis -> cumulative thread -> current accepted status or next question`
-
-The flow must support failures, corrections, rejection, and discontinuation as well as progress. Event chronology remains available after status changes, while the status-bearing destination communicates current accepted meaning.
-
-### Technical Trust
-
-`product conversation or system -> working-model/foundation explanation -> inspectable evidence -> return to the decision`
-
-TeqFW, ADSM, agent participation, and trust boundaries deepen confidence after the buyer outcome is understandable. Technical depth must not become an entry prerequisite. Primary detailed TeqFW promotion routes to `teqfw.com` rather than being duplicated by this site.
-
-### Alarisa
-
-`Home or current work -> Alarisa -> proof hypothesis and honest status -> related systems and Journal threads`
-
-This flow exposes Alarisa as an ambitious ongoing proof system and long-term product direction. It provides no false Alarisa purchase path and does not require every other system or offer to fit inside Alarisa.
-
-### Historical And Search Entry
-
-`older indexed content -> original value and explicit status -> truthful current relationship -> current work, Journal, foundation, About, or relevant commercial entry`
-
-Historical material is not rewritten into disguised sales content. It remains meaningfully reachable without controlling current commercial or development attention.
+- A person seeking a capability follows Home or Projects to TeqCMS, PDE or another relevant example, checks maturity and evidence, then can reach current offers and direct human contact.
+- A research visitor follows Home to Research, moves from a question to related systems and dated observations, and can return to the question; directions overlap and are not a development plan.
+- An engineering visitor follows Projects or a working-model explanation to practice, repository evidence and Journal, without treating internal use as customer validation.
+- A collaborator follows Home or About to Work with Me or Contact. A person seeking paid PDE assistance can distinguish individually agreed work from invitation-only experimental participation. No path implies registration, purchase, provisioning or credentials.
+- A historical search entry retains its original value and dated status, with a truthful current relationship where available. Chronology is not rewritten into present-day endorsement.
 
 ## Home Behavior
 
-The existing Home attention and handoff contract below reflects the previous product model. Its future presentation requires review against `../product/website.md` after human acceptance.
-
-Responsive composition may merge or rearrange visual regions, but it must preserve semantic priority and direct paths to commercial entries, current work, and Journal. The currently leading offer may change; no offer or system is a permanent Home identity solely because it leads now.
+Follow the ordered semantic contract in [website](../product/website.md). Responsive composition may group regions, but the introduction and capability examples precede theoretical explanation; current offers, human contact, Journal and deeper discovery remain reachable. No exact copy, layout or equal navigation weight is fixed.
 
 ## Evidence And Status Behavior
 

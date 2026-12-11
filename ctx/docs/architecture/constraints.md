@@ -26,7 +26,7 @@ The current product model does not itself authorize a new site engine, client ap
 
 The public architecture must:
 
-- support `SELL`, `DEMONSTRATE`, and `DOCUMENT` as first-class responsibilities while allowing aligned selling greater current operational and visual priority;
+- support practical research, capability demonstration, documentation and commercial entry without subordinating visitor journeys to a single funnel;
 - keep current commercial entries, current work, and Journal/Events directly discoverable without requiring traversal through one another;
 - keep Journal/Events as an active evidence surface rather than grouping it with ordinary archives, Library, books, or historical projects;
 - connect Events and cumulative threads to affected systems, offers, hypotheses, evidence, and current status;
@@ -46,8 +46,8 @@ Architecture must preserve these product-authorized distinctions without becomin
 - Wired Geese is the public model and brand of one accountable human maker plus hired AI agents, not software, a platform, a fictional organization, or generic freelance positioning.
 - TeqFW is the technical North Star and application platform; primary detailed promotion belongs to `teqfw.com`.
 - ADSM is the complementary development-management methodology, not a promise of autonomous or developer-free evolution.
-- Alarisa is the major ongoing proof system and long-term product direction, not the foundation, completed proof, universal container, or market-ready purchase object.
-- PDE is an independently useful but early external product within the broader Alarisa direction; its Desks may be separately useful product surfaces, not mature SaaS or automatic catalogue products.
+- Alarisa is a long-term experimental direction, not a mandatory flagship, foundation, completed proof, universal container, or market-ready purchase object.
+- PDE is experimental infrastructure for a person to control delegated digital representation; its Desks may have separately agreed early deployment paths, not mature SaaS or automatic catalogue products.
 - MCP is a technical interface for compatible agents to reach selected PDE capabilities, not a generic-integration commercial entry, standardized delivery, or website runtime responsibility.
 - Telegram Desk may support paid early deployment and product validation, but is not assumed to be a mature offer or permanent cash engine.
 - Books are available knowledge products whose purchase paths and evidence meaning differ from software and engineering delivery.

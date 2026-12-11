@@ -14,13 +14,13 @@ Route every current ordinary document in the four authoritative levels to crossc
 | --- | --- |
 | [overview](../product/overview.md) | E1, E2, P1, R1 |
 | [identity](../product/identity.md) and [practice](../product/practice.md) | E1, E2, P1 |
-| [research](../product/research.md) | Review needed |
+| [research](../product/research.md) | E1, P1 |
 | [projects](../product/projects.md) and [software estate](../product/software-estate.md) | E2, E3, P2, R1 |
-| [economics](../product/economics.md) | E3, P1, R2; review needed |
+| [economics](../product/economics.md) | E3, P1, R2 |
 | [Journal and evidence](../product/journal-and-evidence.md) | E1, E2, P3 |
-| [website](../product/website.md) | P1, P2, P4; review needed |
+| [website](../product/website.md) | P1, P2, P4 |
 
-E1–E3 and P1 reflect the prior presentation and commercial model and cannot serve as acceptance criteria for the reconstructed product context until reviewed and revised after human acceptance. P2 remains applicable to established route resolution, deliberate redirects, and preservation of history; it does not establish acceptance of new presentation or offer semantics. The mapping does not assert current coverage.
+These checks define target acceptance questions for subsequent implementation, not evidence that the present templates already satisfy them. Human review remains necessary for meaning, locale quality and claims.
 
 ## Architecture Sources
 

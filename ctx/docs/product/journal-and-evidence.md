@@ -14,7 +14,7 @@ The Journal documents practical research, working systems, and the attempt to su
 
 ## Journal As A First-Class Surface
 
-Journal makes research, development and commercial learning observable over time. It must be intentionally discoverable; its presentation and navigation are later design decisions governed by `website.md`.
+Journal makes research, development and commercial learning observable over time. It must be intentionally discoverable; its presentation and navigation follow `website.md` and the downstream architecture.
 
 Journal is not merely:
 
@@ -193,7 +193,7 @@ The site must distinguish Alex's technology and decisions from third-party platf
 - **How the work is made** links to events that show accountable human decisions and real agent participation.
 - **Historical surfaces** retain useful context but do not displace recent evidence from first-time attention.
 
-Exact public labels, URLs, feeds, categories, metadata, visual timelines, and event schemas remain later information-design and implementation decisions.
+Exact public labels, feeds, categories, metadata, visual timelines, and event schemas remain implementation decisions subject to documented route continuity.
 
 ## Open Questions
 

@@ -1,33 +1,28 @@
 # Product Visitor Paths
 
 - Path: `ctx/docs/verification/product/visitor-paths.md`
-- Template Version: `20260923`
 - Changed: `20261211`
 
-## Applicability During Product Reconstruction
+## P1 — Destinations, Home And Visitor Journeys
 
-P1 encodes the previous Home attention and visitor contract and must not be used to accept the reconstructed product context until reviewed and revised after human acceptance. P2 remains applicable to established route resolution or deliberate redirects and preservation of historical meaning; route checks alone do not accept new presentation or offer semantics.
+**Target:** [public projection](../../product/website.md), [structure](../../architecture/structure.md), [Home](../../code/web/ssr/pages/home.md) and [navigation](../../code/web/ssr/navigation.md).
 
-## P1 — Connected Visitor Responsibilities
+**Approach:** When the target is implemented, render Home and navigate on desktop and a narrow viewport in en, ru and es. Confirm the semantic Home order: first-person introduction, three recognizable capabilities, four overlapping research directions, cooperation, recent meaningful Journal, then deeper discovery. Check early direct access to current offers and human contact. Walk independent capability-to-evidence/contact, Research-to-project/observation, Journal-to-current-state, and About-to-cooperation paths. Confirm Research is questions, not a catalogue or fixed plan, and Projects relates capability to honest status. Find Books, Library, Archive and Contact without search-only reliance. Do not compare exact marketing wording, link count or geometry.
 
-Read [public projection](../../product/website.md), [architecture structure](../../architecture/structure.md), [navigation](../../code/web/ssr/navigation.md), and [page composition](../../code/web/ssr/page-composition.md). Inspect rendered Home and navigation at desktop and narrow viewport, then follow paths to the current commercial entry, direct contact, current work, Journal, working-model explanation, About, and durable history. Check content order and useful handoffs without freezing a particular label, route tree, header-link count, or equal visual weight. Distinguish a missing accepted target from a deliberate open design choice.
+**Expected observation:** All destinations and paths are meaningful, accessible and reachable; capabilities precede theoretical depth; responsive and localized presentations retain the same meaning.
 
-**Applicability:** A maintained public page and viewport are available.
+**Applicability and acquisition:** Authored sources and a reachable local or approved public build. Human review of rendered pages and link targets; semantic automated probes can support but not replace review.
 
-**Expected observation:** Sell, Demonstrate, and Document paths remain discoverable with the documented Home attention order.
+**Reach and follow-up:** Sampling cannot prove every visitor behavior or translation nuance. Record locale, viewport, paths and gaps, mark unavailable observations unknown, and repeat affected paths after corrections.
 
-**Reach and blind spot:** A path walk samples actual UI states; it cannot freeze future labels or prove all visitor behavior.
+## P2 — Routes And Historical Continuity
 
-**Follow-up:** Record provenance and the observed state. If the expectation fails, localize the failing declaration before proposing a cause; after an authorized correction, repeat this check against the same expectation.
+**Target:** [routes](../../code/web/ssr/routes.md), [Journal](../../product/journal-and-evidence.md) and [architecture preservation](../../architecture/behavior.md#preservation-flow).
 
-## P2 — Semantic Pages And Preservation
+**Approach:** Compare the pre-change route inventory and redirect map with authored and served routes in all three locales. Check each affected valuable path remains available or reaches its closest truthful equivalent by a locale-preserving permanent redirect; test mapped legacy campaign and article aliases. Verify `/{locale}/blog/` is the canonical Journal index, and `/{locale}/blog.html` remains a reachable noncanonical alias or redirects deliberately to the equivalent locale index. Check Books metadata separately from incoming and final paths: currently both `/{locale}/products/` and `/{locale}/products.html` redirect to `/{locale}/products`, while canonical metadata identifies `/{locale}/products/`; do not infer a new redirect from the canonical declaration. For every affected valuable deep link, open the original URL with its fragment in a browser, follow any redirect, and confirm the resulting fragment resolves to the actual corresponding visible target element. For a split page, confirm the old landing page retains each original ID and links directly to the correct new content, or separately approved client-side handling leads to the correct target. HTTP response checks alone cannot validate fragments. Confirm canonical/alternate links, sitemap and representative Journal and Library HTML/raw Markdown URLs; dated article chronology and historical status remain intelligible, with intentional internal discovery. If no equivalent is known, mark the mapping unresolved instead of accepting a misleading destination.
 
-Read [projects](../../product/projects.md), [public projection](../../product/website.md), [architecture constraints](../../architecture/constraints.md), [routes](../../code/web/ssr/routes.md), and applicable [page documents](../../code/web/ssr/pages.md). Compare authored and served Home, Work with Alex, Contact, Current Work, Products, Alarisa, Journal, Library, and history routes. Verify current and historical material are differentiated, established valuable URLs resolve or redirect deliberately, and retired commercial routes do not recreate the offer. Do not treat a surviving old URL as authority for its former prominence or meaning. Inspect `etc/redirect-map.json`, source templates, and response status/target for route claims.
+**Expected observation:** Valuable URLs, history and locale remain intact; retired offers do not become current by redirect. New Research and retained destinations resolve consistently.
 
-**Applicability:** A named current or historical route is authored or previously public.
+**Applicability and acquisition:** Route inventory, redirect map and a renderable build, with authorized access to any required public history. Use targeted HTTP responses and source inspection; compare every affected route, sample representative unchanged publication routes.
 
-**Expected observation:** The route resolves or redirects deliberately while preserving the documented status and history distinction.
-
-**Reach and blind spot:** Route resolution alone does not prove semantic correctness or completeness of historical preservation.
-
-**Follow-up:** Record provenance and the observed state. If the expectation fails, localize the failing declaration before proposing a cause; after an authorized correction, repeat this check against the same expectation.
+**Reach and follow-up:** A successful response alone does not establish semantic equivalence, claim truth or complete historical inventory. Record scope and unavailable baseline as unknown; recheck changed routes and their links after correction.

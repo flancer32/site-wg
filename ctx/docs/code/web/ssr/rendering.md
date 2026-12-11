@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/code/web/ssr/rendering.md`
 - Template Version: `20260630`
-- Changed: `20260923`
+- Changed: `20261211`
 
 ## Purpose
 
@@ -31,7 +31,7 @@ The stable target includes:
 - a small deterministic recent-Journal projection from those same Markdown sources on locale Home routes;
 - optional `relations` front matter on Journal Markdown, used only for a bounded Current Work evidence projection and Event-to-current-state links;
 - redirect behavior supporting canonical routes and intentional legacy-path preservation.
-- a Markdown publication handler that resolves locale-scoped Journal, Library, and the bounded PDE Telegram Digest sources and renders HTML projections through the shared article template and locale layout; it returns raw Markdown without template execution for every locale. The digest index projects to the canonical directory URL; its dated artifacts project to `.html`. `/llms.txt` separately curates English URLs for agent discovery.
+- a Markdown publication handler that resolves locale-scoped Journal, Library, and the bounded PDE Telegram Digest sources and renders HTML projections through the shared article template and locale layout; it returns raw Markdown without template execution for every locale. The digest notice projects to the canonical directory URL; no dated digest artifacts are published. `/llms.txt` separately curates English URLs for agent discovery.
 
 The relation identifier states that a dated Event materially concerns an object. It does not change status, prove validation, or create an Event store. The status-bearing Current Work destination remains authoritative.
 

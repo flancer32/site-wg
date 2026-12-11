@@ -1,15 +1,14 @@
 # SSR Page: Home
 
 - Path: `ctx/docs/code/web/ssr/pages/home.md`
-- Template Version: `20260909`
-- Changed: `20260911`
+- Changed: `20261211`
 
-## Purpose
+At each locale root, Home presents the following attention order without fixing final copy or geometry:
 
-Define the locale-root SSR responsibility without fixing final copy or layout.
+1. A brief first-person introduction of Alex as an independent practical researcher exploring what else people can do with AI.
+2. Three recognizable capabilities before theory: managing a website via ChatGPT using the TeqCMS [demo](https://nf.cms.teqfw.com/) and [AI Lounge example](https://nf.cms.teqfw.com/in-practice/ai-lounge); control over digital representation through AI using experimental PDE; and creating and evolving software by directing agents as Alex actually practices with ADSM. Link evidence and distinguish owner reports and intended behavior from externally verified outcomes.
+3. Four overlapping research directions: understanding/intellectual exoskeleton; action in digital environments under human control; agent-directed engineering; economic sustainability of independent AI-augmented activity.
+4. Current cooperation possibilities, especially Personal Software, with a direct route to current offers.
+5. Recent meaningful Journal activity, followed by personal, technical and historical discovery.
 
-## Contract
-
-Home establishes that Alex builds new web applications and software products through his own engineering system. It makes TeqFW, ADSM, controlled AI-agent participation, and Alex's accountability understandable; it uses Alarisa and smaller systems as evidence; it makes PDE and current eligible Desks discoverable as existing products; and it routes each visitor to the relevant direct-human handoff.
-
-It must not lead with an integration, technical review, generic consulting, rescue work, or hourly capacity. Product context owns the proposition and attention order. The SSR page must preserve locale metadata, shared layout, current-work and Journal discovery, and the no-product-runtime boundary.
+Offers and direct human contact remain readily reachable through the shell or contextual links for a visitor with an immediate need. Do not require TeqFW or ADSM knowledge to understand the first capabilities, or a specific purchase journey to explore. Keep locale metadata, accessible responsive SSR and external-runtime boundaries.
