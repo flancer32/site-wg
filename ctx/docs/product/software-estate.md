@@ -73,7 +73,7 @@ The following legacy inventory is retained as historical references; all four we
 
 ### Sites Built Through The Same Model
 
-These sites are real site and application contexts developed through the same practice. `site_wg` is recursive evidence: wiredgeese.com explains the Wired Geese model while itself being developed through it. This does not, by itself, prove commercial viability.
+These sites are real site and application contexts developed through the same practice. `site_wg` is recursive evidence: wiredgeese.com explains Alex's agent-directed development practice while itself being developed through it. This does not, by itself, prove commercial viability.
 
 - https://github.com/flancer32/site-wg
 - https://github.com/flancer32/site-teqfw

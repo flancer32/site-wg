@@ -6,9 +6,9 @@
 
 ## Purpose
 
-Define Journal/Events as the public evidence stream of the Wired Geese model and establish claim-specific evidence rules for every product and commercial surface.
+Define Journal/Events as the public evidence stream of Alex's research and practice and establish claim-specific evidence rules for every product and commercial surface.
 
-`software-estate.md` is the canonical repository inventory and defines its non-commercial evidence limits. Repository evidence is a factual current-practice input to this model; it is never a substitute for a claim-specific Event or external/commercial evidence.
+`software-estate.md` is the canonical repository inventory and defines its non-commercial evidence limits. Repository evidence is a factual current-practice input to this evidence stream; it is never a substitute for a claim-specific Event or external/commercial evidence.
 
 The Journal documents practical research, working systems, and the attempt to sustain the activity economically. It does not announce success before evidence exists, or turn observations from Alex's own practice into universal advice about how every team should use AI agents.
 
@@ -106,7 +106,7 @@ Evidence must be attached to the claim it actually supports. More evidence volum
 | Evidence | Supports | Does not by itself support |
 | --- | --- | --- |
 | Working software or technical artifact | The behavior or artifact exists and can be inspected in a stated context. | External demand, operational maturity, or customer value. |
-| Documented current development of Alex's own software with AI-agent participation | The Wired Geese model is practiced; agents are normal working participants under Alex's control; TeqFW and ADSM are exercised across the stated software types. | A universal correct method, autonomous development, exclusive AI authorship, superior productivity or quality, external usability, market demand, or commercial viability. |
+| Documented current development of Alex's own software with AI-agent participation | Alex practices agent-directed development; agents are normal working participants under his control; TeqFW and ADSM are exercised across the stated software types. | A universal correct method, autonomous development, exclusive AI authorship, superior productivity or quality, external usability, market demand, or commercial viability. |
 | Alex's repeated use | Practical internal utility and continued operation for Alex's workflow. | Independent demand, general usability, or willingness to pay. |
 | Close or experimental user installation | Operation outside Alex's own environment under stated conditions. | Repeatable delivery, broad trust acceptance, or commercial validation. |
 | External user feedback | A real user's observation, problem, or perceived value. | Willingness to pay, retention, or general market fit. |
@@ -125,7 +125,7 @@ Evidence can support several claims when each inference is explicit and bounded.
 
 ## Own-Software Development Evidence
 
-Alex's current own-software development is first-class internal evidence for the Wired Geese thesis. Applications, frameworks, libraries and packages, infrastructure components, experimental and product systems, and wiredgeese.com may collectively show that the same human-directed agent model is used across different software roles rather than only described as an aspiration.
+Alex's current own-software development is first-class internal evidence of his development practice. Applications, frameworks, libraries and packages, infrastructure components, experimental and product systems, and wiredgeese.com may collectively show that the same human-directed agent model is used across different software roles rather than only described as an aspiration.
 
 The recursive case of wiredgeese.com supports the bounded claim that the site is developed through the model it explains. Evidence of agent participation must still preserve Alex's intent, authorization, verification, acceptance, and accountability. It must not imply that every task is delegated or that autonomous agents operate the software.
 

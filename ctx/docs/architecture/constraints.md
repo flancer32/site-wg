@@ -43,7 +43,7 @@ In particular, it must not restore `Products / How it works / Alarisa` as mandat
 
 Architecture must preserve these product-authorized distinctions without becoming their independent status authority:
 
-- Wired Geese is the public model and brand of one accountable human maker plus hired AI agents, not software, a platform, a fictional organization, or generic freelance positioning.
+- Preserve the personal professional representation and distinct person, brand, and legal-entity identities defined in [product overview](../product/overview.md) and [identity](../product/identity.md). Alex is accountable; agent-directed development is his practice, not the definition of Wired Geese.
 - TeqFW is the technical North Star and application platform; primary detailed promotion belongs to `teqfw.com`.
 - ADSM is the complementary development-management methodology, not a promise of autonomous or developer-free evolution.
 - Alarisa is a long-term experimental direction, not a mandatory flagship, foundation, completed proof, universal container, or market-ready purchase object.
