@@ -1,7 +1,7 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Wired Geese — web products built by Alex Gusev{% endblock %}
-{% block description %}Alex Gusev builds new web applications and software products through his own engineering system: TeqFW, ADSM, and human-directed AI-agent work.{% endblock %}
+{% block title %}Wired Geese — practical research by Alex Gusev{% endblock %}
+{% block description %}I am Alex Gusev, an independent practical researcher exploring what else people can do with AI through working websites, controlled digital representation, and agent-directed software evolution.{% endblock %}
 
 {% block html_head_extra %}
 <link rel="stylesheet" href="/styles/blog.css">
@@ -9,67 +9,55 @@
 
 {% block content %}
 <div class="home-page">
-    <div class="home-opening">
-        <section class="home-hero" aria-labelledby="home-title">
-            <p class="eyebrow">Wired Geese by Alex Gusev</p>
-            <h1 id="home-title">I build new web products by directing AI agents through an engineering system of my own.</h1>
-            <p class="lead">Bring the product problem, the people it must serve, and the constraints that matter. I define the architecture and acceptance boundaries; agents do much of the direct implementation work; I take responsibility for the software we accept.</p>
-            <div class="hero-links">
-                <a class="button-primary" href="/{{ locale }}/work-with-me.html">Work with me</a>
-            </div>
-        </section>
-        <section class="home-products" aria-labelledby="system-title">
-            <div class="home-products-heading">
-                <h2 id="system-title">A coherent system, built through real work.</h2>
-            </div>
-            <div class="product-collection">
-                <article class="product-preview">
-                    <h3>A coherent way of building</h3>
-                    <p>TeqFW, modular architecture, JavaScript across browser and server, dependency injection, Node.js and Web Platform capabilities form an engineering system developed through real work—not a technology menu.</p>
-                    <p>I change that system when working software reveals a better way to make the next change controlled and useful.</p>
-                </article>
-                <article class="product-preview">
-                    <h3>AI agents are my primary development interface</h3>
-                    <p>I no longer write most implementation code by hand. I direct agents through analysis, implementation, testing, and documentation while I set intent, constraints, decomposition, verification, and acceptance.</p>
-                </article>
-            </div>
-        </section>
-    </div>
+    <section class="home-hero" aria-labelledby="home-title">
+        <p class="eyebrow">Wired Geese by Alex Gusev</p>
+        <h1 id="home-title">I am an independent practical researcher exploring what else people can do with AI.</h1>
+        <p class="lead">I build and use working systems to learn where AI becomes useful, where people need control, and how software can keep evolving.</p>
+        <div class="hero-links"><a class="button-primary" href="/{{ locale }}/work-with-me.html">Work with me</a><a class="button-secondary" href="/{{ locale }}/contact.html">Contact me</a></div>
+    </section>
 
-    <section class="home-section" aria-labelledby="paths-title">
-        <div class="section-heading"><h2 id="paths-title">Build something new, or use something already built.</h2><p>The same engineering practice supports both paths. They start with different needs.</p></div>
+    <section class="home-section" aria-labelledby="capabilities-title">
+        <div class="section-heading"><h2 id="system-title">Things I can help you do</h2><p id="proof-title">Working examples make the research concrete.</p></div>
+        <div class="current-work-grid">
+            <article class="featured-work-card"><h3>Evolve a website by directing AI</h3><p>TeqCMS is the working basis for websites whose owners direct changes through ChatGPT. See the <a href="https://nf.cms.teqfw.com/" target="_blank" rel="noopener noreferrer">demonstration</a> and its <a href="https://nf.cms.teqfw.com/in-practice/ai-lounge" target="_blank" rel="noopener noreferrer">AI Lounge example</a>. This is evidence from my own use, not a promise of independent customer outcomes.</p><p><a href="/{{ locale }}/projects.html#teqcms">How it works in my projects →</a></p></article>
+            <article class="featured-work-card"><h3>Keep control of your digital representation</h3><p>PDE explores how a person can decide who may act on their behalf, which resources and operations are available, and how delegated authority is limited or withdrawn.</p><p><a href="/{{ locale }}/projects.html#pde">Explore the experimental system →</a></p></article>
+            <article class="featured-work-card"><h3>Evolve software by directing agents</h3><p>I use ADSM to make product intent, constraints, decisions and verification explicit while agents help research, implement and inspect changes. I remain responsible for what I accept.</p><p><a href="/{{ locale }}/how-it-works.html">Read how I work →</a></p></article>
+        </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="research-title">
+        <div class="section-heading"><h2 id="research-title">Four questions guide my research</h2><p>These directions overlap; they are questions I explore through practice, not a fixed roadmap.</p></div>
         <div class="fit-grid">
-            <article class="fit-card fit-card--yes"><h3>Build a product with me</h3><p>Bring a new product problem, its users, capabilities, and real constraints. I take responsibility for the architecture and engineering approach.</p><p><a href="/{{ locale }}/work-with-me.html">Work with me →</a></p></article>
-            <article class="fit-card fit-card--yes"><h3>Use a PDE capability</h3><p>Personal Digital Embassy and useful Desks are products in their own right. Explore an early deployment for your own account and compatible agents.</p><p><a href="/{{ locale }}/projects.html#pde">Explore PDE →</a></p></article>
+            <article class="fit-card"><h3>Understanding</h3><p>How can AI extend a person's thinking and memory without taking over their judgment?</p></article>
+            <article class="fit-card"><h3>Action under human control</h3><p>How can people act in digital environments through delegated capabilities they can understand and govern?</p></article>
+            <article class="fit-card"><h3>Engineering with agents</h3><p>How can people direct agents to evolve software while keeping intent and change understandable?</p></article>
+            <article class="fit-card"><h3>Economic sustainability</h3><p>What work can sustain independent activity augmented by AI, and what evidence would show that it is useful?</p></article>
         </div>
+        <p><a href="/{{ locale }}/research.html">Explore the research questions →</a></p>
     </section>
 
-    <section class="home-section home-preview--vision home-current-work" aria-labelledby="proof-title">
-        <div>
-            <p class="eyebrow">Evidence in working systems</p>
-            <h2 id="proof-title">Working systems make the practice inspectable.</h2>
-            <p>Projects here show the engineering practice in use, with their current status made explicit.</p>
-        </div>
-        <div class="current-work-grid current-work-grid--preview">
-            <article class="featured-work-card"><p class="product-status">Major ongoing proof</p><h3>Alarisa</h3><p>A multi-component product direction that tests how far this engineering system can go. It is active work, not a completed market claim.</p><p><a href="/{{ locale }}/projects/alarisa.html">See Alarisa →</a></p></article>
-            <article class="featured-work-card"><p class="product-status">Working products and systems</p><h3>PDE, TeqCMS, and more</h3><p>PDE is a practical product within the Alarisa direction; smaller systems also show the same thinking across publishing, controlled digital resources, and infrastructure.</p><p><a href="/{{ locale }}/projects.html#pde">Explore PDE and Current Work →</a></p></article>
-            <article class="featured-work-card"><p class="product-status">Foundation</p><h3>TeqFW and ADSM</h3><p>One answers how applications are built; the other keeps human-and-agent development understandable and controlled.</p><p><a href="/{{ locale }}/how-it-works.html">How I work →</a></p></article>
-        </div>
+    <section class="home-section" aria-labelledby="cooperation-title">
+        <div class="section-heading"><h2 id="paths-title">What we can explore together</h2><p id="start-title">AI-managed websites are my current concrete offer. Personal Software is a broader working hypothesis that I continue to investigate.</p></div>
+        <p>For PDE, paid deployment or Desk adaptation can be discussed separately when the software is ready. Experimental participation is invitation-only. Scope, access, rights, safety, support and price are agreed for each engagement.</p>
+        <p><a class="button-primary" href="/{{ locale }}/work-with-me.html">Current ways to work together</a> <a href="/{{ locale }}/contact.html">Contact me directly →</a></p>
     </section>
 
+    {% if recentJournal and recentJournal.items.length %}
     <section class="home-section home-preview" aria-labelledby="journal-title">
-        <div class="section-heading"><h2 id="journal-title">Ideas and evidence developed in public.</h2><p>Records of work, decisions, and learning as the practice develops.</p><p class="journal-action"><a href="/{{ locale }}/blog/">Read the Journal →</a></p></div>
-        {% if recentJournal and recentJournal.items.length %}<ul class="blog-list" role="list">{% for item in recentJournal.items %}{{ item.html | safe }}{% endfor %}</ul>{% endif %}
+        <div class="section-heading"><h2 id="journal-title">Recent notes from the work</h2><p>Observations and changes, kept in their original chronology.</p><p class="journal-action"><a href="/{{ locale }}/blog/">Read the Journal →</a></p></div>
+        <ul class="blog-list" role="list">{% for item in recentJournal.items %}{{ item.html | safe }}{% endfor %}</ul>
     </section>
+    {% endif %}
 
-    <section class="home-section home-preview--maker" aria-labelledby="maker-title">
-        <div><h2 id="maker-title">Wired Geese is my practice, not an artificial agency.</h2></div>
-        <div class="home-preview-copy"><p>You work directly with the engineer who makes and accepts consequential decisions. The name describes a growing set of AI-agent capabilities working under that human responsibility.</p></div>
-    </section>
-
-    <section class="cta-panel home-cta" aria-labelledby="start-title">
-        <div><h2 id="start-title">Which path fits your need?</h2><p>Bring a new product problem to build, or ask about deploying PDE or Telegram Desk for your own account and compatible agents.</p></div>
-        <div class="home-cta-actions"><a class="button-primary" href="/{{ locale }}/contact.html?topic=product">Build a product with me</a><a class="home-cta-secondary" href="/{{ locale }}/contact.html?topic=pde">Ask about PDE</a></div>
+    <section class="home-section" aria-labelledby="discover-title">
+        <div class="section-heading"><h2 id="discover-title">Look closer</h2><p id="maker-title">I am the person responsible for my research, decisions and accepted work.</p><p>Find the systems, evidence and history behind this work.</p></div>
+        <div class="fit-grid">
+            <article class="fit-card"><h3>Research</h3><p>Follow the questions and the systems that help me explore them.</p><a href="/{{ locale }}/research.html">Research →</a></article>
+            <article class="fit-card"><h3>Projects</h3><p>See what each system does, its current status and supporting evidence.</p><a href="/{{ locale }}/projects.html">Projects →</a></article>
+            <article class="fit-card"><h3>About</h3><p>Learn about my path, motivation and current practice.</p><a href="/{{ locale }}/about.html">About me →</a></article>
+            <article class="fit-card"><h3>Books and Library</h3><p>Read longer-form work and technical reference material.</p><a href="/{{ locale }}/products/">Books</a> · <a href="/{{ locale }}/library/">Library</a></article>
+        </div>
+        <p><a href="/{{ locale }}/projects/portfolio.html">Portfolio</a> · <a href="/{{ locale }}/projects/archive.html">Development archive</a></p>
     </section>
 </div>
 {% endblock %}

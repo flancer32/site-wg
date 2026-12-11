@@ -6,17 +6,17 @@ import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-test('About leads with the current agent-directed practice rather than a freelancer CV', async () => {
-    const currentIdentity = {
-        en: /software maker building primarily through AI agents/i,
-        ru: /создатель ПО, который разрабатывает главным образом через ИИ-агентов/u,
-        es: /creador experimentado de software que construye principalmente mediante agentes de IA/u,
+test('About explains identity, motivation, and professional path in each locale', async () => {
+    const identity = {
+        en: /independent practical researcher and software maker/i,
+        ru: /практический исследователь и создатель программного обеспечения/iu,
+        es: /investigador práctico independiente y creador de software/iu,
     };
-    for (const [locale, expectedIdentity] of Object.entries(currentIdentity)) {
-        const source = await fs.readFile(path.join(root, 'tmpl', 'web', locale, 'about.html'), 'utf8');
-        assert.match(source, expectedIdentity, `${locale}: current identity remains primary`);
-        assert.match(source, /Alarisa/);
-        assert.match(source, /PDE/);
-        assert.doesNotMatch(source, /Vue|Quasar|Knex|HTML\/XML|CSS, JSON/u, `${locale}: omits generic capability inventory`);
+    for (const [locale, expected] of Object.entries(identity)) {
+        const source = await fs.readFile(path.join(root, 'tmpl/web', locale, 'about.html'), 'utf8');
+        assert.match(source, expected, `${locale}: identity`);
+        assert.match(source, /late 1990s|1990-х|finales de los años noventa/iu, `${locale}: professional path`);
+        assert.match(source, /Journal|Журнал|Bitácora/);
+        assert.doesNotMatch(source, /Vue|Quasar|Knex|HTML\/XML|CSS, JSON/u, `${locale}: no generic skill inventory`);
     }
 });

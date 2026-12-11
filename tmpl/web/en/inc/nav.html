@@ -13,11 +13,12 @@
         <div class="site-menu" id="site-menu" data-open="false">
             <nav class="primary-nav" aria-label="Primary navigation">
                 <a href="/{{ locale }}/work-with-me.html">Work with me</a>
+                <a href="/{{ locale }}/research.html">Research</a>
+                <a href="/{{ locale }}/projects.html">Projects</a>
                 <a href="/{{ locale }}/blog/">Journal</a>
-                <a href="/{{ locale }}/how-it-works.html">How I work</a>
-                <a href="/{{ locale }}/projects.html">Current Work</a>
+                <a href="/{{ locale }}/about.html">About</a>
             </nav>
-            <a class="header-action" href="/{{ locale }}/contact.html?topic=product">Discuss your product</a>
+            <a class="header-action" href="/{{ locale }}/contact.html">Contact</a>
             <div class="locale-switcher" role="group" aria-label="Language">
                 {% for loc in allowedLocales %}
                 {% if loc == locale %}

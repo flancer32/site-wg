@@ -1,118 +1,18 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}How it works — accountable AI-assisted software by Alex Gusev{% endblock %}
-{% block description %}How Alex Gusev uses AI agents, explicit context, verification, and adaptable software architecture while remaining responsible for the products he delivers.{% endblock %}
+{% block title %}How I work — Alex Gusev{% endblock %}
+{% block description %}I direct AI agents to help evolve software while retaining intent, decisions, verification, acceptance and responsibility.{% endblock %}
 
 {% block content %}
 <article class="product-detail-page how-it-works-page">
-    <header class="product-detail-opening">
-        <div>
-            <p class="product-status">Wired Geese</p>
-            <h1>How I work</h1>
-            <p class="lead">I remain responsible for the product and primarily develop it by directing AI agents.</p>
-            <p>This is the working model behind the products I make: human direction, substantial agent execution, explicit knowledge, and checks before a change is accepted.</p>
-        </div>
-        <aside class="product-detail-summary" aria-label="Working model summary">
-            <strong>Human direction, agent execution.</strong>
-            <span>Intent, boundaries, review, and responsibility remain with me.</span>
-        </aside>
-    </header>
-
-    <section class="home-section product-detail-section" aria-labelledby="responsibility-title">
-        <div class="section-heading">
-            <h2 id="responsibility-title">A person remains answerable for what is built.</h2>
-        </div>
-        <div class="product-use-grid">
-            <article><h3>Intent</h3><p>I decide which problem matters and what a useful product outcome means.</p></article>
-            <article><h3>Priorities</h3><p>I choose the next work, trade-offs, and the boundaries worth protecting.</p></article>
-            <article><h3>Acceptance</h3><p>I review important product and engineering decisions before they become an accepted change.</p></article>
-            <article><h3>Responsibility</h3><p>I remain responsible for what is delivered; agents do not own the product or its human consequences.</p></article>
-        </div>
-    </section>
-
-    <section class="product-detail-split" aria-labelledby="agents-title">
-        <div>
-            <p class="eyebrow">Agents do real work</p>
-            <h2 id="agents-title">Agents are named participants in the work.</h2>
-        </div>
-        <div>
-            <p>I define intent, architecture, constraints, context, decomposition, and acceptance boundaries. AI agents research, analyse, implement, inspect, test, document, maintain, and help with migration work. That is substantial direct engineering work within an explicitly directed product effort.</p>
-            <p>Wired Geese reworks the image of hired Wild Geese for digital work: capable AI agents join an authorized job under my direction. I remain the accountable human maker, while F. Lancer, SIA is the legal entity for formal commercial relationships.</p>
-        </div>
-    </section>
-
-    <section class="home-section product-detail-section" aria-labelledby="context-title">
-        <div class="section-heading">
-            <h2 id="context-title">Important product knowledge is made explicit.</h2>
-        </div>
-        <div class="product-detail-split">
-            <div><p>Product meaning should not exist only in my memory, source code, chat history, or an agent’s temporary context window.</p></div>
-            <div><p>I use ADSM—Agent-Driven Software Management—to maintain structured cognitive context: product purpose, architecture, constraints, decisions, environment knowledge, and expectations for verification. It gives people and agents a durable basis for later work, review, and change.</p></div>
-        </div>
-    </section>
-
-    <section class="product-detail-split product-detail-split--trust" aria-labelledby="change-title">
-        <div>
-            <h2 id="change-title">Designed for change, checked before acceptance.</h2>
-        </div>
-        <div>
-            <p>Where it fits the product, I use TeqFW as an application platform for modular JavaScript and web software. Its modular structure, inversion of control, and late binding make it practical to replace or extend parts without rebuilding everything.</p>
-            <p>I accept agent output through an explicit loop: intent → agent work → inspection, tests, type or static checks, rendered behavior, and context comparison → accepted change. Human review remains part of the loop.</p>
-            <p>My broader practice changes through the same work: build → observe → understand → document → change the approach → build again. TeqFW, ADSM, contextual practice, and the agent workflow are tools I revise from results in real systems—not a universal recipe for every team.</p>
-        </div>
-    </section>
-
-    <section class="home-section product-detail-section" aria-labelledby="control-title">
-        <div class="section-heading">
-            <h2 id="control-title">Hosting and trust boundaries are discussed explicitly.</h2>
-        </div>
-        <div class="product-use-grid">
-            <article><h3>Where it runs</h3><p>Depending on the product and agreement, software may run on your infrastructure, a dedicated VPS, another controlled host, or appropriate experimental infrastructure I manage.</p></article>
-            <article><h3>Credentials</h3><p>Before sensitive access is used, we clarify where credentials or session data are stored and what they can reach.</p></article>
-            <article><h3>Control</h3><p>We make the server owner, administrative access, update responsibility, and operational boundary clear.</p></article>
-            <article><h3>Revocation</h3><p>Access can be discussed as an explicit part of setup, including how it can later be removed or revoked.</p></article>
-        </div>
-    </section>
-
-    <section class="product-detail-split" aria-labelledby="adapt-title">
-        <div>
-            <h2 id="adapt-title">Start with a useful outcome and clear limits.</h2>
-        </div>
-        <div>
-            <p>Tell me about the new product or isolated system you need to build. We can establish its users, capabilities, and constraints, then decide whether this engineering approach is a fit.</p>
-            <p><a href="/{{ locale }}/contact.html?topic=product">Discuss a possible product →</a></p>
-        </div>
-    </section>
-
-    <section class="home-section product-detail-section" aria-labelledby="evidence-title">
-        <div class="section-heading">
-            <h2 id="evidence-title">I use this model across my own software estate.</h2>
-        </div>
-        <div class="product-detail-split">
-            <div><p>Repositories make current practice inspectable across the TeqFW foundation, working software and infrastructure, the multi-component Alarisa system, PDE and Desks, and real sites.</p></div>
-            <div><p><a href="https://github.com/teqfw/di" target="_blank" rel="noopener noreferrer">TeqFW foundation</a> · <a href="https://github.com/flancer32/teq-cms" target="_blank" rel="noopener noreferrer">TeqCMS</a> · <a href="https://github.com/flancer32/alarisa" target="_blank" rel="noopener noreferrer">Alarisa</a> · <a href="https://pde.network/" target="_blank" rel="noopener noreferrer">PDE</a> · <a href="https://github.com/flancer32/site_wg" target="_blank" rel="noopener noreferrer">wiredgeese.com</a></p><p><a href="/{{ locale }}/projects.html">Current Work</a> states present product status; the <a href="/{{ locale }}/blog/">Journal</a> records the chronology behind it.</p></div>
-        </div>
-    </section>
-
-    <section class="product-detail-split" aria-labelledby="continuity-title">
-        <div>
-            <h2 id="continuity-title">Future work need not begin by reverse-engineering intent from code alone.</h2>
-        </div>
-        <div>
-            <p>When an agreement covers it, relevant product knowledge can accompany software so I, another accountable human working with agents, or a customer’s development team can continue the work. Source code, licensing, access, and the precise transfer scope remain separate commercial decisions.</p>
-            <p>Personal Digital Embassy (PDE) is one independently useful, modular technical system that emerged while exploring Alarisa-related problems. It can support products without becoming a prerequisite for understanding or using them.</p>
-        </div>
-    </section>
-
-    <section class="cta-panel product-detail-cta" aria-labelledby="products-title">
-        <div>
-            <h2 id="products-title">Choose a useful next conversation.</h2>
-            <p>Inspect Current Work and the Journal, read the books, or discuss a new product directly.</p>
-        </div>
-        <div class="home-cta-actions">
-            <a class="button-primary" href="/{{ locale }}/work-with-me.html">Work with me</a>
-            <a class="home-cta-secondary" href="/{{ locale }}/projects.html">Current Work</a>
-        </div>
-    </section>
+    <header class="product-detail-opening"><div><p class="product-status">My practice</p><h1>How I work</h1><p class="lead">I direct AI agents to help research, implement and inspect changes. I remain responsible for intent and what I accept.</p><p>This is a practice I develop through my own software, not a universal recipe or a guarantee of results.</p></div><aside class="product-detail-summary" aria-label="Practice summary"><strong>Human direction, agent participation.</strong><span>Intent, constraints, review and acceptance remain human responsibilities.</span></aside></header>
+    <section class="home-section product-detail-section" aria-labelledby="responsibility-title"><div class="section-heading"><h2 id="responsibility-title">A person remains accountable</h2></div><p>I choose what matters, authorize work, assess consequences and accept or reject results. Tools and recorded context do not replace human judgment.</p><div class="product-use-grid"><article><h3 id="agents-title">Agents do substantial work</h3><p>Agents can research, analyse, implement, inspect, test and document within the task I direct.</p></article><article><h3 id="context-title">Knowledge is made explicit</h3><p>ADSM helps me record product purpose, architecture, constraints, decisions, environment and verification expectations.</p></article></div></section>
+    <section class="product-detail-split" aria-labelledby="change-title"><div><p class="eyebrow">A working loop I can inspect</p><h2 id="change-title">Observe and revise as work progresses</h2></div><div><p>I set direction, work with agents, inspect the result using relevant evidence and rendered behavior, then decide whether to accept the change.</p><p>My practice loop is build → observe → understand → document → change the approach → build again. It changes when evidence calls for it; it is not a universal recipe.</p></div></section>
+    <section class="home-section product-detail-section" aria-labelledby="control-title"><div class="section-heading"><h2 id="control-title">Control and access boundaries stay explicit</h2></div><p>For work with another person, we clarify who authorizes consequential actions, what systems and resources may be accessed, and where responsibility lies. A system or agent does not acquire authority simply because it can connect to a service.</p></section>
+    <section class="product-detail-split" aria-labelledby="systems-title"><div><p class="eyebrow">Systems behind the practice</p><h2 id="systems-title">Capabilities come before tool names</h2></div><div><p><a href="/{{ locale }}/projects.html#adsm">ADSM</a> is my practice for directing software evolution with agents. <a href="/{{ locale }}/projects.html#teqfw">TeqFW</a> is a technical North Star for some of my web and JavaScript systems. <a href="/{{ locale }}/projects.html#teqcms">TeqCMS</a> is the working basis for my AI-managed website example.</p><p>These systems are developed through use. Their existence does not establish universal effectiveness or independent customer outcomes.</p></div></section>
+    <section class="home-section product-detail-section" aria-labelledby="adapt-title"><div class="section-heading"><h2 id="adapt-title">Adapt this practice to a concrete need</h2></div><p>We can discuss the capability, evidence and constraints that matter before deciding whether work is a fit. AI-managed websites are the current offer; other work depends on readiness and an individual agreement.</p></section>
+    <section class="home-section product-detail-section" aria-labelledby="evidence-title"><div class="section-heading"><h2 id="evidence-title">I apply this practice to my own software</h2></div><p>I use this agent-directed approach across my own software estate, including wiredgeese.com. Its <a href="https://github.com/flancer32/site-wg" target="_blank" rel="noopener noreferrer">public repository</a>, alongside the <a href="https://github.com/flancer32/teq-cms" target="_blank" rel="noopener noreferrer">TeqCMS</a> and <a href="https://github.com/flancer32/alarisa" target="_blank" rel="noopener noreferrer">Alarisa</a> repositories, offers a small set of inspectable sources. This does not mean agents execute inside the public website runtime.</p><p>These examples show my own development practice, not independent customer outcomes or a universally effective method.</p></section>
+    <section class="product-detail-split" aria-labelledby="continuity-title"><div><h2 id="continuity-title">Every collaboration needs clear terms</h2></div><div><p>When we work together, scope, access, rights, safety, support, price and delivery require separate agreement. No promise of source transfer, autonomous maintenance or a particular result is implied.</p><p><a href="/{{ locale }}/projects.html">See projects →</a> · <a href="/{{ locale }}/blog/">Read dated observations →</a></p></div></section>
+    <section class="cta-panel" aria-labelledby="products-title"><div><h2 id="products-title">Discuss a concrete capability</h2><p>AI-managed websites are the current offer. Other work depends on readiness and an individual agreement.</p></div><div class="home-cta-actions"><a class="button-primary" href="/{{ locale }}/work-with-me.html">Work with me</a><a class="home-cta-secondary" href="/{{ locale }}/contact.html">Contact me</a></div></section>
 </article>
 {% endblock %}

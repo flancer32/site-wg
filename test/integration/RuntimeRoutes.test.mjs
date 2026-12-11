@@ -52,7 +52,8 @@ test('real CMS serves Journal indexes and localized HTML and Markdown', async ()
                     for (const anchor of ['pde', 'telegram-desk', 'shared-files-desk', 'teqcms']) assert.ok(html.includes(`id="${anchor}"`), anchor);
                     assert.ok(html.includes(`/${locale}/projects/portfolio.html`));
                     assert.ok(html.includes(`/${locale}/projects/archive.html`));
-                    assert.doesNotMatch(html, /id="(?:mindstream|rehapp)"/);
+                    assert.ok(html.includes('id="mindstream"'));
+                    assert.doesNotMatch(html, /id="rehapp"/);
                 } else {
                     const ids = page.includes('portfolio') ? ['rehapp', 'santegra', 'domotehnika'] : ['tg-wa-blog-post', 'mindstream', 'svyazist', 'smtp-logger', 'nutrilog', 'pwa-wallet', 'remote-console', 'deepgram', 'webauthn', 'browser-oauth2', 'bwl'];
                     for (const id of ids) assert.ok(html.includes(`id="${id}"`), `${route}#${id}`);

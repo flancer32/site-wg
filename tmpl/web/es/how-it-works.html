@@ -1,118 +1,18 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Cómo funciona — software responsable asistido por IA de Alex Gusev{% endblock %}
-{% block description %}Cómo Alex Gusev utiliza agentes de IA, contexto explícito, verificación y una arquitectura adaptable, manteniendo la responsabilidad por los productos que entrega.{% endblock %}
+{% block title %}Cómo trabajo — Alex Gusev{% endblock %}
+{% block description %}Dirijo agentes de IA para ayudar a evolucionar software y conservo la responsabilidad sobre la intención, las decisiones, la verificación y lo que acepto.{% endblock %}
 
 {% block content %}
 <article class="product-detail-page how-it-works-page">
-    <header class="product-detail-opening">
-        <div>
-            <p class="product-status">Wired Geese</p>
-            <h1>Cómo trabajo</h1>
-            <p class="lead">Sigo siendo responsable del producto. Mi interfaz principal de desarrollo es dirigir agentes de IA.</p>
-            <p>Este es el modelo de trabajo detrás de los productos que creo: dirección humana, ejecución sustancial por agentes, conocimiento explícito y comprobaciones antes de aceptar un cambio.</p>
-        </div>
-        <aside class="product-detail-summary" aria-label="Resumen del modelo de trabajo">
-            <strong>Dirección humana, ejecución de agentes.</strong>
-            <span>La intención, los límites, la revisión y la responsabilidad siguen siendo míos.</span>
-        </aside>
-    </header>
-
-    <section class="home-section product-detail-section" aria-labelledby="responsibility-title">
-        <div class="section-heading">
-            <h2 id="responsibility-title">Una persona sigue respondiendo por lo que se construye.</h2>
-        </div>
-        <div class="product-use-grid">
-            <article><h3>Intención</h3><p>Decido qué problema importa y qué significa un resultado útil del producto.</p></article>
-            <article><h3>Prioridades</h3><p>Elijo el siguiente trabajo, las decisiones de compromiso y los límites que merece la pena proteger.</p></article>
-            <article><h3>Aceptación</h3><p>Reviso las decisiones importantes de producto e ingeniería antes de que se conviertan en un cambio aceptado.</p></article>
-            <article><h3>Responsabilidad</h3><p>Sigo siendo responsable de lo entregado; los agentes no son dueños del producto ni de sus consecuencias humanas.</p></article>
-        </div>
-    </section>
-
-    <section class="product-detail-split" aria-labelledby="agents-title">
-        <div>
-            <p class="eyebrow">Los agentes hacen trabajo real</p>
-            <h2 id="agents-title">Los agentes son participantes identificados en el trabajo.</h2>
-        </div>
-        <div>
-            <p>Defino la intención, la arquitectura, las restricciones, el contexto, la descomposición y los límites de aceptación. Los agentes de IA investigan, analizan, implementan, inspeccionan, prueban, documentan, mantienen y ayudan con migraciones. Es trabajo directo de ingeniería sustancial dentro de un esfuerzo de producto dirigido de forma explícita.</p>
-            <p>Wired Geese replantea para el trabajo digital la imagen de los Wild Geese contratados: agentes capaces se suman a una tarea autorizada bajo mi dirección. Sigo siendo el creador humano responsable, mientras que F. Lancer, SIA es la entidad jurídica para relaciones comerciales formales.</p>
-        </div>
-    </section>
-
-    <section class="home-section product-detail-section" aria-labelledby="context-title">
-        <div class="section-heading">
-            <h2 id="context-title">El conocimiento importante del producto se hace explícito.</h2>
-        </div>
-        <div class="product-detail-split">
-            <div><p>El significado del producto no debería existir solo en mi memoria, el código fuente, el historial de chats o la ventana temporal de contexto de un agente.</p></div>
-            <div><p>Uso ADSM —Agent-Driven Software Management— para mantener un contexto cognitivo estructurado: propósito del producto, arquitectura, restricciones, decisiones, conocimiento del entorno y expectativas de verificación. Da a personas y agentes una base duradera para el trabajo posterior, la revisión y el cambio.</p></div>
-        </div>
-    </section>
-
-    <section class="product-detail-split product-detail-split--trust" aria-labelledby="change-title">
-        <div>
-            <h2 id="change-title">Diseñado para cambiarse, comprobado antes de aceptarse.</h2>
-        </div>
-        <div>
-            <p>Cuando encaja con el producto, uso TeqFW como plataforma de aplicaciones para software web y JavaScript modular. Su estructura modular, inversión de control y enlace tardío hacen práctico sustituir o ampliar partes sin reconstruirlo todo.</p>
-            <p>Acepto la salida de los agentes mediante un ciclo explícito: intención → trabajo del agente → inspección, pruebas, comprobaciones estáticas o de tipos, comportamiento renderizado y comparación con el contexto → cambio aceptado. La revisión humana sigue formando parte del ciclo.</p>
-            <p>Mi práctica más amplia cambia a través del mismo trabajo: construir → observar → comprender → documentar → cambiar el enfoque → construir de nuevo. TeqFW, ADSM, la práctica contextual y el flujo de agentes son herramientas que reviso a partir de resultados en sistemas reales, no una receta universal para todos los equipos.</p>
-        </div>
-    </section>
-
-    <section class="home-section product-detail-section" aria-labelledby="control-title">
-        <div class="section-heading">
-            <h2 id="control-title">El alojamiento y los límites de confianza se conversan explícitamente.</h2>
-        </div>
-        <div class="product-use-grid">
-            <article><h3>Dónde se ejecuta</h3><p>Según el producto y el acuerdo, el software puede ejecutarse en tu infraestructura, un VPS dedicado, otro host controlado o una infraestructura experimental apropiada que gestiono.</p></article>
-            <article><h3>Credenciales</h3><p>Antes de usar acceso sensible, aclaramos dónde se guardan las credenciales o los datos de sesión y a qué pueden acceder.</p></article>
-            <article><h3>Control</h3><p>Hacemos explícitos el propietario del servidor, el acceso administrativo, la responsabilidad de las actualizaciones y el límite operativo.</p></article>
-            <article><h3>Revocación</h3><p>El acceso puede tratarse como parte explícita de la configuración, incluido cómo eliminarlo o revocarlo después.</p></article>
-        </div>
-    </section>
-
-    <section class="product-detail-split" aria-labelledby="adapt-title">
-        <div>
-            <h2 id="adapt-title">Empieza con un resultado útil y límites claros.</h2>
-        </div>
-        <div>
-            <p>Cuéntame qué producto nuevo o sistema aislado necesitas construir. Podemos establecer sus usuarios, capacidades y restricciones, y después decidir si este enfoque de ingeniería encaja.</p>
-            <p><a href="/{{ locale }}/contact.html?topic=product">Hablar de un posible producto →</a></p>
-        </div>
-    </section>
-
-    <section class="home-section product-detail-section" aria-labelledby="evidence-title">
-        <div class="section-heading">
-            <h2 id="evidence-title">Uso este modelo en mi propio ecosistema de software.</h2>
-        </div>
-        <div class="product-detail-split">
-            <div><p>Los repositorios hacen que la práctica actual sea inspeccionable en los fundamentos de TeqFW, el software y la infraestructura en funcionamiento, el sistema Alarisa de varios componentes, PDE y Desks, y sitios reales.</p></div>
-            <div><p><a href="https://github.com/teqfw/di" target="_blank" rel="noopener noreferrer">Fundamento de TeqFW</a> · <a href="https://github.com/flancer32/teq-cms" target="_blank" rel="noopener noreferrer">TeqCMS</a> · <a href="https://github.com/flancer32/alarisa" target="_blank" rel="noopener noreferrer">Alarisa</a> · <a href="https://pde.network/" target="_blank" rel="noopener noreferrer">PDE</a> · <a href="https://github.com/flancer32/site_wg" target="_blank" rel="noopener noreferrer">wiredgeese.com</a></p><p><a href="/{{ locale }}/projects.html">Trabajo actual</a> indica el estado presente de los productos; la <a href="/{{ locale }}/blog/">Bitácora</a> registra la cronología que lo sustenta.</p></div>
-        </div>
-    </section>
-
-    <section class="product-detail-split" aria-labelledby="continuity-title">
-        <div>
-            <h2 id="continuity-title">El trabajo futuro no tiene que empezar reconstruyendo la intención a partir del código solamente.</h2>
-        </div>
-        <div>
-            <p>Cuando un acuerdo lo contempla, el conocimiento relevante del producto puede acompañar al software para que yo, otra persona responsable que trabaje con agentes o el equipo de desarrollo del cliente puedan continuar el trabajo. El código fuente, las licencias, el acceso y el alcance exacto de la transferencia siguen siendo decisiones comerciales separadas.</p>
-            <p>Personal Digital Embassy (PDE) es un sistema técnico modular e independientemente útil que surgió al explorar problemas relacionados con Alarisa. Puede apoyar productos sin convertirse en un requisito para entenderlos o utilizarlos.</p>
-        </div>
-    </section>
-
-    <section class="cta-panel product-detail-cta" aria-labelledby="products-title">
-        <div>
-            <h2 id="products-title">Elige una conversación útil para el siguiente paso.</h2>
-            <p>Revisa Trabajo actual y la Bitácora, lee los libros o habla directamente de un producto nuevo.</p>
-        </div>
-        <div class="home-cta-actions">
-            <a class="button-primary" href="/{{ locale }}/work-with-me.html">Trabaja conmigo</a>
-            <a class="home-cta-secondary" href="/{{ locale }}/projects.html">Trabajo actual</a>
-        </div>
-    </section>
+    <header class="product-detail-opening"><div><p class="product-status">Mi práctica</p><h1>Cómo trabajo</h1><p class="lead">Dirijo agentes de IA para investigar, implementar e inspeccionar cambios. Sigo siendo responsable de la intención y de lo que acepto.</p><p>Desarrollo esta práctica mediante mi propio software; no es una receta universal ni una garantía de resultados.</p></div><aside class="product-detail-summary" aria-label="Resumen de la práctica"><strong>Dirección humana, participación de agentes.</strong><span>La intención, los límites, la revisión y la aceptación siguen siendo responsabilidades humanas.</span></aside></header>
+    <section class="home-section product-detail-section" aria-labelledby="responsibility-title"><div class="section-heading"><h2 id="responsibility-title">Una persona sigue siendo responsable</h2></div><p>Decido qué importa, autorizo el trabajo, evalúo las consecuencias y acepto o rechazo los resultados. Las herramientas y el contexto registrado no sustituyen el criterio humano.</p><div class="product-use-grid"><article><h3 id="agents-title">Los agentes hacen trabajo sustancial</h3><p>Pueden investigar, analizar, implementar, inspeccionar, probar y documentar dentro de la tarea que dirijo.</p></article><article><h3 id="context-title">El conocimiento se hace explícito</h3><p>ADSM me ayuda a registrar el propósito del producto, la arquitectura, las restricciones, las decisiones, el entorno y las expectativas de verificación.</p></article></div></section>
+    <section class="product-detail-split" aria-labelledby="change-title"><div><p class="eyebrow">Un ciclo de trabajo que puedo inspeccionar</p><h2 id="change-title">Observar y revisar a medida que avanza el trabajo</h2></div><div><p>Marco la dirección, trabajo con agentes, inspecciono el resultado mediante evidencia pertinente y comportamiento renderizado y luego decido si acepto el cambio.</p><p>Mi ciclo de práctica es construir → observar → comprender → documentar → cambiar el enfoque → construir de nuevo. Lo reviso cuando la evidencia lo exige; no es una receta universal.</p></div></section>
+    <section class="home-section product-detail-section" aria-labelledby="control-title"><div class="section-heading"><h2 id="control-title">Los límites de control y acceso quedan explícitos</h2></div><p>Cuando trabajo con otra persona, aclaramos quién autoriza las acciones importantes, a qué sistemas y recursos se puede acceder y quién es responsable. Un sistema o agente no obtiene autoridad solo porque pueda conectarse a un servicio.</p></section>
+    <section class="product-detail-split" aria-labelledby="systems-title"><div><p class="eyebrow">Sistemas que forman parte de la práctica</p><h2 id="systems-title">Primero las capacidades, después los nombres de las herramientas</h2></div><div><p><a href="/{{ locale }}/projects.html#adsm">ADSM</a> es mi práctica para dirigir la evolución del software con agentes. <a href="/{{ locale }}/projects.html#teqfw">TeqFW</a> es una referencia técnica fundamental para algunos de mis sistemas web y JavaScript. <a href="/{{ locale }}/projects.html#teqcms">TeqCMS</a> es la base funcional del ejemplo de un sitio gestionado con IA.</p><p>Estos sistemas evolucionan mediante el uso. Su existencia no demuestra una eficacia universal ni resultados independientes para clientes.</p></div></section>
+    <section class="home-section product-detail-section" aria-labelledby="adapt-title"><div class="section-heading"><h2 id="adapt-title">Adaptar esta práctica a una necesidad concreta</h2></div><p>Podemos hablar de la capacidad, la evidencia y las restricciones que importan antes de decidir si el trabajo encaja. Los sitios web gestionados con IA son la oferta actual; el resto depende de la preparación y de un acuerdo individual.</p></section>
+    <section class="home-section product-detail-section" aria-labelledby="evidence-title"><div class="section-heading"><h2 id="evidence-title">Aplico esta práctica a mi propio software</h2></div><p>Uso este enfoque de desarrollo dirigido por agentes en mi propio software, incluido wiredgeese.com. Su <a href="https://github.com/flancer32/site-wg" target="_blank" rel="noopener noreferrer">repositorio público</a>, junto con los repositorios de <a href="https://github.com/flancer32/teq-cms" target="_blank" rel="noopener noreferrer">TeqCMS</a> y <a href="https://github.com/flancer32/alarisa" target="_blank" rel="noopener noreferrer">Alarisa</a>, ofrece un pequeño conjunto de fuentes que se pueden inspeccionar. Esto no significa que los agentes se ejecuten dentro del entorno de ejecución del sitio público.</p><p>Estos ejemplos muestran mi propia práctica de desarrollo, no resultados independientes para clientes ni un método universalmente eficaz.</p></section>
+    <section class="product-detail-split" aria-labelledby="continuity-title"><div><h2 id="continuity-title">Cada colaboración necesita condiciones claras</h2></div><div><p>Si colaboramos, hay que acordar por separado el alcance, el acceso, los derechos, la seguridad, el soporte, el precio y la entrega. No se implica la transferencia del código fuente, el mantenimiento autónomo ni un resultado determinado.</p><p><a href="/{{ locale }}/projects.html">Ver proyectos →</a> · <a href="/{{ locale }}/blog/">Leer observaciones fechadas →</a></p></div></section>
+    <section class="cta-panel" aria-labelledby="products-title"><div><h2 id="products-title">Hablemos de una capacidad concreta</h2><p>Los sitios web gestionados con IA son la oferta actual. El resto depende de la preparación y de un acuerdo individual.</p></div><div class="home-cta-actions"><a class="button-primary" href="/{{ locale }}/work-with-me.html">Trabaja conmigo</a><a class="home-cta-secondary" href="/{{ locale }}/contact.html">Contacta conmigo</a></div></section>
 </article>
 {% endblock %}

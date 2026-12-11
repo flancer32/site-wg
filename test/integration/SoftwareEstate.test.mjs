@@ -30,7 +30,7 @@ const canonicalUrls = [
     'https://github.com/flancer32/pde-runtime',
     'https://github.com/flancer32/pde-desk-telegram',
     'https://github.com/flancer32/pde-desk-files',
-    'https://github.com/flancer32/site_wg',
+    'https://github.com/flancer32/site-wg',
     'https://github.com/flancer32/site-teqfw',
 ];
 

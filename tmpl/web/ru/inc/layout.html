@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>{% block title %}Wired Geese — программные продукты Алекса Гусева{% endblock %}</title>
-    <meta name="description" content="{% block description %}Программные продукты Алекса Гусева для людей и их ИИ-агентов.{% endblock %}"/>
+    <title>{% block title %}Wired Geese — практические исследования Алекса Гусева{% endblock %}</title>
+    <meta name="description" content="{% block description %}Практические исследования Алекса Гусева о том, что ещё люди могут делать с ИИ.{% endblock %}"/>
     <meta name="theme-color" content="#f2f5f2"/>
     {% if isNotFound %}<meta name="robots" content="noindex,follow"/>{% endif %}
-    <meta property="og:site_name" content="Алекс Гусев — Wired Geese"/>
+    <meta property="og:site_name" content="Wired Geese · практические исследования Алекса Гусева"/>
     {% if canonicalUrl %}
         <link rel="canonical" href="{{ canonicalUrl }}">
     {% endif %}
@@ -25,18 +25,18 @@
     {% block html_head_extra %}{% endblock %}
 </head>
 <body>
-<a class="skip-link" href="#main-content">Перейти к содержанию</a>
+<a class="skip-link" href="#main-content">К основному содержимому</a>
 {% include "inc/nav.html" %}
 <main class="site-main" id="main-content" tabindex="-1">
     {% block content %}{% endblock %}
     {% if journalRelations and journalRelations.length %}
     <aside class="journal-relations" aria-labelledby="related-current-work-title">
-        <p class="eyebrow">Связанная текущая работа</p>
-        <h2 id="related-current-work-title">Что верно сейчас</h2>
+        <p class="eyebrow">Статус связанного проекта</p>
+        <h2 id="related-current-work-title">Что описано сейчас</h2>
         <ul>
             {% for relation in journalRelations %}
             {% if relation == 'alarisa' %}
-            <li><a href="/{{ locale }}/projects/alarisa.html">Alarisa — текущий статус</a></li>
+            <li><a href="/{{ locale }}/projects/alarisa.html">Alarisa — текущее направление</a></li>
             {% elif relation == 'pde' %}
             <li><a href="/{{ locale }}/projects.html#pde">PDE — текущий статус</a></li>
             {% elif relation == 'telegram-desk' %}
@@ -48,14 +48,14 @@
             {% endif %}
             {% endfor %}
         </ul>
-        <p>Эта запись Журнала фиксирует изменение в тот момент. Принятый текущий статус указан на странице «Текущая работа».</p>
+        <p>Эта датированная запись Журнала фиксирует изменение на тот момент. На странице «Проекты» системы описаны в их нынешнем состоянии.</p>
     </aside>
     {% endif %}
     {% if isPublication %}
     <aside class="discussion-cta">
         <div>
             <p class="eyebrow">Продолжить разговор</p>
-            <h2>Есть вопрос или другой взгляд?</h2>
+            <h2>Вопросы или другая точка зрения?</h2>
             <p>Рабочие заметки и новые материалы я публикую в Telegram-канале Alex Gusev Lab.</p>
         </div>
         <a href="https://t.me/alexgusev_lab_ru" target="_blank" rel="noopener">Открыть Telegram →</a>

@@ -1,7 +1,7 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Wired Geese — веб-продукты, созданные Алексом Гусевым{% endblock %}
-{% block description %}Алекс Гусев создаёт новые веб-приложения и программные продукты в собственной инженерной системе: TeqFW, ADSM и ИИ-агенты под руководством человека.{% endblock %}
+{% block title %}Wired Geese — практические исследования Алекса Гусева{% endblock %}
+{% block description %}Я, Алекс Гусев, независимый практический исследователь. Изучаю, что ещё люди могут делать с ИИ, создавая работающие сайты, средства контролируемого цифрового представительства и развивая ПО с помощью агентов.{% endblock %}
 
 {% block html_head_extra %}
 <link rel="stylesheet" href="/styles/blog.css">
@@ -9,67 +9,55 @@
 
 {% block content %}
 <div class="home-page">
-    <div class="home-opening">
-        <section class="home-hero" aria-labelledby="home-title">
-            <p class="eyebrow">Wired Geese — Алекс Гусев</p>
-            <h1 id="home-title">Я создаю новые веб-продукты, направляя ИИ-агентов в собственной инженерной системе.</h1>
-            <p class="lead">Принесите проблему продукта, людей, которым он должен служить, и важные ограничения. Я определяю архитектуру и границы принятия; агенты выполняют значительную часть непосредственной реализации; я отвечаю за принятое нами ПО.</p>
-            <div class="hero-links">
-                <a class="button-primary" href="/{{ locale }}/work-with-me.html">Работайте со мной</a>
-            </div>
-        </section>
-        <section class="home-products" aria-labelledby="system-title">
-            <div class="home-products-heading">
-                <h2 id="system-title">Цельная система, созданная в реальной работе.</h2>
-            </div>
-            <div class="product-collection">
-                <article class="product-preview">
-                    <h3>Цельный способ создавать</h3>
-                    <p>TeqFW, модульная архитектура, JavaScript на клиенте и сервере, внедрение зависимостей, Node.js и возможности Web Platform составляют инженерную систему, выросшую из реальной работы, а не технологическое меню.</p>
-                    <p>Я меняю эту систему, когда работающее ПО показывает, как сделать следующее изменение более управляемым и полезным.</p>
-                </article>
-                <article class="product-preview">
-                    <h3>ИИ-агенты — мой основной интерфейс разработки</h3>
-                    <p>Я больше не пишу вручную большую часть кода реализации. Я направляю агентов в анализе, реализации, тестировании и документировании, а сам задаю замысел, ограничения, декомпозицию, проверку и принятие.</p>
-                </article>
-            </div>
-        </section>
-    </div>
+    <section class="home-hero" aria-labelledby="home-title">
+        <p class="eyebrow">Wired Geese — Алекс Гусев</p>
+        <h1 id="home-title">Я независимый практический исследователь и изучаю, что ещё люди могут делать с ИИ.</h1>
+        <p class="lead">Я создаю и использую работающие системы, чтобы понять, в чём ИИ полезен, где людям нужен контроль и как продолжать развивать программное обеспечение.</p>
+        <div class="hero-links"><a class="button-primary" href="/{{ locale }}/work-with-me.html">Работать со мной</a><a class="button-secondary" href="/{{ locale }}/contact.html">Связаться со мной</a></div>
+    </section>
 
-    <section class="home-section" aria-labelledby="paths-title">
-        <div class="section-heading"><h2 id="paths-title">Создать новое или использовать уже созданное.</h2><p>Оба пути опираются на одну инженерную практику, но начинаются с разных потребностей.</p></div>
+    <section class="home-section" aria-labelledby="capabilities-title">
+        <div class="section-heading"><h2 id="system-title">Чем я могу помочь</h2><p id="proof-title">Работающие примеры делают исследования конкретными.</p></div>
+        <div class="current-work-grid">
+            <article class="featured-work-card"><h3>Развивать сайт, направляя ИИ</h3><p>TeqCMS — работающая основа для сайтов, изменения в которых владельцы направляют через ChatGPT. Посмотрите <a href="https://nf.cms.teqfw.com/" target="_blank" rel="noopener noreferrer">демонстрацию</a> и пример <a href="https://nf.cms.teqfw.com/in-practice/ai-lounge" target="_blank" rel="noopener noreferrer">AI Lounge</a>. Это свидетельство моего собственного опыта, а не обещание результатов для независимых заказчиков.</p><p><a href="/{{ locale }}/projects.html#teqcms">Как это работает в моих проектах →</a></p></article>
+            <article class="featured-work-card"><h3>Сохранять контроль над своим цифровым представительством</h3><p>PDE исследует, как человек может решать, кто вправе действовать от его имени, какие ресурсы и операции доступны и как ограничивать или отзывать делегированные полномочия.</p><p><a href="/{{ locale }}/projects.html#pde">Узнать об экспериментальной системе →</a></p></article>
+            <article class="featured-work-card"><h3>Развивать ПО, направляя агентов</h3><p>Я применяю ADSM, чтобы явно фиксировать замысел продукта, ограничения, решения и критерии проверки, пока агенты помогают исследовать, реализовывать и изучать изменения. За то, что я принимаю, отвечаю я.</p><p><a href="/{{ locale }}/how-it-works.html">Как я работаю →</a></p></article>
+        </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="research-title">
+        <div class="section-heading"><h2 id="research-title">Мои исследования направляют четыре вопроса</h2><p>Эти направления пересекаются; это вопросы для практического изучения, а не фиксированная дорожная карта.</p></div>
         <div class="fit-grid">
-            <article class="fit-card fit-card--yes"><h3>Создайте продукт вместе со мной</h3><p>Принесите новую проблему продукта, его пользователей, возможности и реальные ограничения. Я отвечаю за архитектуру и инженерный подход.</p><p><a href="/{{ locale }}/work-with-me.html">Работайте со мной →</a></p></article>
-            <article class="fit-card fit-card--yes"><h3>Использовать возможность PDE</h3><p>Personal Digital Embassy и полезные Desks — самостоятельные продукты. Рассмотрите раннее развёртывание для своего аккаунта и совместимых агентов.</p><p><a href="/{{ locale }}/projects.html#pde">Посмотреть PDE →</a></p></article>
+            <article class="fit-card"><h3>Понимание</h3><p>Как ИИ может расширить мышление и память человека, не подменяя его суждения?</p></article>
+            <article class="fit-card"><h3>Действие под контролем человека</h3><p>Как люди могут действовать в цифровой среде, делегируя понятные им полномочия, которыми они могут управлять?</p></article>
+            <article class="fit-card"><h3>Разработка с агентами</h3><p>Как люди могут направлять агентов при развитии ПО, сохраняя понятными замысел и изменения?</p></article>
+            <article class="fit-card"><h3>Экономическая устойчивость</h3><p>Какая работа может поддерживать независимую деятельность с ИИ и какие свидетельства покажут её полезность?</p></article>
         </div>
+        <p><a href="/{{ locale }}/research.html">Изучить исследовательские вопросы →</a></p>
     </section>
 
-    <section class="home-section home-preview--vision home-current-work" aria-labelledby="proof-title">
-        <div>
-            <p class="eyebrow">Свидетельства в работающих системах</p>
-            <h2 id="proof-title">Работающие системы делают практику доступной для изучения.</h2>
-            <p>Проекты здесь показывают инженерную практику в действии, а их текущий статус указан явно.</p>
-        </div>
-        <div class="current-work-grid current-work-grid--preview">
-            <article class="featured-work-card"><p class="product-status">Главное продолжающееся свидетельство</p><h3>Alarisa</h3><p>Многокомпонентное направление продукта, которое проверяет, насколько далеко может зайти эта инженерная система. Это активная работа, а не заявление о готовом рынке.</p><p><a href="/{{ locale }}/projects/alarisa.html">Посмотреть Alarisa →</a></p></article>
-            <article class="featured-work-card"><p class="product-status">Работающие продукты и системы</p><h3>PDE, TeqCMS и другие</h3><p>PDE — практический продукт в направлении Alarisa; более компактные системы показывают тот же подход в публикации, контролируемых цифровых ресурсах и инфраструктуре.</p><p><a href="/{{ locale }}/projects.html#pde">Посмотреть PDE и текущую работу →</a></p></article>
-            <article class="featured-work-card"><p class="product-status">Основа</p><h3>TeqFW и ADSM</h3><p>Один отвечает на вопрос, как строить приложения; другая помогает сделать разработку людей и агентов понятной и управляемой.</p><p><a href="/{{ locale }}/how-it-works.html">Как я работаю →</a></p></article>
-        </div>
+    <section class="home-section" aria-labelledby="cooperation-title">
+        <div class="section-heading"><h2 id="paths-title">Что мы можем исследовать вместе</h2><p id="start-title">Сайты с управлением через ИИ — моё текущее конкретное предложение. Personal Software — более широкая рабочая гипотеза, которую я продолжаю изучать.</p></div>
+        <p>Развёртывание PDE за плату или адаптацию Desk можно обсудить отдельно, когда ПО будет готово. Участие в эксперименте возможно только по приглашению. Объём работ, доступ, права, безопасность, поддержка и цена согласуются отдельно для каждого сотрудничества.</p>
+        <p><a class="button-primary" href="/{{ locale }}/work-with-me.html">Как можно работать вместе</a> <a href="/{{ locale }}/contact.html">Связаться напрямую →</a></p>
     </section>
 
+    {% if recentJournal and recentJournal.items.length %}
     <section class="home-section home-preview" aria-labelledby="journal-title">
-        <div class="section-heading"><h2 id="journal-title">Идеи и свидетельства, развиваемые публично.</h2><p>Записи о работе, решениях и обучении по мере развития практики.</p><p class="journal-action"><a href="/{{ locale }}/blog/">Читать Журнал →</a></p></div>
-        {% if recentJournal and recentJournal.items.length %}<ul class="blog-list" role="list">{% for item in recentJournal.items %}{{ item.html | safe }}{% endfor %}</ul>{% endif %}
+        <div class="section-heading"><h2 id="journal-title">Последние заметки о работе</h2><p>Наблюдения и изменения в их первоначальной хронологии.</p><p class="journal-action"><a href="/{{ locale }}/blog/">Читать Журнал →</a></p></div>
+        <ul class="blog-list" role="list">{% for item in recentJournal.items %}{{ item.html | safe }}{% endfor %}</ul>
     </section>
+    {% endif %}
 
-    <section class="home-section home-preview--maker" aria-labelledby="maker-title">
-        <div><h2 id="maker-title">Wired Geese — моя практика, а не искусственно созданное агентство.</h2></div>
-        <div class="home-preview-copy"><p>Вы работаете напрямую со мной — инженером, который принимает и утверждает значимые решения. Название описывает растущий набор возможностей ИИ-агентов, работающих под моей ответственностью.</p></div>
-    </section>
-
-    <section class="cta-panel home-cta" aria-labelledby="start-title">
-        <div><h2 id="start-title">Какой путь подходит вашей задаче?</h2><p>Принесите новую задачу продукта для создания или спросите о развёртывании PDE либо Telegram Desk для своего аккаунта и совместимых агентов.</p></div>
-        <div class="home-cta-actions"><a class="button-primary" href="/{{ locale }}/contact.html?topic=product">Создайте продукт вместе со мной</a><a class="home-cta-secondary" href="/{{ locale }}/contact.html?topic=pde">Спросить о PDE</a></div>
+    <section class="home-section" aria-labelledby="discover-title">
+        <div class="section-heading"><h2 id="discover-title">Узнать больше</h2><p id="maker-title">Я отвечаю за свои исследования, решения и принятую работу.</p><p>Познакомьтесь с системами, свидетельствами и историей этой работы.</p></div>
+        <div class="fit-grid">
+            <article class="fit-card"><h3>Исследования</h3><p>Вопросы и системы, с помощью которых я их изучаю.</p><a href="/{{ locale }}/research.html">Исследования →</a></article>
+            <article class="fit-card"><h3>Проекты</h3><p>Назначение каждой системы, её текущий статус и подтверждающие свидетельства.</p><a href="/{{ locale }}/projects.html">Проекты →</a></article>
+            <article class="fit-card"><h3>Обо мне</h3><p>Мой путь, мотивация и текущая практика.</p><a href="/{{ locale }}/about.html">Обо мне →</a></article>
+            <article class="fit-card"><h3>Книги и Библиотека</h3><p>Большие тексты и справочные технические материалы.</p><a href="/{{ locale }}/products/">Книги</a> · <a href="/{{ locale }}/library/">Библиотека</a></article>
+        </div>
+        <p><a href="/{{ locale }}/projects/portfolio.html">Портфолио</a> · <a href="/{{ locale }}/projects/archive.html">Архив разработки</a></p>
     </section>
 </div>
 {% endblock %}

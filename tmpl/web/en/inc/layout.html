@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>{% block title %}Wired Geese — software products by Alex Gusev{% endblock %}</title>
-    <meta name="description" content="{% block description %}Software products by Alex Gusev for people and their AI agents.{% endblock %}"/>
+    <title>{% block title %}Wired Geese — practical research by Alex Gusev{% endblock %}</title>
+    <meta name="description" content="{% block description %}Practical research by Alex Gusev into what else people can do with AI.{% endblock %}"/>
     <meta name="theme-color" content="#f2f5f2"/>
     {% if isNotFound %}<meta name="robots" content="noindex,follow"/>{% endif %}
-    <meta property="og:site_name" content="Wired Geese · Software by Alex Gusev"/>
+    <meta property="og:site_name" content="Wired Geese · practical research by Alex Gusev"/>
     {% if canonicalUrl %}
         <link rel="canonical" href="{{ canonicalUrl }}">
     {% endif %}
@@ -31,12 +31,12 @@
     {% block content %}{% endblock %}
     {% if journalRelations and journalRelations.length %}
     <aside class="journal-relations" aria-labelledby="related-current-work-title">
-        <p class="eyebrow">Related current work</p>
-        <h2 id="related-current-work-title">What is true now</h2>
+        <p class="eyebrow">Related project status</p>
+        <h2 id="related-current-work-title">What is described now</h2>
         <ul>
             {% for relation in journalRelations %}
             {% if relation == 'alarisa' %}
-            <li><a href="/{{ locale }}/projects/alarisa.html">Alarisa — current status</a></li>
+            <li><a href="/{{ locale }}/projects/alarisa.html">Alarisa — current direction</a></li>
             {% elif relation == 'pde' %}
             <li><a href="/{{ locale }}/projects.html#pde">PDE — current status</a></li>
             {% elif relation == 'telegram-desk' %}
@@ -48,7 +48,7 @@
             {% endif %}
             {% endfor %}
         </ul>
-        <p>This dated Journal Event records a change at the time. The Current Work page states the accepted status now.</p>
+        <p>This dated Journal Event records a change at the time. The Projects page describes the systems as presented now.</p>
     </aside>
     {% endif %}
     {% if isPublication %}

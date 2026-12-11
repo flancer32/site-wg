@@ -1,91 +1,28 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Текущая работа — Алекс Гусев{% endblock %}
-{% block description %}Текущие системы и направления Алекса Гусева с честным статусом и проверяемыми свидетельствами из Журнала.{% endblock %}
+{% block title %}Проекты — Алекс Гусев{% endblock %}
+{% block description %}Работающие системы и эксперименты Алекса Гусева, их возможности, свидетельства и текущий статус.{% endblock %}
 
-{% block html_head_extra %}
-<link rel="stylesheet" href="/styles/blog.css">
-{% endblock %}
+{% block html_head_extra %}<link rel="stylesheet" href="/styles/blog.css">{% endblock %}
 
 {% block content %}
 <div class="current-work-page">
-<header class="card current-work-intro">
-    <p class="eyebrow">Wired Geese</p>
-    <h1>Текущая работа</h1>
-    <p class="lead">Работающие системы, активные направления и ранние продукты, которые я создаю с агентами, выполняющими значительную работу под моим руководством.</p>
-    <p>Часть записей — инженерные свидетельства; PDE и Desks также представляют раннее продуктовое направление. Развёртывание и работу над Desk можно обсудить с учётом готовности программ.</p>
-</header>
+<header class="card current-work-intro"><p class="eyebrow">Проекты</p><h1>Системы, помогающие изучать, что люди могут делать с ИИ</h1><p class="lead">У каждого проекта свои назначение, зрелость и свидетельства. Ни один из них не является обязательным флагманом.</p><p>Я различаю предполагаемые возможности, наблюдавшееся мной поведение, мои собственные отчёты и то, что пока неизвестно.</p></header>
 
-<section class="featured-work">
-    <div class="section-heading">
-        <p class="eyebrow">Активные системы и направления</p>
-        <h2>Что я создаю и использую.</h2>
-        <p>Каждый раздел рассказывает о назначении и зрелости системы, а также о том, служит ли она свидетельством, существующим продуктом или и тем и другим.</p>
-    </div>
-    <div class="current-work-layout">
-        <article class="featured-work-card current-work-major">
-            <p class="eyebrow">Долгосрочное направление</p><p class="product-status">Эксперимент · в разработке</p>
-            <h3>Alarisa</h3>
-            <p>Многокомпонентная система, исследующая отношения Принципала и его Ассистента в цифровом мире. Это долгосрочное направление и развиваемое инженерное свидетельство, а не готовый для рынка продукт. Я создаю её с помощью TeqFW, ADSM и моего управляемого человеком процесса работы с агентами.</p>
-            <p><a href="/{{ locale }}/projects/alarisa.html">Текущий статус Alarisa →</a> · <a href="https://github.com/flancer32/alarisa" target="_blank" rel="noopener noreferrer">Исходники системы →</a></p>
-        </article>
-        <article class="featured-work-card current-work-major" id="pde">
-            <img src="/img/brand/pde.webp" alt="" width="96" height="96" loading="lazy">
-            <p class="eyebrow">Самостоятельный продукт внутри направления Alarisa</p><p class="product-status">v1 — личное использование · v3 — в разработке</p>
-            <h3>Personal Digital Embassy (PDE)</h3>
-            <p>PDE разрабатывается, чтобы люди могли контролировать доступ ИИ к своим цифровым ресурсам. Алекс лично использует v1 для Telegram и DNS в Porkbun; этот опыт не подтверждает доступность v3.</p>
-            <p>Можно индивидуально обсудить платную помощь с развёртыванием подобной системы на VPS или созданием и адаптацией Desk, с учётом готовности программ.</p>
-            <p><a href="https://pde.network/">Открыть pde.network →</a> · <a href="/{{ locale }}/contact.html?topic=pde">Спросить о PDE →</a> · <a href="/{{ locale }}/projects/alarisa.html">Направление Alarisa →</a></p>
-        </article>
-        <section class="current-work-desks" aria-labelledby="desks-title">
-            <h3 id="desks-title">PDE Desks</h3>
-            <p>Независимые приложения подключают ресурсы и применяют политики доступа.</p>
-            <div class="current-work-grid">
-                <article class="featured-work-card" id="telegram-desk">
-                    <p class="product-status">Личное использование v1 · v3 запланирована</p><h4>Telegram Desk</h4>
-                    <p>Алекс использует Telegram Desk с ChatGPT в своей системе PDE v1, в том числе для публичных каналов. Desk запланирован для v3; прежний опыт использования не означает, что он уже доступен в v3.</p>
-                    <p><a href="https://pde.network/desks">Подробнее о Desk →</a> · <a href="/{{ locale }}/contact.html?topic=pde">Спросить о работе над Desk →</a></p>
-                </article>
-                <article class="featured-work-card" id="shared-files-desk">
-                    <p class="product-status">Прежняя возможность · доступность в v3 не подтверждена</p><h4>Shared Files Desk</h4>
-                    <p>Ранее исследовался контролируемый доступ агента к файлам при явно заданных полномочиях. Доступность в PDE v3 и отдельное предложение по развёртыванию не подтверждены.</p>
-                    <p><a href="https://pde.network/desks">Подробнее о Desk →</a></p>
-                </article>
-            </div>
-        </section>
-        <article class="featured-work-card current-work-major" id="teqcms">
-            <p class="eyebrow">Независимая инфраструктура</p><p class="product-status">Работает · сейчас нет предложения</p><h3>TeqCMS</h3>
-            <p>Многоязычная система с серверным рендерингом, на которой работает этот сайт, демонстрирует TeqFW и ADSM на практике. Она независима от PDE и сейчас не предлагается здесь к продаже.</p>
-            <p><a href="https://cms.teqfw.com/" target="_blank" rel="noopener noreferrer">Открыть TeqCMS →</a> · <a href="https://github.com/flancer32/teq-cms" target="_blank" rel="noopener noreferrer">Исходники →</a></p>
-        </article>
-    </div>
-</section>
+<section class="featured-work" aria-labelledby="systems-title"><div class="section-heading"><h2 id="systems-title">Текущие системы и направления</h2><p>Возможности связаны с исследовательскими вопросами и датированными наблюдениями.</p></div><div class="current-work-layout">
+    <article class="featured-work-card current-work-major" id="teqcms"><p class="product-status">Рабочая демонстрация · использование по указанию владельца</p><h3>Развивать сайт, направляя ИИ</h3><p class="eyebrow">TeqCMS</p><p>TeqCMS — работающая основа для сайтов, изменения в которых владельцы направляют через ChatGPT. Я использовал доступ к GitHub и Northflank, чтобы направлять изменения и изучать результат в браузере. Это мой опыт владельца, а не доказательство возможностей для независимых заказчиков или гарантированной автономности.</p><p><a href="https://nf.cms.teqfw.com/" target="_blank" rel="noopener noreferrer">Открыть демонстрацию</a> · <a href="https://nf.cms.teqfw.com/in-practice/ai-lounge" target="_blank" rel="noopener noreferrer">Посмотреть пример AI Lounge</a> · <a href="https://github.com/flancer64/site-cms-promo-nf" target="_blank" rel="noopener noreferrer">Изучить исходный код</a></p></article>
+    <article class="featured-work-card current-work-major" id="pde"><p class="product-status">Экспериментальная инфраструктура · личное использование и тесты</p><h3>Контролировать делегированное цифровое представительство</h3><p class="eyebrow">PDE</p><p>PDE исследует, как человек может контролировать, кто действует от его имени, какие ресурсы и операции доступны и как ограничиваются или отзываются делегированные полномочия. Совместимый ИИ-агент — один из примеров контролируемого представительства, но не сама идея PDE.</p><p>За конкретные средства контроля отвечают определённые владельцы. Отзыв полномочий не отменяет последствий и не обязательно останавливает уже отправленные запросы. По моему отчёту, я лично использую v1 для Telegram и Porkbun. В личном тесте Telegram Desk на v3 сработали операции чтения и отправка сообщений; другие операции, меняющие состояние, на моём действующем аккаунте не проверялись. Эти наблюдения не доказывают общую безопасность, готовность или доступность.</p><p><a href="https://pde.network/" target="_blank" rel="noopener noreferrer">Статус PDE и участие</a> · <a href="/{{ locale }}/blog/2026/20261118-01-telegram-desk-browser.html">Мой отчёт о Telegram Desk</a> · <a href="/{{ locale }}/contact.html?topic=pde">Обсудить отдельную работу над PDE</a></p>
+        <section class="current-work-desks" aria-labelledby="desks-title"><h4 id="desks-title">PDE Desks</h4><p>Desk — приложения, которые подключают ресурсы и обеспечивают соблюдение определённых политик доступа. Текущую готовность и предложения описывают <a href="https://pde.network/desks" target="_blank" rel="noopener noreferrer">собственные источники PDE</a>.</p><div class="current-work-grid"><article class="featured-work-card" id="telegram-desk"><h5>Telegram Desk</h5><p>В моём отчёте описан личный эксперимент. Эти наблюдения не доказывают поддержку всех операций Telegram.</p></article><article class="featured-work-card" id="shared-files-desk"><h5>Shared Files Desk</h5><p>В прежней работе изучался контролируемый доступ агента к файлам. Наличие в текущей версии PDE v3 здесь не подтверждено.</p></article></div></section>
+    </article>
+    <article class="featured-work-card current-work-major" id="adsm"><p class="product-status">Практика, сложившаяся в моей работе</p><h3>Направлять развитие ПО с помощью агентов</h3><p class="eyebrow">ADSM</p><p>Agent-Driven Software Management — мой метод, помогающий явно фиксировать замысел продукта, архитектуру, ограничения, решения и критерии проверки, пока люди и агенты изменяют ПО. На этом сайте описано применение метода в моей работе; это не доказывает его универсальную эффективность.</p><p><a href="/{{ locale }}/how-it-works.html">Как я работаю</a> · <a href="https://fly.wiredgeese.com/flancer/leanpub/adsm-en/" target="_blank" rel="noopener noreferrer">Книга об ADSM</a></p></article>
+    <article class="featured-work-card current-work-major" id="mindstream"><p class="product-status">Исследование</p><h3>Изучать информацию через личные интересы</h3><p class="eyebrow">Mindstream</p><p>Mindstream исследует взаимодействие с информацией, организованной вокруг интересов человека.</p><p><a href="https://github.com/flancer32/mindstream" target="_blank" rel="noopener noreferrer">Изучить Mindstream</a></p></article>
+    <article class="featured-work-card current-work-major" id="teqfw"><p class="product-status">Инженерная основа</p><h3>Создавать модульные веб-системы и системы на JavaScript</h3><p class="eyebrow">TeqFW</p><p>TeqFW — инженерная основа некоторых моих систем на JavaScript и для веба. Подробное описание архитектуры находится в собственных источниках проекта.</p><p><a href="https://teqfw.com/" target="_blank" rel="noopener noreferrer">Сайт TeqFW</a> · <a href="https://github.com/teqfw/di" target="_blank" rel="noopener noreferrer">Исходный код внедрения зависимостей</a></p></article>
+    <article class="featured-work-card current-work-major"><p class="product-status">Долгосрочный эксперимент</p><h3>Исследовать направление персонального Ассистента</h3><p class="eyebrow">Alarisa</p><p>Alarisa — долгосрочное направление исследований и эксперимент, а не флагман по умолчанию и не заявление о готовности для рынка.</p><p><a href="/{{ locale }}/projects/alarisa.html">Текущие заметки об Alarisa</a> · <a href="https://github.com/flancer32/alarisa" target="_blank" rel="noopener noreferrer">Изучить репозиторий</a></p></article>
+</div></section>
 
-<section aria-labelledby="selected-title">
-    <div class="section-heading"><p class="eyebrow">Избранные инженерные свидетельства</p><h2 id="selected-title">Завершённые и работающие системы</h2><p>Прежние проекты показывают разные стороны моей инженерной работы. Это исторические свидетельства, а не текущие предложения.</p></div>
-    <div class="current-work-grid">
-        <article class="featured-work-card"><h3>Rehapp</h3><p>Платформа реабилитации с PWA для пациентов и порталом для специалистов.</p><p><a href="/{{ locale }}/projects/portfolio.html#rehapp">Подробнее о Rehapp →</a></p></article>
-        <article class="featured-work-card"><h3>Santegra</h3><p>Торговая система на Magento, адаптированная для управления дистрибьюторами и интеграций.</p><p><a href="/{{ locale }}/projects/portfolio.html#santegra">Подробнее о Santegra →</a></p></article>
-        <article class="featured-work-card"><h3>Domotehnika</h3><p>Приложение для регистрации клиентов и программы лояльности, созданное на TeqFW.</p><p><a href="/{{ locale }}/projects/portfolio.html#domotehnika">Подробнее о Domotehnika →</a></p></article>
-    </div>
-</section>
+{% if currentWorkEvidence and currentWorkEvidence.items.length %}<section class="current-work-evidence" aria-labelledby="teqcms-evidence-title"><div class="section-heading"><h2 id="teqcms-evidence-title">Свидетельства о TeqCMS в Журнале</h2><p>Датированные наблюдения сохраняют исторические границы; текущий статус приведён выше.</p></div><ul class="blog-list" role="list">{% for item in currentWorkEvidence.items %}{{ item.html | safe }}{% endfor %}</ul><p><a href="/{{ locale }}/blog/">Открыть Журнал →</a></p></section>{% endif %}
 
-{% if currentWorkEvidence and currentWorkEvidence.items.length %}
-<section class="current-work-evidence" aria-labelledby="teqcms-evidence-title">
-    <div class="section-heading"><p class="eyebrow">Инженерные свидетельства</p><h2 id="teqcms-evidence-title">Разработка TeqCMS в Журнале</h2><p>Эти записи показывают, как развивалась система; её текущее состояние описано выше.</p></div>
-    <ul class="blog-list" role="list">
-        {% for item in currentWorkEvidence.items %}
-            {{ item.html | safe }}
-        {% endfor %}
-    </ul>
-    <p><a href="/{{ locale }}/blog/">Открыть Журнал →</a></p>
-</section>
-{% endif %}
-
-<section class="card" aria-labelledby="next-title">
-    <h2 id="next-title">Узнать больше</h2>
-    <p>Сравните завершённые системы, изучите прежние эксперименты или обсудите новый продукт.</p>
-    <p><a href="/{{ locale }}/projects/portfolio.html">Избранное портфолио →</a> · <a href="/{{ locale }}/projects/archive.html">Архив разработки →</a> · <a href="/{{ locale }}/work-with-me.html">Работать со мной →</a></p>
-</section>
+<section class="card" aria-labelledby="selected-title"><h2 id="selected-title">Прежние проекты и история</h2><p>Исторические проекты отражают отдельные этапы моего профессионального пути. Это не текущие предложения и не доказательство нынешних результатов разработки с агентами.</p><p><a href="/{{ locale }}/projects/portfolio.html">Избранное портфолио</a> · <a href="/{{ locale }}/projects/archive.html">Архив разработки</a> · <a href="/{{ locale }}/blog/">Хронология Журнала</a></p></section>
+<section class="card" aria-labelledby="next-title"><h2 id="next-title">Узнать больше</h2><p>Изучите свидетельства по системам, посмотрите прежние работы или обсудите сайт с управлением через ИИ.</p><p><a href="/{{ locale }}/projects/portfolio.html">Портфолио</a> · <a href="/{{ locale }}/projects/archive.html">Архив</a> · <a href="/{{ locale }}/work-with-me.html">Работать со мной</a></p></section>
 </div>
 {% endblock %}

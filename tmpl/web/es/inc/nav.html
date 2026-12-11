@@ -4,7 +4,7 @@
             <img class="brand-mark" src="/favicon.ico" alt="" width="41" height="41"/>
             <span class="brand-copy">
                 <strong>Wired Geese</strong>
-                <small>Productos de software de Alex Gusev</small>
+                <small>por Alex Gusev</small>
             </span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Abrir menú" data-label-open="Abrir menú" data-label-close="Cerrar menú">
@@ -13,11 +13,12 @@
         <div class="site-menu" id="site-menu" data-open="false">
             <nav class="primary-nav" aria-label="Navegación principal">
                 <a href="/{{ locale }}/work-with-me.html">Trabaja conmigo</a>
+                <a href="/{{ locale }}/research.html">Investigación</a>
+                <a href="/{{ locale }}/projects.html">Proyectos</a>
                 <a href="/{{ locale }}/blog/">Bitácora</a>
-                <a href="/{{ locale }}/how-it-works.html">Cómo trabajo</a>
-                <a href="/{{ locale }}/projects.html">Trabajo actual</a>
+                <a href="/{{ locale }}/about.html">Sobre mí</a>
             </nav>
-            <a class="header-action" href="/{{ locale }}/contact.html?topic=product">Hablar de tu producto</a>
+            <a class="header-action" href="/{{ locale }}/contact.html">Contacto</a>
             <div class="locale-switcher" role="group" aria-label="Idioma">
                 {% for loc in allowedLocales %}
                 {% if loc == locale %}

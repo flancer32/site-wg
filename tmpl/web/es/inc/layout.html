@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>{% block title %}Wired Geese — productos de software de Alex Gusev{% endblock %}</title>
-    <meta name="description" content="{% block description %}Productos de software de Alex Gusev para las personas y sus agentes de IA.{% endblock %}"/>
+    <title>{% block title %}Wired Geese — investigación práctica de Alex Gusev{% endblock %}</title>
+    <meta name="description" content="{% block description %}Investigación práctica de Alex Gusev sobre qué más pueden hacer las personas con la IA.{% endblock %}"/>
     <meta name="theme-color" content="#f2f5f2"/>
     {% if isNotFound %}<meta name="robots" content="noindex,follow"/>{% endif %}
-    <meta property="og:site_name" content="Alex Gusev — Wired Geese"/>
+    <meta property="og:site_name" content="Wired Geese · investigación práctica de Alex Gusev"/>
     {% if canonicalUrl %}
         <link rel="canonical" href="{{ canonicalUrl }}">
     {% endif %}
@@ -31,12 +31,12 @@
     {% block content %}{% endblock %}
     {% if journalRelations and journalRelations.length %}
     <aside class="journal-relations" aria-labelledby="related-current-work-title">
-        <p class="eyebrow">Trabajo actual relacionado</p>
-        <h2 id="related-current-work-title">Lo que es cierto ahora</h2>
+        <p class="eyebrow">Estado de proyectos relacionados</p>
+        <h2 id="related-current-work-title">Lo que se describe ahora</h2>
         <ul>
             {% for relation in journalRelations %}
             {% if relation == 'alarisa' %}
-            <li><a href="/{{ locale }}/projects/alarisa.html">Alarisa — estado actual</a></li>
+            <li><a href="/{{ locale }}/projects/alarisa.html">Alarisa — dirección actual</a></li>
             {% elif relation == 'pde' %}
             <li><a href="/{{ locale }}/projects.html#pde">PDE — estado actual</a></li>
             {% elif relation == 'telegram-desk' %}
@@ -48,17 +48,17 @@
             {% endif %}
             {% endfor %}
         </ul>
-        <p>Este Evento de la Bitácora registra un cambio de aquel momento. La página de Trabajo actual expresa el estado aceptado ahora.</p>
+        <p>Este Evento fechado de la Bitácora registra un cambio en su momento. La página de Proyectos describe los sistemas tal como se presentan ahora.</p>
     </aside>
     {% endif %}
     {% if isPublication %}
     <aside class="discussion-cta">
         <div>
             <p class="eyebrow">Continuemos la conversación</p>
-            <h2>¿Tienes una pregunta o un punto de vista diferente?</h2>
-            <p>Publico notas de trabajo y materiales nuevos en el canal de Telegram Alex Gusev Lab.</p>
+            <h2>¿Tienes preguntas o una opinión diferente?</h2>
+            <p>Publico notas de trabajo y material nuevo en el canal de Telegram Alex Gusev Lab.</p>
         </div>
-        <a href="https://t.me/alexgusev_lab_es" target="_blank" rel="noopener">Abrir Telegram →</a>
+        <a href="https://t.me/alexgusev_lab_es" target="_blank" rel="noopener">Abre Telegram →</a>
     </aside>
     {% endif %}
 </main>

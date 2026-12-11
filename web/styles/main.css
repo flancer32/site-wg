@@ -487,6 +487,7 @@ pre code {
   margin-inline: auto;
   padding-block: clamp(1.75rem, 3.5vw, 3.25rem);
   flex: 1;
+  overflow-wrap: anywhere;
 }
 
 .site-main > h1 {

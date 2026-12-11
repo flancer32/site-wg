@@ -4,7 +4,7 @@
             <img class="brand-mark" src="/favicon.ico" alt="" width="41" height="41"/>
             <span class="brand-copy">
                 <strong>Wired Geese</strong>
-                <small>Программные продукты Алекса Гусева</small>
+                <small>Алекс Гусев</small>
             </span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню">
@@ -12,12 +12,13 @@
         </button>
         <div class="site-menu" id="site-menu" data-open="false">
             <nav class="primary-nav" aria-label="Основная навигация">
-                <a href="/{{ locale }}/work-with-me.html">Работайте со мной</a>
+                <a href="/{{ locale }}/work-with-me.html">Работа со мной</a>
+                <a href="/{{ locale }}/research.html">Исследования</a>
+                <a href="/{{ locale }}/projects.html">Проекты</a>
                 <a href="/{{ locale }}/blog/">Журнал</a>
-                <a href="/{{ locale }}/how-it-works.html">Как я работаю</a>
-                <a href="/{{ locale }}/projects.html">Текущая работа</a>
+                <a href="/{{ locale }}/about.html">Обо мне</a>
             </nav>
-            <a class="header-action" href="/{{ locale }}/contact.html?topic=product">Обсудить продукт</a>
+            <a class="header-action" href="/{{ locale }}/contact.html">Контакты</a>
             <div class="locale-switcher" role="group" aria-label="Язык">
                 {% for loc in allowedLocales %}
                 {% if loc == locale %}
