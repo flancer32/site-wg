@@ -3,6 +3,20 @@
   margin-inline: auto;
 }
 
+.journal-archive {
+  margin-bottom: 1.5rem;
+}
+
+.journal-archive summary {
+  color: var(--color-accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.journal-archive[open] {
+  margin-bottom: 2rem;
+}
+
 .blog-list {
   margin: 0;
   padding: 0;

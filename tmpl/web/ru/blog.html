@@ -16,6 +16,18 @@
 </div>
 
 <div class="blog-container">
+    <details class="journal-archive">
+        <summary>Полный архив</summary>
+        <p>Все записи журнала в обратном хронологическом порядке, включая небольшие обновления.</p>
+        <ul class="blog-list">
+            {% for item in blogIndex.archive %}
+                {{ item.html | safe }}
+            {% endfor %}
+        </ul>
+    </details>
+
+    <h2>За последний год</h2>
+    {% if not blogIndex.items.length %}<p>Новых записей пока нет. Вы можете посмотреть архив выше.</p>{% endif %}
     <ul class="blog-list">
 
         {% for item in blogIndex.items %}
@@ -23,5 +35,6 @@
         {% endfor %}
 
     </ul>
+
 </div>
 {% endblock %}

@@ -9,6 +9,20 @@ const YEAR_DIRECTORY_PATTERN = /^\d{4}$/;
 const MARKDOWN_EXTENSION_PATTERN = /\.md$/i;
 const RELATION_ID_PATTERN = /^[a-z][a-z0-9-]*$/;
 
+// Keep routine updates in the full chronology without promoting them as recent evidence.
+const ARCHIVED_ENTRIES = new Set([
+    '20261022-01-teqcms-0-10-1-release',
+    '20260910-01-current-work-evidence',
+    '20260601-01-adsm-doc-web-browser-in-codex-stats',
+    '20260410-01-github-flows-app',
+    '20260330-01-agent-skill-teqfw-esm-validator-4-version',
+    '20260220-01-teqfw-guide-jsdoc-onboarding',
+    '20260218-01-teqfw-guide-enum-onboarding',
+    '20260217-02-teqfw-dto-guide',
+    '20250315-01-teqfw-philosophy-update',
+    '20250212-01-doc-principles-updated',
+]);
+
 /** @param {string} a @param {string} b @returns {number} */
 const sortNumericDesc = (a, b) => Number(b) - Number(a);
 
@@ -82,6 +96,7 @@ export default class Blog {
             return {
                 html: `<li class="blog-item"><a class="card-link" href="/${locale}/blog/${year}/${slug}.html" aria-label="${escapeHtml(metadata.title)}"></a><img loading="lazy" decoding="async" src="${escapeHtml(image)}" alt="${escapeHtml(imageAlt)}"><div><h2>${escapeHtml(metadata.title)}</h2><p>${escapeHtml(summary)}</p><time datetime="${metadata.date}">${escapeHtml(displayDate)}</time></div></li>`,
                 relations: metadata.relations,
+                date: metadata.date,
             };
         };
 
@@ -133,15 +148,28 @@ export default class Blog {
         };
 
         /**
+         * @param {object[]} items
+         * @param {Date} [now]
+         * @returns {object[]}
+         */
+        this.selectJournalEntries = function (items, now = new Date()) {
+            const cutoff = new Date(now);
+            cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 1);
+            const cutoffDate = cutoff.toISOString().slice(0, 10);
+            return items.filter((item) => item.date >= cutoffDate && !ARCHIVED_ENTRIES.has(item.slug));
+        };
+
+        /**
          * Builds a deliberately small, deterministic projection for a page
          * that needs recent Journal evidence without becoming the Journal index.
          * @param {string} locale
          * @param {number} [limit]
+         * @param {Date} [now]
          * @returns {Promise<object[]>}
          */
-        this.collectRecentBlogEntries = async function (locale, limit = 3) {
+        this.collectRecentBlogEntries = async function (locale, limit = 3, now = new Date()) {
             const items = await this.collectBlogIndex(locale);
-            return items.slice(0, Math.max(0, limit));
+            return this.selectJournalEntries(items, now).slice(0, Math.max(0, limit));
         };
 
         /**

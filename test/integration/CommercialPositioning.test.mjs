@@ -84,7 +84,8 @@ test('Projects keep valuable status fragments and distinguish PDE intent from ob
 
 test('Work with Me separates the current website offer, Personal Software hypothesis, and PDE path', () => {
     const english = render('en', 'work-with-me.html');
-    assert.match(english, /current concrete offer|I currently offer/i);
+    assert.match(english, /first website/i);
+    assert.match(english, /https:\/\/nf\.cms\.teqfw\.com\/get-started/);
     assert.match(english, /Personal Software.{0,60}broader working hypothesis/i);
     assert.match(english, /subject to readiness and individually agreed terms/i);
     assert.match(english, /currently by invitation/i);

@@ -217,7 +217,8 @@ export default class Adapter {
                     }
                 }
                 data.blogIndex = {
-                    items,
+                    items: blogHandler.selectJournalEntries(items),
+                    archive: items,
                 };
             }
 

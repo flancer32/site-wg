@@ -16,6 +16,18 @@
 </div>
 
 <div class="blog-container">
+    <details class="journal-archive">
+        <summary>Archivo completo</summary>
+        <p>Todas las entradas de la bitácora en orden cronológico inverso, incluidas las actualizaciones menores.</p>
+        <ul class="blog-list">
+            {% for item in blogIndex.archive %}
+                {{ item.html | safe }}
+            {% endfor %}
+        </ul>
+    </details>
+
+    <h2>Del último año</h2>
+    {% if not blogIndex.items.length %}<p>Aún no hay entradas recientes. Puedes consultar el archivo de arriba.</p>{% endif %}
     <ul class="blog-list">
 
         {% for item in blogIndex.items %}
@@ -23,5 +35,6 @@
         {% endfor %}
 
     </ul>
+
 </div>
 {% endblock %}
