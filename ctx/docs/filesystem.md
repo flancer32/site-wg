@@ -37,7 +37,7 @@ The following top-level directories may exist locally or during execution, but t
 - `AGENTS.md` — root-level agent instructions.
 - `jsconfig.json` — JavaScript tooling configuration.
 - `LICENSE` — license definition.
-- `package-lock.json` — dependency lockfile.
+- `.npmrc` — npm installation policy.
 - `package.json` — package metadata, dependencies, and scripts.
 - `README.md` — repository description and usage entry point.
 - `teqcms.config.mjs` — TeqCMS project configuration.
