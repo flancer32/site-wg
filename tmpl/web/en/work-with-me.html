@@ -1,18 +1,53 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Work with Me — Alex Gusev{% endblock %}
-{% block description %}Discuss an AI-managed website with Alex Gusev, or ask about separately agreed PDE deployment and Desk adaptation when ready.{% endblock %}
+{% block title %}{{ pageMeta.title }}{% endblock %}
+{% block description %}{{ pageMeta.description }}{% endblock %}
+{% block html_head_extra %}
+<link rel="alternate" type="text/markdown" href="{{ markdownUrl }}">
+{% endblock %}
 
 {% block content %}
 <article class="service-page">
-    <section class="service-hero"><p class="eyebrow">Work with me</p><h1>A website you can change by directing AI</h1><p class="lead">I create a first website and configure its project context, the owner’s GitHub repository and an AI working environment, then help the owner learn to direct changes. We choose the website and hosting for the owner’s needs; an agent can make changes in the repository for the connected service to publish.</p><p>I have used the TeqCMS demonstration site as its owner to direct changes through ChatGPT. In the AI Lounge example, ChatGPT creates and publishes a new section and a link to it from the home page. The site uses TeqCMS and Northflank. <a href="https://nf.cms.teqfw.com/get-started" target="_blank" rel="noopener noreferrer">See the pilot terms</a>.</p><div class="hero-links"><a class="button-primary" href="/{{ locale }}/contact.html?topic=product">Discuss an AI-managed website</a><a class="button-secondary" href="/{{ locale }}/projects.html#teqcms">See the demonstration</a></div></section>
-
-    <section class="home-section" aria-labelledby="fit-title"><div class="section-heading"><h2 id="fit-title">Personal Software is a broader working hypothesis</h2><p>A personal application is a system whose owner can direct its evolution through models and agents; it need not have only one end user.</p></div><p id="start-model-title">The wider Personal Software idea is to give an owner an initial application, the context and tools to direct it, and enough practice to keep developing it. I am still investigating whether this broader service is useful and workable.</p></section>
-
-    <section class="home-section" aria-labelledby="pde-work-title"><div class="section-heading"><h2 id="pde-work-title">PDE deployment and Desk adaptation</h2><p>PDE explores how a person controls their digital representation: who acts on their behalf and what resources and actions are available. A compatible AI agent can act through that representation within its assigned permissions.</p></div><p>PDE participation is currently by invitation. Paid deployment or Desk adaptation is a separate conversation, subject to readiness and individually agreed terms. Each delegated permission has a responsible owner; that owner can revoke authority only within their scope. Revocation does not undo effects or necessarily stop requests already sent.</p><p>Check <a href="https://pde.network/" target="_blank" rel="noopener noreferrer">PDE's status</a> for current information, or <a href="/{{ locale }}/contact.html?topic=pde">ask me directly</a>.</p></section>
-
-    <section class="home-section" aria-labelledby="boundary-title"><div class="section-heading"><h2 id="boundary-title">Agree the boundaries for each engagement</h2></div><p id="not-fit-title">Before work begins, we agree on its scope and terms.</p><div class="fit-grid"><article class="fit-card"><h3>Scope and acceptance</h3><p>We agree what work is included and how the result will be recognized before proceeding.</p></article><article class="fit-card"><h3>Rights and continuation</h3><p>Ownership, licensing, source and context access, and rights to modify or continue development are separate decisions.</p></article><article class="fit-card"><h3>Access and safety</h3><p>We define which systems and credentials are needed, what they can reach, and who remains responsible for intent and authorization.</p></article><article class="fit-card"><h3>Price and support</h3><p>We agree separately on price, delivery, maintenance, support and any third-party rights.</p></article></div></section>
-
-    <section class="cta-panel" aria-labelledby="question-title"><div><h2 id="question-title">Start with a direct conversation</h2><p>Describe the capability or question that interests you. Please do not send passwords, tokens or other secrets.</p></div><div class="home-cta-actions"><a class="button-primary" href="/{{ locale }}/contact.html">Contact me</a><a class="home-cta-secondary" href="/{{ locale }}/projects.html">Explore projects</a></div></section>
+    <header class="service-hero">
+        <p class="eyebrow">Website setup pilot</p>
+        <h1>{{ page.intro.title }}</h1>
+        <div class="lead">{{ page.intro.html | safe }}</div>
+        <div class="hero-links">
+            <a class="button-primary" href="/{{ locale }}/contact.html?topic=product">Ask about the pilot</a>
+            <a class="button-secondary" href="/{{ locale }}/work-with-me.html#custom">Custom applications</a>
+        </div>
+    </header>
+    <section class="home-section" aria-labelledby="fit-title">
+        <h2 id="fit-title">{{ page.fit.title }}</h2>
+        {{ page.fit.html | safe }}
+    </section>
+    <section class="home-section" aria-labelledby="terms-title">
+        <h2 id="terms-title">{{ page.terms.title }}</h2>
+        {{ page.terms.html | safe }}
+    </section>
+    <section class="home-section" aria-labelledby="demo-title">
+        <h2 id="demo-title">{{ page.demo.title }}</h2>
+        {{ page.demo.html | safe }}
+    </section>
+    <section class="home-section" id="custom" aria-labelledby="start-model-title">
+        <h2 id="start-model-title">{{ page.custom.title }}</h2>
+        {{ page.custom.html | safe }}
+        <p><a class="button-primary" href="/{{ locale }}/contact.html?topic=product">Discuss a project</a></p>
+    </section>
+    <section class="home-section" aria-labelledby="boundary-title">
+        <h2 id="boundary-title">{{ page.boundary.title }}</h2>
+        <div id="not-fit-title">{{ page.boundary.html | safe }}</div>
+    </section>
+    <section class="home-section" aria-labelledby="pde-work-title">
+        <h2 id="pde-work-title">{{ page.pde.title }}</h2>
+        {{ page.pde.html | safe }}
+    </section>
+    <section class="cta-panel" aria-labelledby="question-title">
+        <div>
+            <h2 id="question-title">{{ page.question.title }}</h2>
+            {{ page.question.html | safe }}
+        </div>
+        <a class="button-primary" href="/{{ locale }}/contact.html">Write to me</a>
+    </section>
 </article>
 {% endblock %}

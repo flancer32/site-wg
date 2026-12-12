@@ -1,18 +1,63 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Как я работаю — Алекс Гусев{% endblock %}
-{% block description %}Я направляю ИИ-агентов, чтобы они помогали развивать ПО, сохраняя за человеком намерения, решения, проверку, приёмку и ответственность.{% endblock %}
+{% block title %}{{ pageMeta.title }}{% endblock %}
+{% block description %}{{ pageMeta.description }}{% endblock %}
+{% block html_head_extra %}
+<link rel="alternate" type="text/markdown" href="{{ markdownUrl }}">
+{% endblock %}
 
 {% block content %}
-<article class="product-detail-page how-it-works-page">
-    <header class="product-detail-opening"><div><p class="product-status">Моя практика</p><h1>Как я работаю</h1><p class="lead">Я направляю ИИ-агентов, чтобы они помогали исследовать, реализовывать и проверять изменения. За намерение и то, что я принимаю, отвечаю я.</p><p>Я развиваю этот подход, применяя его в собственных проектах.</p></div><aside class="product-detail-summary" aria-label="Кратко о практике"><strong>Человек направляет, агенты участвуют.</strong><span>Человек задаёт направление, проверяет изменения и решает, что принять.</span></aside></header>
-    <section class="home-section product-detail-section" aria-labelledby="responsibility-title"><div class="section-heading"><h2 id="responsibility-title">Человек остаётся ответственным</h2></div><p>Я определяю цель и ограничения, разрешаю значимую работу, изучаю результат и решаю, что принять.</p><div class="product-use-grid"><article><h3 id="agents-title">Агенты помогают мне делать работу</h3><p>Я поручаю агентам исследовать проблему, менять ПО, запускать проверки и объяснять сделанные изменения.</p></article><article><h3 id="context-title">Важные решения остаются понятными</h3><p>С помощью ADSM я записываю назначение проекта, ключевые решения и ограничения, чтобы понимать, что менять и почему.</p></article></div></section>
-    <section class="product-detail-split" aria-labelledby="change-title"><div><p class="eyebrow">Рабочий цикл</p><h2 id="change-title">Наблюдать и пересматривать подход по ходу работы</h2></div><div><p>Я описываю нужное изменение, изучаю код и работу системы, а затем решаю, принять ли его.</p><p>Я создаю систему, наблюдаю за ней, записываю выводы и меняю систему или свой подход по мере того, как узнаю новое.</p></div></section>
-    <section class="home-section product-detail-section" aria-labelledby="control-title"><div class="section-heading"><h2 id="control-title">Заранее договариваемся, кто что может делать</h2></div><p>В совместной работе мы договариваемся, кто разрешает важные действия и к чему есть доступ. Подключение инструмента само по себе не даёт ему права действовать.</p></section>
-    <section class="product-detail-split" aria-labelledby="systems-title"><div><p class="eyebrow">Системы, с которыми я работаю</p><h2 id="systems-title">Что делают эти системы</h2></div><div><p><a href="/{{ locale }}/projects.html#adsm">ADSM</a> — мой способ направлять развитие ПО с помощью агентов. <a href="/{{ locale }}/projects.html#teqfw">TeqFW</a> — технический ориентир для некоторых моих веб-систем и систем на JavaScript. <a href="/{{ locale }}/projects.html#teqcms">TeqCMS</a> — работающая основа моего примера сайта с управлением через ИИ.</p><p>Я развиваю эти системы, пользуясь ими в собственной работе.</p></div></section>
-    <section class="home-section product-detail-section" aria-labelledby="adapt-title"><div class="section-heading"><h2 id="adapt-title">Применять эту практику к конкретной задаче</h2></div><p>Расскажите, что должна делать система и какие ограничения важны. Сейчас я предлагаю сайты с управлением через ИИ; другая работа зависит от готовности и отдельной договорённости.</p></section>
-    <section class="home-section product-detail-section" aria-labelledby="evidence-title"><div class="section-heading"><h2 id="evidence-title">Я развиваю собственное ПО с помощью агентов</h2></div><p>Я использую агентов для разработки собственных систем, в том числе wiredgeese.com. Можно изучить <a href="https://github.com/flancer32/site-wg" target="_blank" rel="noopener noreferrer">исходный код сайта</a>, <a href="https://github.com/flancer32/teq-cms" target="_blank" rel="noopener noreferrer">TeqCMS</a> и <a href="https://github.com/flancer32/alarisa" target="_blank" rel="noopener noreferrer">Alarisa</a>. Агенты не выполняются внутри публичного сайта.</p><p>В этих репозиториях можно посмотреть, как я разрабатываю собственное ПО.</p></section>
-    <section class="product-detail-split" aria-labelledby="continuity-title"><div><h2 id="continuity-title">Условия работы обсуждаем заранее</h2></div><div><p>Для каждого сотрудничества отдельно согласуем объём, доступ, права, сроки, цену и поддержку.</p><p><a href="/{{ locale }}/projects.html">Проекты →</a> · <a href="/{{ locale }}/blog/">Датированные наблюдения →</a></p></div></section>
-    <section class="cta-panel" aria-labelledby="products-title"><div><h2 id="products-title">Обсудить конкретную возможность</h2><p>Сейчас я предлагаю сайты с управлением через ИИ. Другая работа зависит от готовности и отдельной договорённости.</p></div><div class="home-cta-actions"><a class="button-primary" href="/{{ locale }}/work-with-me.html">Работать со мной</a><a class="home-cta-secondary" href="/{{ locale }}/contact.html">Связаться со мной</a></div></section>
+<article class="product-detail-page how-it-works-page service-page">
+    <header class="service-hero">
+        <p class="eyebrow">Моя практика</p>
+        <h1>{{ page.intro.title }}</h1>
+        <div class="lead">{{ page.intro.html | safe }}</div>
+    </header>
+    <section class="home-section" aria-labelledby="responsibility-title">
+        <h2 id="responsibility-title">{{ page.responsibility.title }}</h2>
+        {{ page.responsibility.html | safe }}
+        <div class="product-use-grid">
+            <article>
+                <h3 id="agents-title">{{ page.agents.title }}</h3>
+                {{ page.agents.html | safe }}
+            </article>
+            <article>
+                <h3 id="context-title">{{ page.context.title }}</h3>
+                {{ page.context.html | safe }}
+            </article>
+        </div>
+    </section>
+    <section class="home-section product-detail-section" aria-labelledby="change-title">
+        <h2 id="change-title">{{ page.change.title }}</h2>
+        {{ page.change.html | safe }}
+    </section>
+    <section class="home-section product-detail-section" aria-labelledby="control-title">
+        <h2 id="control-title">{{ page.control.title }}</h2>
+        {{ page.control.html | safe }}
+    </section>
+    <section class="home-section product-detail-section" aria-labelledby="systems-title">
+        <h2 id="systems-title">{{ page.systems.title }}</h2>
+        {{ page.systems.html | safe }}
+    </section>
+    <section class="home-section product-detail-section" aria-labelledby="adapt-title">
+        <h2 id="adapt-title">{{ page.adapt.title }}</h2>
+        {{ page.adapt.html | safe }}
+    </section>
+    <section class="home-section product-detail-section" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">{{ page.evidence.title }}</h2>
+        {{ page.evidence.html | safe }}
+    </section>
+    <section class="home-section product-detail-section" aria-labelledby="continuity-title">
+        <h2 id="continuity-title">{{ page.continuity.title }}</h2>
+        {{ page.continuity.html | safe }}
+    </section>
+    <section class="about-section" aria-labelledby="products-title">
+        <h2 id="products-title">{{ page.products.title }}</h2>
+        {{ page.products.html | safe }}
+        <div class="hero-links">
+            <a class="button-primary" href="/{{ locale }}/work-with-me.html">Что можно заказать</a>
+            <a class="button-secondary" href="/{{ locale }}/contact.html">Написать мне</a>
+        </div>
+    </section>
 </article>
 {% endblock %}

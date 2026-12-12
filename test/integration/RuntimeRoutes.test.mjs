@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
 import {spawn} from 'node:child_process';
 import {createServer} from 'node:net';
 import {setTimeout as delay} from 'node:timers/promises';
@@ -14,7 +15,7 @@ async function freePort() {
     return port;
 }
 
-test('real CMS serves Journal indexes and localized HTML and Markdown', async () => {
+test('real CMS serves localized pages, Journal indexes and exact Markdown sources', async () => {
     const port = await freePort();
     const proc = spawn(process.execPath, ['node_modules/@teqfw/cli/bin/teq.mjs', 'web:start', '--dotenv-file', '.env.example'], {
         cwd: process.cwd(), env: {...process.env, TEQFW_WEB__PORT: String(port), TEQ_CMS__BASE_URL: 'https://wiredgeese.com', TEQFW_TMPL__ENGINE: 'nunjucks'},
@@ -30,6 +31,23 @@ test('real CMS serves Journal indexes and localized HTML and Markdown', async ()
         }
         assert.ok(ready, 'CMS did not start');
         for (const locale of ['en', 'ru', 'es']) {
+            for (const name of ['index', 'work-with-me', 'contact', 'about', 'projects', 'research', 'how-it-works']) {
+                const route = '/' + locale + '/' + (name === 'index' ? '' : name + '.html');
+                const raw = '/' + locale + '/' + name + '.md';
+                const source = await fs.readFile('tmpl/web' + raw, 'utf8');
+                const markdown = await fetch(origin + raw);
+                assert.equal(markdown.status, 200, raw);
+                assert.match(markdown.headers.get('content-type'), /^text\/markdown/);
+                assert.equal(await markdown.text(), source);
+                const page = await fetch(origin + route);
+                assert.equal(page.status, 200, route);
+                const html = await page.text();
+                assert.ok(html.includes('type="text/markdown" href="https://wiredgeese.com' + raw + '"'), route);
+                assert.ok(html.includes('rel="canonical" href="https://wiredgeese.com' + route + '"'), route);
+                const title = source.match(/^# (.+) <!-- intro -->/m)[1];
+                assert.ok(html.includes('>' + title + '</h1>'), route);
+                assert.doesNotMatch(html, /<!-- intro -->/);
+            }
             for (const [path, type] of [[`/${locale}/blog/`, 'text/html'],
                 [`/${locale}/blog/2026/20261030-01-pde-network-site.html`, 'text/html'],
                 [`/${locale}/blog/2026/20261030-01-pde-network-site.md`, 'text/markdown']]) {

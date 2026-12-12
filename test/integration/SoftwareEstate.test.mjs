@@ -26,10 +26,6 @@ const canonicalUrls = [
     'https://github.com/flancer32/alarisa-back',
     'https://github.com/flancer32/alarisa-mob',
     'https://github.com/flancer32/alarisa-back-control',
-    'https://github.com/flancer32/pde-sdk',
-    'https://github.com/flancer32/pde-runtime',
-    'https://github.com/flancer32/pde-desk-telegram',
-    'https://github.com/flancer32/pde-desk-files',
     'https://github.com/flancer32/site-wg',
     'https://github.com/flancer32/site-teqfw',
 ];
@@ -39,7 +35,9 @@ test('canonical software-estate inventory preserves all repository evidence and 
     assert.equal((source.match(/https:\/\/github\.com\//g) || []).length, canonicalUrls.length);
     for (const url of canonicalUrls) assert.ok(source.includes(url), url);
     assert.match(source, /mindstream.*applied web application/is);
-    assert.match(source, /Alarisa.*distinct from the Alarisa repository group/is);
-    assert.match(source, /does not by itself demonstrate market demand/i);
-    assert.doesNotMatch(source, /repositories built with AI\./i);
+    assert.match(source, /PDE repositories are separate from the Alarisa group/i);
+    assert.match(source, /PDE context owns.*package inventory and access status/i);
+    assert.match(source, /skill-adsm-ctx .*restricted access/i);
+    assert.match(source, /activity alone cannot establish.*revenue/i);
+    assert.match(source, /journal-and-evidence\.md#evidence-is-claim-specific/);
 });

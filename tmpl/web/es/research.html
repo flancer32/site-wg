@@ -1,15 +1,41 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Investigación — Alex Gusev{% endblock %}
-{% block description %}Investigo cómo la IA puede ampliar la comprensión, ayudar a actuar con control en entornos digitales, cambiar la ingeniería de software y sostener el trabajo independiente.{% endblock %}
+{% block title %}{{ pageMeta.title }}{% endblock %}
+{% block description %}{{ pageMeta.description }}{% endblock %}
+{% block html_head_extra %}
+<link rel="alternate" type="text/markdown" href="{{ markdownUrl }}">
+{% endblock %}
 
 {% block content %}
 <article class="service-page research-page">
-    <header class="service-hero"><p class="eyebrow">Investigación</p><h1>¿Qué podemos hacer con la IA?</h1><p class="lead">Construyo y uso sistemas, observo qué ocurre y reviso lo que pienso a medida que aprendo.</p><p>Las preguntas se solapan y las exploro mediante la práctica.</p></header>
-    <section class="home-section" aria-labelledby="understanding-title"><div class="section-heading"><h2 id="understanding-title">¿Cómo puede la IA ampliar la comprensión humana?</h2><p>¿Puede una persona usar la IA como exoesqueleto intelectual: para trabajar con más conocimientos e ideas sin renunciar a su criterio y responsabilidad?</p></div><p>Mis escritos y la <a href="/{{ locale }}/library/">Biblioteca</a> reúnen conceptos y observaciones. <a href="/{{ locale }}/blog/2026/20260108-01-knowledge-attention.html">Notas sobre conocimiento y atención</a> son un punto de partida.</p></section>
-    <section class="home-section" aria-labelledby="action-title"><div class="section-heading"><h2 id="action-title">¿Cómo pueden actuar las personas en entornos digitales sin perder el control?</h2><p>¿Qué debería poder delegar, inspeccionar, limitar y revocar una persona cuando un agente de IA actúa mediante una representación digital?</p></div><p><a href="/{{ locale }}/projects.html#pde">PDE</a> explora el control sobre quién puede actuar, qué recursos y operaciones están disponibles y cómo se limita o revoca la autoridad. Sus controles tienen responsables y límites específicos; revocar no deshace los efectos ni necesariamente detiene el trabajo ya enviado. Mi <a href="/{{ locale }}/blog/2026/20261118-01-telegram-desk-browser.html">informe sobre Telegram Desk</a> describe una prueba experimental personal.</p></section>
-    <section class="home-section" aria-labelledby="engineering-title"><div class="section-heading"><h2 id="engineering-title">¿Cómo pueden las personas dirigir a agentes para hacer evolucionar software?</h2><p>¿Cómo puede cambiar el software con rapidez y mantener comprensibles su intención, restricciones, decisiones y aceptación?</p></div><p>Lo exploro mediante <a href="/{{ locale }}/how-it-works.html">mi práctica ADSM</a>, el <a href="/{{ locale }}/projects.html#teqcms">ejemplo de sitio web TeqCMS</a> y el <a href="/{{ locale }}/projects.html#teqfw">fundamento TeqFW</a>. En <a href="/{{ locale }}/blog/2026/20260910-01-current-work-evidence.html">una nota fechada de la Bitácora</a> cuento cómo reorganicé la página de Proyectos y la vinculé con las entradas de la Bitácora.</p></section>
-    <section class="home-section" aria-labelledby="economics-title"><div class="section-heading"><h2 id="economics-title">¿Cómo puede sostenerse el trabajo independiente con IA?</h2><p>¿Qué capacidades responden a necesidades reales, qué trabajo puede sostenerlas y qué mostraría que resulta útil?</p></div><p>Los <a href="/{{ locale }}/work-with-me.html">sitios web gestionados con IA</a> son una oferta concreta actual. Personal Software es una hipótesis de trabajo más amplia. Considero que la demanda debe investigarse mediante conversaciones y acuerdos reales; mis propios sistemas no la demuestran.</p></section>
-    <section class="cta-panel" aria-labelledby="continue-title"><div><h2 id="continue-title">Sigue el trabajo</h2><p>Explora los sistemas actuales y las observaciones fechadas, o contacta conmigo sobre una capacidad pertinente.</p></div><div class="home-cta-actions"><a class="button-primary" href="/{{ locale }}/projects.html">Explora los proyectos</a><a class="home-cta-secondary" href="/{{ locale }}/blog/">Lee la Bitácora</a></div></section>
+    <header class="service-hero">
+        <p class="eyebrow">Investigación</p>
+        <h1>{{ page.intro.title }}</h1>
+        <div class="lead">{{ page.intro.html | safe }}</div>
+    </header>
+    <section class="home-section" aria-labelledby="understanding-title">
+        <h2 id="understanding-title">{{ page.understanding.title }}</h2>
+        {{ page.understanding.html | safe }}
+    </section>
+    <section class="home-section" aria-labelledby="action-title">
+        <h2 id="action-title">{{ page.action.title }}</h2>
+        {{ page.action.html | safe }}
+    </section>
+    <section class="home-section" aria-labelledby="engineering-title">
+        <h2 id="engineering-title">{{ page.engineering.title }}</h2>
+        {{ page.engineering.html | safe }}
+    </section>
+    <section class="home-section" aria-labelledby="economics-title">
+        <h2 id="economics-title">{{ page.economics.title }}</h2>
+        {{ page.economics.html | safe }}
+    </section>
+    <section class="about-section" aria-labelledby="continue-title">
+        <h2 id="continue-title">{{ page.continue.title }}</h2>
+        {{ page.continue.html | safe }}
+        <div class="hero-links">
+            <a class="button-primary" href="/{{ locale }}/projects.html">Proyectos</a>
+            <a class="button-secondary" href="/{{ locale }}/blog/">Bitácora</a>
+        </div>
+    </section>
 </article>
 {% endblock %}

@@ -1,18 +1,53 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Работа со мной — Алекс Гусев{% endblock %}
-{% block description %}Обсудить с Алексом Гусевым сайт с управлением через ИИ или отдельно согласовать развёртывание PDE и адаптацию Desk, когда они будут готовы.{% endblock %}
+{% block title %}{{ pageMeta.title }}{% endblock %}
+{% block description %}{{ pageMeta.description }}{% endblock %}
+{% block html_head_extra %}
+<link rel="alternate" type="text/markdown" href="{{ markdownUrl }}">
+{% endblock %}
 
 {% block content %}
 <article class="service-page">
-    <section class="service-hero"><p class="eyebrow">Работа со мной</p><h1>Сайт, который вы можете развивать с помощью ИИ</h1><p class="lead">Я создаю первый сайт и настраиваю его контекст проекта, репозиторий владельца в GitHub и рабочую среду ИИ, а затем помогаю владельцу научиться направлять изменения. Мы выбираем сайт и хостинг под потребности владельца; агент может вносить изменения в репозиторий, а подключённый сервис — публиковать их.</p><p>Я использовал демонстрационный сайт TeqCMS как владелец, направляя изменения через ChatGPT. В примере AI Lounge ChatGPT создаёт и публикует новый раздел со ссылкой с главной страницы. Сайт использует TeqCMS и Northflank. <a href="https://nf.cms.teqfw.com/get-started" target="_blank" rel="noopener noreferrer">Узнать условия пилота</a>.</p><div class="hero-links"><a class="button-primary" href="/{{ locale }}/contact.html?topic=product">Обсудить сайт с управлением через ИИ</a><a class="button-secondary" href="/{{ locale }}/projects.html#teqcms">Посмотреть демонстрацию</a></div></section>
-
-    <section class="home-section" aria-labelledby="fit-title"><div class="section-heading"><h2 id="fit-title">Personal Software — более широкая рабочая гипотеза</h2><p>Персональное приложение — это система, развитие которой владелец может направлять с помощью моделей и агентов; у неё не обязательно должен быть только один конечный пользователь.</p></div><p id="start-model-title">Идея Personal Software шире: дать владельцу начальное приложение, контекст и инструменты для управления им, а также научить продолжать его развивать. Я ещё проверяю, будет ли такая услуга полезной и осуществимой.</p></section>
-
-    <section class="home-section" aria-labelledby="pde-work-title"><div class="section-heading"><h2 id="pde-work-title">Развёртывание PDE и адаптация Desk</h2><p>PDE — экспериментальная система, исследующая, как человек может контролировать своё цифровое представительство: кто действует от его имени и к каким ресурсам и операциям получает доступ. Совместимый ИИ-агент может действовать через это представительство в пределах назначенных ему полномочий.</p></div><p>Участие в эксперименте PDE сейчас возможно по приглашению. Платное развёртывание или адаптацию Desk можно обсудить отдельно, если ПО будет готово; условия согласуются индивидуально. У каждого делегированного полномочия есть ответственный владелец. Он может отозвать его в пределах своей зоны ответственности; отзыв не отменяет последствий и не обязательно останавливает уже отправленные запросы.</p><p>Актуальная информация — на <a href="https://pde.network/" target="_blank" rel="noopener noreferrer">сайте PDE</a>; также можно <a href="/{{ locale }}/contact.html?topic=pde">написать мне напрямую</a>.</p></section>
-
-    <section class="home-section" aria-labelledby="boundary-title"><div class="section-heading"><h2 id="boundary-title">Границы каждого сотрудничества согласуем отдельно</h2></div><p id="not-fit-title">До начала работы мы согласуем её объём и условия.</p><div class="fit-grid"><article class="fit-card"><h3>Объём работ и приёмка</h3><p>До начала мы согласуем, какие работы входят в задачу и как будет определяться результат.</p></article><article class="fit-card"><h3>Права и продолжение работы</h3><p>Владение, лицензирование, доступ к исходному коду и контексту, права на изменение и дальнейшую разработку — отдельные вопросы для согласования.</p></article><article class="fit-card"><h3>Доступ и безопасность</h3><p>Мы определим, какие системы и учётные данные нужны, к чему они дают доступ и кто отвечает за намерение и разрешение на действия.</p></article><article class="fit-card"><h3>Цена и поддержка</h3><p>Цена, сроки, сопровождение, поддержка и права третьих лиц обсуждаются отдельно.</p></article></div></section>
-
-    <section class="cta-panel" aria-labelledby="question-title"><div><h2 id="question-title">Начнём с прямого разговора</h2><p>Расскажите о возможности или вопросе, которые вас интересуют. Пожалуйста, не присылайте пароли, токены и другие секреты.</p></div><div class="home-cta-actions"><a class="button-primary" href="/{{ locale }}/contact.html">Связаться со мной</a><a class="home-cta-secondary" href="/{{ locale }}/projects.html">Посмотреть проекты</a></div></section>
+    <header class="service-hero">
+        <p class="eyebrow">Пилотная настройка сайта</p>
+        <h1>{{ page.intro.title }}</h1>
+        <div class="lead">{{ page.intro.html | safe }}</div>
+        <div class="hero-links">
+            <a class="button-primary" href="/{{ locale }}/contact.html?topic=product">Спросить о пилоте</a>
+            <a class="button-secondary" href="/{{ locale }}/work-with-me.html#custom">Приложение на заказ</a>
+        </div>
+    </header>
+    <section class="home-section" aria-labelledby="fit-title">
+        <h2 id="fit-title">{{ page.fit.title }}</h2>
+        {{ page.fit.html | safe }}
+    </section>
+    <section class="home-section" aria-labelledby="terms-title">
+        <h2 id="terms-title">{{ page.terms.title }}</h2>
+        {{ page.terms.html | safe }}
+    </section>
+    <section class="home-section" aria-labelledby="demo-title">
+        <h2 id="demo-title">{{ page.demo.title }}</h2>
+        {{ page.demo.html | safe }}
+    </section>
+    <section class="home-section" id="custom" aria-labelledby="start-model-title">
+        <h2 id="start-model-title">{{ page.custom.title }}</h2>
+        {{ page.custom.html | safe }}
+        <p><a class="button-primary" href="/{{ locale }}/contact.html?topic=product">Обсудить проект</a></p>
+    </section>
+    <section class="home-section" aria-labelledby="boundary-title">
+        <h2 id="boundary-title">{{ page.boundary.title }}</h2>
+        <div id="not-fit-title">{{ page.boundary.html | safe }}</div>
+    </section>
+    <section class="home-section" aria-labelledby="pde-work-title">
+        <h2 id="pde-work-title">{{ page.pde.title }}</h2>
+        {{ page.pde.html | safe }}
+    </section>
+    <section class="cta-panel" aria-labelledby="question-title">
+        <div>
+            <h2 id="question-title">{{ page.question.title }}</h2>
+            {{ page.question.html | safe }}
+        </div>
+        <a class="button-primary" href="/{{ locale }}/contact.html">Написать мне</a>
+    </section>
 </article>
 {% endblock %}

@@ -1,63 +1,64 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Wired Geese — practical research by Alex Gusev{% endblock %}
-{% block description %}I am Alex Gusev, an independent researcher, creator and engineer. I explore what people can do with AI by building, using and changing working systems.{% endblock %}
-
+{% block title %}{{ pageMeta.title }}{% endblock %}
+{% block description %}{{ pageMeta.description }}{% endblock %}
 {% block html_head_extra %}
+<link rel="alternate" type="text/markdown" href="{{ markdownUrl }}">
 <link rel="stylesheet" href="/styles/blog.css">
 {% endblock %}
 
 {% block content %}
 <div class="home-page">
     <section class="home-hero" aria-labelledby="home-title">
-        <p class="eyebrow">Wired Geese by Alex Gusev</p>
-        <h1 id="home-title">I explore what people can do with AI.</h1>
-        <p class="lead">I am an independent researcher, creator and engineer. I build working systems to learn what helps and where people need control.</p>
-        <div class="hero-links"><a class="button-primary" href="/{{ locale }}/work-with-me.html">Work with me</a><a class="button-secondary" href="/{{ locale }}/contact.html">Contact me</a></div>
+        <p class="eyebrow">Wired Geese · Alex Gusev</p>
+        <h1 id="home-title">{{ page.intro.title }}</h1>
+        <div class="lead">{{ page.intro.html | safe }}</div>
+        <div class="hero-links">
+            <a class="button-primary" href="/{{ locale }}/work-with-me.html">What you can order</a>
+            <a class="button-secondary" href="/{{ locale }}/contact.html">Write to me</a>
+        </div>
     </section>
 
     <section class="home-section" aria-labelledby="system-title">
-        <div class="section-heading"><h2 id="system-title">Things I can help you do</h2><p id="proof-title">Here are a few things I am building and testing.</p></div>
+        <div class="section-heading"><h2 id="system-title">{{ page.system.title }}</h2></div>
         <div class="current-work-grid">
-            <article class="featured-work-card"><h3>Evolve a website by directing AI</h3><p>TeqCMS lets a site owner direct changes through ChatGPT. In the <a href="https://nf.cms.teqfw.com/in-practice/ai-lounge" target="_blank" rel="noopener noreferrer">AI Lounge example</a>, I asked ChatGPT to create a section and add a link to it from the home page. See the <a href="https://nf.cms.teqfw.com/" target="_blank" rel="noopener noreferrer">working demonstration</a>.</p><p><a href="/{{ locale }}/projects.html#teqcms">How it works in my projects →</a></p></article>
-            <article class="featured-work-card"><h3>Keep control of your digital representation</h3><p>PDE explores how a person can decide who may act on their behalf, which resources and operations are available, and how delegated authority is limited or withdrawn.</p><p><a href="/{{ locale }}/projects.html#pde">Explore the experimental system →</a></p></article>
-            <article class="featured-work-card"><h3>Evolve software by directing agents</h3><p>I use ADSM to make product intent, constraints, decisions and verification explicit while agents help research, implement and inspect changes. I remain responsible for what I accept.</p><p><a href="/{{ locale }}/how-it-works.html">Read how I work →</a></p></article>
+            <article class="featured-work-card">
+                <h3 id="maker-title">{{ page.maker.title }}</h3>
+                {{ page.maker.html | safe }}
+            </article>
+            <article class="featured-work-card">
+                <h3 id="proof-title">{{ page.proof.title }}</h3>
+                {{ page.proof.html | safe }}
+            </article>
         </div>
-    </section>
-
-    <section class="home-section" aria-labelledby="research-title">
-        <div class="section-heading"><h2 id="research-title">Four questions guide my research</h2><p>These directions overlap; they are questions I explore through practice, not a fixed roadmap.</p></div>
-        <div class="fit-grid">
-            <article class="fit-card"><h3>Understanding</h3><p>How can AI extend a person's thinking and memory without taking over their judgment?</p></article>
-            <article class="fit-card"><h3>Action under human control</h3><p>How can people act in digital environments through delegated capabilities they can understand and govern?</p></article>
-            <article class="fit-card"><h3>Engineering with agents</h3><p>How can people direct agents to evolve software while keeping intent and change understandable?</p></article>
-            <article class="fit-card"><h3>Economic sustainability</h3><p>What work can sustain independent activity augmented by AI, and what evidence would show that it is useful?</p></article>
-        </div>
-        <p><a href="/{{ locale }}/research.html">Explore the research questions →</a></p>
     </section>
 
     <section class="home-section" aria-labelledby="paths-title">
-        <div class="section-heading"><h2 id="paths-title">Ways we could work together</h2><p id="start-title">AI-managed websites are my current concrete offer. Personal Software is a broader working hypothesis that I continue to investigate.</p></div>
-        <p>For PDE, paid deployment or Desk adaptation can be discussed separately when the software is ready. Experimental participation is invitation-only. Scope, access, rights, safety, support and price are agreed for each engagement.</p>
-        <p><a class="button-primary" href="/{{ locale }}/work-with-me.html">Current ways to work together</a> <a href="/{{ locale }}/contact.html">Contact me directly →</a></p>
+        <h2 id="paths-title">{{ page.paths.title }}</h2>
+        <div id="start-title">{{ page.paths.html | safe }}</div>
+        <div class="hero-links">
+            <a class="button-primary" href="/{{ locale }}/contact.html?topic=product">Tell me your idea</a>
+            <a class="button-secondary" href="/{{ locale }}/how-it-works.html">How I work</a>
+        </div>
     </section>
 
     {% if recentJournal and recentJournal.items.length %}
     <section class="home-section home-preview" aria-labelledby="journal-title">
-        <div class="section-heading"><h2 id="journal-title">Recent notes</h2><p>Recent observations from my work.</p><p class="journal-action"><a href="/{{ locale }}/blog/">Read the Journal →</a></p></div>
+        <div class="section-heading">
+            <h2 id="journal-title">Latest from my Journal</h2>
+            <p class="journal-action"><a href="/{{ locale }}/blog/">Journal →</a></p>
+        </div>
         <ul class="blog-list" role="list">{% for item in recentJournal.items %}{{ item.html | safe }}{% endfor %}</ul>
     </section>
     {% endif %}
 
+    <section class="home-section" aria-labelledby="research-title">
+        <h2 id="research-title">{{ page.research.title }}</h2>
+        {{ page.research.html | safe }}
+    </section>
     <section class="home-section" aria-labelledby="discover-title">
-        <div class="section-heading"><h2 id="discover-title">Look closer</h2><p id="maker-title">I am responsible for my research and the work I take on.</p><p>See what I am exploring, how I got here and what I have learned.</p></div>
-        <div class="fit-grid">
-            <article class="fit-card"><h3>Research</h3><p>Follow the questions and the systems that help me explore them.</p><a href="/{{ locale }}/research.html">Research →</a></article>
-            <article class="fit-card"><h3>Projects</h3><p>See what each system does and what I am exploring with it.</p><a href="/{{ locale }}/projects.html">Projects →</a></article>
-            <article class="fit-card"><h3>About</h3><p>Learn about my path, motivation and current practice.</p><a href="/{{ locale }}/about.html">About me →</a></article>
-            <article class="fit-card"><h3>Books and Library</h3><p>Read longer-form work and technical reference material.</p><a href="/{{ locale }}/products/">Books</a> · <a href="/{{ locale }}/library/">Library</a></article>
-        </div>
-        <p><a href="/{{ locale }}/projects/portfolio.html">Portfolio</a> · <a href="/{{ locale }}/projects/archive.html">Development archive</a></p>
+        <h2 id="discover-title">{{ page.discover.title }}</h2>
+        {{ page.discover.html | safe }}
     </section>
 </div>
 {% endblock %}

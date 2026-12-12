@@ -35,7 +35,7 @@ test('Current Work, llms.txt, and sitemap do not link to digest content or archi
     for (const locale of locales) {
         assert.ok(sitemap.includes('<loc>https://wiredgeese.com/' + locale + prefix + '</loc>'));
         assert.ok(!sitemap.includes('/' + locale + prefix + '2026-09-21'));
-        const work = await fs.readFile(path.join(root, 'tmpl/web', locale, 'projects.html'), 'utf8');
+        const work = await fs.readFile(path.join(root, 'tmpl/web', locale, 'projects.md'), 'utf8');
         assert.ok(!work.includes('/products/pde/telegram-digest/'));
     }
     const llms = await fs.readFile(path.join(root, 'tmpl/web/llms.txt'), 'utf8');

@@ -4,13 +4,30 @@ import path from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 
+import * as marked from 'marked';
+import Publication from '../../src/Back/Web/Markdown/Publication.js';
 import nunjucks from 'nunjucks';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const locales = ['en', 'ru', 'es'];
 
+const pages = ['index', 'research', 'projects', 'work-with-me', 'about', 'how-it-works', 'contact'];
+const publication = new Publication({fs, path, marked, tmplConfig: {getRootPath: () => root}});
+const sources = new Map();
+for (const locale of locales) {
+    for (const name of pages) {
+        const route = publication.parseRoute('/' + locale + '/' + name + '.md');
+        const page = await publication.load(route);
+        assert.ok(page, locale + '/' + name);
+        sources.set(locale + '/' + name + '.html', page);
+    }
+}
+
 function render(locale, template) {
+    const source = sources.get(locale + '/' + template);
     return nunjucks.configure(path.join(root, 'tmpl/web', locale), {autoescape: true}).render(template, {
+        page: source?.blocks,
+        pageMeta: source?.metadata,
         allowedLocales: locales,
         locale,
         recentJournal: {items: [{html: '<li class="blog-item">Recent journal item</li>'}]},
@@ -29,27 +46,22 @@ function structure(html) {
     };
 }
 
-test('Home presents human capabilities, four research directions, cooperation, Journal, and discovery', () => {
-    const canonical = structure(render('en', 'index.html'));
-    assert.equal(canonical.headings.filter(({level}) => level === '1').length, 1);
-    assert.match(render('en', 'index.html'), /independent researcher/i);
-    assert.match(render('en', 'index.html'), /TeqCMS/);
-    assert.match(render('en', 'index.html'), /control.{0,30}digital representation/is);
-    assert.match(render('en', 'index.html'), /ADSM/);
-    assert.match(render('en', 'index.html'), /recent notes/i);
-    assert.match(render('en', 'index.html'), /AI-managed websites are my current concrete offer/i);
-
+test('Home leads with practical AI and connects visible results to paid work and contact', () => {
     for (const locale of locales) {
         const html = render(locale, 'index.html');
-        for (const target of ['system-title', 'paths-title']) {
-            assert.match(html, new RegExp(`<section class="home-section" aria-labelledby="${target}">`), `${locale}: section references #${target}`);
-            assert.match(html, new RegExp(`<h2 id="${target}">`), `${locale}: #${target} resolves to its heading`);
-        }
-    }
-
-    for (const locale of ['ru', 'es']) {
-        const localized = render(locale, 'index.html');
-        assert.deepEqual(structure(localized), canonical, `${locale}: Home preserves English structure and destination intent`);
+        const hero = html.match(/<section class="home-hero"[^>]*>([\s\S]*?)<\/section>/)[1];
+        assert.match(hero, /<h1[^>]*>[^<]*(?:AI|ИИ|IA)[^<]*<\/h1>/);
+        assert.ok(hero.includes('/' + locale + '/work-with-me.html'));
+        assert.ok(hero.includes('/' + locale + '/contact.html'));
+        for (const target of [
+            'https://github.com/flancer32/site-wg/commits/main/',
+            'https://github.com/adsm-agent',
+            'https://nf.cms.teqfw.com/in-practice/ai-lounge',
+            '/' + locale + '/index.md',
+            '/' + locale + '/work-with-me.html#custom',
+        ]) assert.ok(html.includes('href="' + target + '"'), target);
+        assert.match(html, /Recent journal item/);
+        assert.ok(html.indexOf('id="paths-title"') < html.indexOf('id="research-title"'));
     }
 });
 
@@ -76,39 +88,39 @@ test('Projects keep valuable status fragments and distinguish PDE intent from ob
     }
 
     const english = render('en', 'projects.html');
-    assert.match(english, /who may act on their behalf/i);
+    assert.match(english, /who (?:can|may) act on their behalf/i);
     assert.match(english, /revocation does not undo effects/i);
     assert.match(english, /other state-changing operations had not been tested/i);
     assert.doesNotMatch(english, /early deployment for your own account|v3 planned/i);
 });
 
-test('Work with Me separates the current website offer, Personal Software hypothesis, and PDE path', () => {
-    const english = render('en', 'work-with-me.html');
-    assert.match(english, /first website/i);
-    assert.match(english, /https:\/\/nf\.cms\.teqfw\.com\/get-started/);
-    assert.match(english, /Personal Software.{0,60}broader working hypothesis/i);
-    assert.match(english, /subject to readiness and individually agreed terms/i);
-    assert.match(english, /currently by invitation/i);
-    assert.match(english, /who acts on their behalf.{0,100}resources and actions are available/i);
-    assert.match(english, /can revoke authority only within their scope/i);
-    assert.match(english, /rights and continuation/i);
-    assert.match(english, /access and safety/i);
-    assert.match(english, /price and support/i);
-    assert.doesNotMatch(english, /guaranteed results|fixed package price|ChatGPT \+ Telegram/i);
-    assert.doesNotMatch(english, /topic=website/);
-
-    for (const locale of ['ru', 'es']) {
+test('Visitors can inspect the pilot, reach custom work and contact Alex directly', () => {
+    for (const locale of locales) {
         const html = render(locale, 'work-with-me.html');
-        assert.match(html, new RegExp(`/${locale}/contact\\.html`));
-        assert.match(html, new RegExp(`/${locale}/projects\\.html#teqcms`));
-        assert.match(html, new RegExp(`/${locale}/contact\\.html\\?topic=product`));
-        assert.match(html, new RegExp(`/${locale}/contact\\.html\\?topic=pde`));
-        assert.equal((html.match(/<article class="fit-card"/g) ?? []).length, 4, `${locale}: agreement boundaries`);
+        assert.match(html, /id="custom"/);
+        assert.match(html, /€100|100 €/);
+        assert.match(html, /€50|50 €/);
+        assert.match(html, /Personal Software/);
+        assert.ok(html.includes('href="https://nf.cms.teqfw.com/get-started"'));
+        for (const path of ['projects.html#teqcms', 'contact.html?topic=product', 'contact.html?topic=pde']) {
+            assert.ok(html.includes('/' + locale + '/' + path), locale + ': ' + path);
+        }
+        assert.match(render(locale, 'contact.html'), /href="mailto:alex@wiredgeese\.com/);
     }
 });
 
 test('primary destinations retain equivalent section and heading structure across locales', () => {
-    for (const page of ['index.html', 'research.html', 'projects.html', 'work-with-me.html', 'about.html', 'how-it-works.html', 'contact.html']) {
+    for (const name of pages) {
+        const page = name + '.html';
+        for (const locale of locales) {
+            const source = sources.get(locale + '/' + page);
+            const html = render(locale, page);
+            assert.equal(structure(html).headings.filter(({level}) => level === '1').length, 1);
+            for (const [key, block] of Object.entries(source.blocks)) {
+                assert.ok(html.includes(nunjucks.lib.escape(block.title)), locale + '/' + page + ' heading ' + key);
+                if (block.html) assert.ok(html.includes(block.html), locale + '/' + page + ' body ' + key);
+            }
+        }
         const canonical = structure(render('en', page));
         for (const locale of ['ru', 'es']) {
             assert.deepEqual(structure(render(locale, page)), canonical, `${locale}/${page}: structure and internal destinations match English`);

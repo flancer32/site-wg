@@ -2,13 +2,16 @@
 
 - Path: `ctx/docs/architecture/decisions.md`
 - Template Version: `20261118`
-- Changed: `20261211`
+- Changed: `20261212`
 
 ## Purpose
 
-Record current durable architecture decisions and relevant rationale. Git preserves superseded decisions.
+Record current durable architecture decisions and relevant rationale, refining product authority. Git preserves superseded decisions.
 
-These decisions refine product authority; Git preserves superseded decisions.
+## Decision 17: Author Main Page Copy In Markdown
+
+- **Decision:** retain localized SSR templates for composition and controls. Use the [page sources](../code/web/ssr/page-composition.md) for prose and metadata. This extends the Markdown boundary in Decision 13 to the seven main destinations.
+- **Reasoning:** agents can review and edit copy directly. Readers can compare the source with the page. Templates still handle layout, stable anchors and dynamic Journal lists without maintaining a second copy.
 
 ## Decision 13: Publish The Journal From Canonical Markdown
 
@@ -77,7 +80,7 @@ These decisions refine product authority; Git preserves superseded decisions.
 
 ## Decision 9: Separate Systems, Evidence And Replaceable Offers
 
-- **Decision:** present human capabilities before implementation names; preserve individual project maturity and evidence. TeqCMS offers an AI-managed website example; PDE leads with person-controlled delegation; ADSM describes Alex's practice; Mindstream explores information interaction; TeqFW is the engineering foundation; Alarisa is long-term experimental work. Current offers evolve independently of site identity and architecture.
+- **Decision:** explain human capabilities before implementation names. Keep [project roles and maturity](../product/projects.md) independent of [replaceable offers](../product/economics.md) so either can change without altering site identity or runtime architecture.
 - **Reasoning:** demonstrations, external deployment readiness and commercial hypotheses differ, and must not become a uniform catalogue or claim of customer success.
 
 ## Decision 10: Treat Product-Specific Context As An Optional Transfer Asset
@@ -94,5 +97,5 @@ These decisions refine product authority; Git preserves superseded decisions.
 
 ## Decision 12: Order Home From Concrete To General
 
-- **Decision:** introduce Alex and his AI question, show the three capability examples, explain the four research directions, present current cooperation, then Journal and deeper discovery. Make offers and contact readily reachable in parallel.
-- **Reasoning:** visitors can recognize what the work enables before learning its theory while people with an immediate need can initiate a direct conversation. This does not prescribe final copy or a sales funnel.
+- **Decision:** implement [Home priorities](../product/website.md#first-impression) through linked examples, with early access to offers and direct contact.
+- **Reasoning:** visitors can inspect a result or discuss a need without first learning the theory. This leaves copy, layout and other exploration paths open.

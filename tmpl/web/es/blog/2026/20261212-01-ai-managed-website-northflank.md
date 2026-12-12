@@ -1,6 +1,7 @@
 ---
 title: "Un sitio web que cambia mediante IA, GitHub y Northflank"
 description: "Probé un flujo de trabajo para dirigir cambios en un sitio web con IA, un repositorio de GitHub y despliegue en Northflank, y después abrí un piloto de puesta en marcha para propietarios de sitios web."
+image: "/img/blog/2026/20261212-ai-managed-website.webp"
 date: 2026-12-12
 display_date: "12 de diciembre de 2026"
 relations:
@@ -8,6 +9,8 @@ relations:
 ---
 
 # Un sitio web que cambia mediante IA, GitHub y Northflank
+
+![Un sitio web que crece con tus ideas](/img/blog/2026/20261212-ai-managed-website.webp)
 
 Creé un [sitio de demostración](https://nf.cms.teqfw.com/) para explorar cómo una persona puede crear y evolucionar un sitio web conversando con un agente de IA. El proyecto está almacenado en GitHub; el entorno de publicación conectado despliega los cambios en Northflank.
 

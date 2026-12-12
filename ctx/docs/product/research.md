@@ -1,7 +1,7 @@
 # Research
 
 - Path: `ctx/docs/product/research.md`
-- Changed: `20261211`
+- Changed: `20261212`
 
 Alex explores four overlapping directions as questions rather than implementation plans:
 
@@ -10,4 +10,15 @@ Alex explores four overlapping directions as questions rather than implementatio
 - **Engineering:** how can a human direct the creation and evolution of systems through agents?
 - **Economic:** how can an independent AI-augmented person sustain their work economically while retaining freedom to choose research?
 
-Projects are instruments and potential results of these inquiries, not fixed definitions of the inquiries. Research and commercial work can support one another, but have distinct success criteria: not every research project must earn money and paid work need not be research. The activity as a whole needs economic sustainability. See `economics.md` for experiments and `journal-and-evidence.md` for evidence limits.
+Projects can both investigate a question and yield a useful result. Each direction remains open even if a particular project stops.
+
+## Engineering Questions
+
+Use [dated evidence](journal-and-evidence.md) to investigate these questions in Alex's [practice](practice.md).
+
+1. Which decisions, agent contributions and accepted changes show human direction in real work?
+2. As projects grow more complex, what can Alex still direct, verify and accept?
+3. Where do TeqFW and ADSM support actual changes to working software?
+4. Which systems reach people beyond Alex's own environment, and under what conditions can they use them?
+
+[Economics](economics.md#commercial-questions) defines the corresponding commercial questions. Each conclusion needs its own evidence.

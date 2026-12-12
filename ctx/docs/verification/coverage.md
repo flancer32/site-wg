@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/verification/coverage.md`
 - Template Version: `20260923`
-- Changed: `20261211`
+- Changed: `20261212`
 
 ## Purpose
 
@@ -15,10 +15,10 @@ Route every current ordinary document in the four authoritative levels to crossc
 | [overview](../product/overview.md) | E1, E2, P1, R1 |
 | [identity](../product/identity.md) and [practice](../product/practice.md) | E1, E2, P1 |
 | [research](../product/research.md) | E1, P1 |
-| [projects](../product/projects.md) and [software estate](../product/software-estate.md) | E2, E3, P2, R1 |
+| [projects](../product/projects.md) and [software estate](../product/software-estate.md) | E2, E3, P1, P2, R1 |
 | [economics](../product/economics.md) | E3, P1, R2 |
-| [Journal and evidence](../product/journal-and-evidence.md) | E1, E2, P3 |
-| [website](../product/website.md) | P1, P2, P4 |
+| [Journal and evidence](../product/journal-and-evidence.md) | E1, E2, P2, P3 |
+| [website](../product/website.md) | E1, E2, E3, P1, P2, P4 |
 
 These checks define target acceptance questions for subsequent implementation, not evidence that the present templates already satisfy them. Human review remains necessary for meaning, locale quality and claims.
 
@@ -28,7 +28,7 @@ These checks define target acceptance questions for subsequent implementation, n
 | --- | --- |
 | [overview](../architecture/overview.md) | E1, P1, R1 |
 | [structure](../architecture/structure.md) | P1, P2, R1 |
-| [behavior](../architecture/behavior.md) | E1, P1, P3, P4, R1 |
+| [behavior](../architecture/behavior.md) | E1, P1, P2, P3, P4, R1 |
 | [state](../architecture/state.md) | E2, P3, R1 |
 | [integration](../architecture/integration.md) | E3, P4, R1, R2 |
 | [constraints](../architecture/constraints.md) | E1, E3, P2, P4, R1, R2 |
@@ -52,10 +52,10 @@ These checks define target acceptance questions for subsequent implementation, n
 | [layouts](../code/web/ssr/layouts.md) | P1, P4 |
 | [localization](../code/web/ssr/localization.md) | P4, R3 |
 | [navigation](../code/web/ssr/navigation.md) | P1, P2 |
-| [page composition](../code/web/ssr/page-composition.md) | P1, P2 |
+| [page composition](../code/web/ssr/page-composition.md) | P1, P2, P3 |
 | [pages](../code/web/ssr/pages.md) | P1, P2 |
 | [rendering](../code/web/ssr/rendering.md) | P3, P4, R3 |
-| [responsive](../code/web/ssr/responsive.md) | P1, P4 |
+| [responsive](../code/web/ssr/responsive.md) | P1, P3, P4 |
 | [routes](../code/web/ssr/routes.md) | P2, P4 |
 | [UI states](../code/web/ssr/ui-states.md) | P1, P4 |
 | [web components](../code/web/ssr/components/web-components.md) | P4, R1 |
@@ -64,7 +64,7 @@ These checks define target acceptance questions for subsequent implementation, n
 | [About](../code/web/ssr/pages/about.md) | E1, P1 |
 | [Alarisa](../code/web/ssr/pages/alarisa.md) | E2, P2 |
 | [Contact](../code/web/ssr/pages/contact.md) | E3, P1 |
-| [Home](../code/web/ssr/pages/home.md) | P1, P2 |
+| [Home](../code/web/ssr/pages/home.md) | E1, P1, P2, P3 |
 | [How it works](../code/web/ssr/pages/how-it-works.md) | E1, P1 |
 | [Products](../code/web/ssr/pages/products.md) | E2, P2 |
 | [Projects](../code/web/ssr/pages/projects.md) | E2, P2 |

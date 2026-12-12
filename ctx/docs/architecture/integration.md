@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/architecture/integration.md`
 - Template Version: `20260605`
-- Changed: `20261211`
+- Changed: `20261212`
 
 ## Purpose
 
@@ -33,29 +33,11 @@ Detailed implementation contracts belong in code documentation when durable and 
 
 ## Outbound Links Are Not Runtime Integrations
 
-The site may expose ordinary links to:
-
-- the Work with Me and Contact paths for current offers and other aligned conversations;
-- PDE, Telegram Desk, Shared Files Desk, TeqCMS, Alarisa, and other current-work, product, or evidence destinations;
-- `teqfw.com` for primary TeqFW depth;
-- confirmed book sellers such as Leanpub or the browser-book publisher;
-- public artifacts, repositories, communication channels, and other approved evidence.
-
-An outbound link neither transfers authority nor creates a runtime dependency beyond ordinary web navigation. External purchase destinations do not make wiredgeese.com a payment processor. Public evidence links do not make it an evidence store or owner of the referenced system.
+Ordinary links can reach offers and contact, external project sites, teqfw.com, verified book sellers, communication channels and public evidence. Navigation alone conveys no authority, payment responsibility or ownership of linked material.
 
 ## Product And Customer Runtime Boundary
 
-The following remain outside the website integration boundary unless a separately approved architecture creates them:
-
-- MCP servers delivered for customers and interaction with customer services or APIs;
-- PDE and Desk runtimes;
-- Telegram authentication, sessions, messages, channel data, and publishing authority;
-- Shared Files storage and access grants;
-- customer identities, credentials, private resources, logs, and operational data;
-- product deployment, monitoring, updates, termination, support, and incident handling;
-- customer VPS access or managed hosting.
-
-Demonstrating PDE and Desks does not make the site their host or give it their credentials or sessions. A new-product conversation does not change these runtime boundaries.
+Apply the [external runtime exclusions](constraints.md#runtime-and-trust-constraints) to demonstrations and sales conversations. Customer APIs, identities, access grants, VPS administration, updates and termination remain with the external deployment. A change to that boundary requires separate approval.
 
 ## Commercial Handoff Boundary
 

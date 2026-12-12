@@ -1,15 +1,41 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Исследования — Алекс Гусев{% endblock %}
-{% block description %}Я исследую, как ИИ может расширить понимание, помочь действовать в цифровой среде под контролем человека, изменить разработку ПО и поддержать независимую работу.{% endblock %}
+{% block title %}{{ pageMeta.title }}{% endblock %}
+{% block description %}{{ pageMeta.description }}{% endblock %}
+{% block html_head_extra %}
+<link rel="alternate" type="text/markdown" href="{{ markdownUrl }}">
+{% endblock %}
 
 {% block content %}
 <article class="service-page research-page">
-    <header class="service-hero"><p class="eyebrow">Исследования</p><h1>Что ещё люди могут делать с ИИ?</h1><p class="lead">Я создаю системы, пользуюсь ими, наблюдаю за их работой и по мере новых наблюдений пересматриваю свои представления.</p><p>Эти вопросы пересекаются, и я изучаю их на практике.</p></header>
-    <section class="home-section" aria-labelledby="understanding-title"><div class="section-heading"><h2 id="understanding-title">Как ИИ может расширить человеческое понимание?</h2><p>Может ли человек использовать ИИ как интеллектуальный экзоскелет — работать с большим объёмом знаний и идей, сохраняя собственное суждение и ответственность?</p></div><p>В моих текстах и <a href="/{{ locale }}/library/">Библиотеке</a> собраны понятия и наблюдения. Один из отправных пунктов — <a href="/{{ locale }}/blog/2026/20260108-01-knowledge-attention.html">заметки о знаниях и внимании</a>.</p></section>
-    <section class="home-section" aria-labelledby="action-title"><div class="section-heading"><h2 id="action-title">Как действовать в цифровой среде, сохраняя контроль?</h2><p>Что человек должен иметь возможность делегировать, проверять, ограничивать и отзывать, когда ИИ-агент действует через цифровое представительство?</p></div><p><a href="/{{ locale }}/projects.html#pde">PDE</a> исследует контроль над тем, кто может действовать, какие ресурсы и операции доступны, а также способы ограничить или отозвать полномочия. У каждого контроля есть ответственный владелец и свои пределы; отзыв полномочий не отменяет последствий и не обязательно останавливает уже отправленные запросы. В моём <a href="/{{ locale }}/blog/2026/20261118-01-telegram-desk-browser.html">отчёте о Telegram Desk</a> описан личный эксперимент.</p></section>
-    <section class="home-section" aria-labelledby="engineering-title"><div class="section-heading"><h2 id="engineering-title">Как направлять агентов при развитии ПО?</h2><p>Как быстро менять программное обеспечение, сохраняя понятными его замысел, ограничения, решения и критерии приёмки?</p></div><p>Я изучаю это на практике с помощью <a href="/{{ locale }}/how-it-works.html">своего подхода ADSM</a>, <a href="/{{ locale }}/projects.html#teqcms">примера сайта на TeqCMS</a> и <a href="/{{ locale }}/projects.html#teqfw">инженерной основы TeqFW</a>. В <a href="/{{ locale }}/blog/2026/20260910-01-current-work-evidence.html">датированной заметке Журнала</a> я рассказываю, как перестроил страницу «Проекты» и связал её с записями Журнала.</p></section>
-    <section class="home-section" aria-labelledby="economics-title"><div class="section-heading"><h2 id="economics-title">Как сделать независимую работу с ИИ экономически устойчивой?</h2><p>Какие возможности отвечают реальным потребностям, какая работа может их поддерживать и как понять, что это полезно?</p></div><p><a href="/{{ locale }}/work-with-me.html">Сайты с управлением через ИИ</a> — конкретное предложение, доступное сейчас. Personal Software — более широкая рабочая гипотеза. Я изучаю спрос через реальные разговоры и соглашения, а не считаю собственные системы его доказательством.</p></section>
-    <section class="cta-panel" aria-labelledby="continue-title"><div><h2 id="continue-title">Следить за проектами</h2><p>Изучите текущие системы и датированные наблюдения или свяжитесь со мной по поводу интересующей вас возможности.</p></div><div class="home-cta-actions"><a class="button-primary" href="/{{ locale }}/projects.html">Проекты</a><a class="home-cta-secondary" href="/{{ locale }}/blog/">Читать Журнал</a></div></section>
+    <header class="service-hero">
+        <p class="eyebrow">Исследования</p>
+        <h1>{{ page.intro.title }}</h1>
+        <div class="lead">{{ page.intro.html | safe }}</div>
+    </header>
+    <section class="home-section" aria-labelledby="understanding-title">
+        <h2 id="understanding-title">{{ page.understanding.title }}</h2>
+        {{ page.understanding.html | safe }}
+    </section>
+    <section class="home-section" aria-labelledby="action-title">
+        <h2 id="action-title">{{ page.action.title }}</h2>
+        {{ page.action.html | safe }}
+    </section>
+    <section class="home-section" aria-labelledby="engineering-title">
+        <h2 id="engineering-title">{{ page.engineering.title }}</h2>
+        {{ page.engineering.html | safe }}
+    </section>
+    <section class="home-section" aria-labelledby="economics-title">
+        <h2 id="economics-title">{{ page.economics.title }}</h2>
+        {{ page.economics.html | safe }}
+    </section>
+    <section class="about-section" aria-labelledby="continue-title">
+        <h2 id="continue-title">{{ page.continue.title }}</h2>
+        {{ page.continue.html | safe }}
+        <div class="hero-links">
+            <a class="button-primary" href="/{{ locale }}/projects.html">Проекты</a>
+            <a class="button-secondary" href="/{{ locale }}/blog/">Журнал</a>
+        </div>
+    </section>
 </article>
 {% endblock %}

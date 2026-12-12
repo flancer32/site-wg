@@ -1,28 +1,75 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Projects — Alex Gusev{% endblock %}
-{% block description %}Explore Alex Gusev’s working systems, experiments and current projects.{% endblock %}
-
-{% block html_head_extra %}<link rel="stylesheet" href="/styles/blog.css">{% endblock %}
+{% block title %}{{ pageMeta.title }}{% endblock %}
+{% block description %}{{ pageMeta.description }}{% endblock %}
+{% block html_head_extra %}
+<link rel="alternate" type="text/markdown" href="{{ markdownUrl }}">
+<link rel="stylesheet" href="/styles/blog.css">
+{% endblock %}
 
 {% block content %}
 <div class="current-work-page">
-<header class="card current-work-intro"><p class="eyebrow">Projects</p><h1>Systems I build to explore what people can do with AI</h1><p class="lead">I build these systems to explore different questions. Some are in use; others remain experiments.</p><p>Open a project to see what it does and what I have tried so far.</p></header>
-
-<section class="featured-work" aria-labelledby="systems-title"><div class="section-heading"><h2 id="systems-title">Current systems and directions</h2><p>Explore the systems and experiments behind my research.</p></div><div class="current-work-layout">
-    <article class="featured-work-card current-work-major" id="teqcms"><p class="product-status">Working demonstration · owner-directed use</p><h3>Evolve a website by directing AI</h3><p class="eyebrow">TeqCMS</p><p>TeqCMS is a working basis for websites whose owners direct changes through ChatGPT. I have used GitHub and Northflank access to direct changes and inspect the result in a browser. This is my experience using the site as its owner.</p><p><a href="https://nf.cms.teqfw.com/" target="_blank" rel="noopener noreferrer">Open the demonstration</a> · <a href="https://nf.cms.teqfw.com/in-practice/ai-lounge" target="_blank" rel="noopener noreferrer">See the AI Lounge example</a> · <a href="https://github.com/flancer64/site-cms-promo-nf" target="_blank" rel="noopener noreferrer">Inspect its source</a></p></article>
-    <article class="featured-work-card current-work-major" id="pde"><p class="product-status">Experimental infrastructure · personal use and tests</p><h3>Control delegated digital representation</h3><p class="eyebrow">PDE</p><p>PDE explores how a person can control their digital representation: who may act on their behalf, which resources and operations are available, and how authority can be limited or withdrawn. A compatible AI agent can act through that representation within the permissions set for it.</p><p>Each delegated permission has a responsible owner. That owner can revoke authority within their scope; revocation does not undo effects or necessarily stop requests already sent. I report personal v1 use for Telegram and Porkbun. In a personal v3 Telegram test, read operations and message sending worked; other state-changing operations had not been tested against my live account. For current status and availability, see PDE’s own updates.</p><p><a href="https://pde.network/" target="_blank" rel="noopener noreferrer">PDE status and participation</a> · <a href="/{{ locale }}/blog/2026/20261118-01-telegram-desk-browser.html">My Telegram Desk report</a> · <a href="/{{ locale }}/contact.html?topic=pde">Ask about separately agreed PDE work</a></p>
-        <section class="current-work-desks" aria-labelledby="desks-title"><h4 id="desks-title">PDE Desks</h4><p>Desks are applications that connect resources and enforce specific access policies. Current readiness and offers are described by <a href="https://pde.network/desks" target="_blank" rel="noopener noreferrer">PDE's own sources</a>.</p><div class="current-work-grid"><article class="featured-work-card" id="telegram-desk"><h5>Telegram Desk</h5><p>My report covers the Telegram operations I tried in a personal experimental test.</p></article><article class="featured-work-card" id="shared-files-desk"><h5>Shared Files Desk</h5><p>Earlier work explored controlled agent access to files; I have not confirmed this Desk in the current PDE v3.</p></article></div></section>
-    </article>
-    <article class="featured-work-card current-work-major" id="adsm"><p class="product-status">Practice developed through my own work</p><h3>Direct software evolution with agents</h3><p class="eyebrow">ADSM</p><p>Agent-Driven Software Management is my method for keeping product intent, architecture, constraints, decisions and verification explicit as people and agents change software. I use ADSM in my own work and describe that practice here.</p><p><a href="/{{ locale }}/how-it-works.html">How I work</a> · <a href="https://fly.wiredgeese.com/flancer/leanpub/adsm-en/" target="_blank" rel="noopener noreferrer">Read the ADSM book</a></p></article>
-    <article class="featured-work-card current-work-major" id="mindstream"><p class="product-status">Exploration</p><h3>Explore information through personal interests</h3><p class="eyebrow">Mindstream</p><p>Mindstream explores interaction with information organized around a person's interests.</p><p><a href="https://github.com/flancer32/mindstream" target="_blank" rel="noopener noreferrer">Inspect Mindstream</a></p></article>
-    <article class="featured-work-card current-work-major" id="teqfw"><p class="product-status">Engineering foundation</p><h3>Build modular web and JavaScript systems</h3><p class="eyebrow">TeqFW</p><p>TeqFW provides an engineering foundation for some of my JavaScript and web systems.</p><p><a href="https://teqfw.com/" target="_blank" rel="noopener noreferrer">TeqFW site</a> · <a href="https://github.com/teqfw/di" target="_blank" rel="noopener noreferrer">Dependency injection source</a></p></article>
-    <article class="featured-work-card current-work-major"><p class="product-status">Long-term experiment</p><h3>Explore a personal Assistant direction</h3><p class="eyebrow">Alarisa</p><p>I am exploring Alarisa as a longer-term personal-assistant direction.</p><p><a href="/{{ locale }}/projects/alarisa.html">Current Alarisa notes</a> · <a href="https://github.com/flancer32/alarisa" target="_blank" rel="noopener noreferrer">Inspect the repository</a></p></article>
-</div></section>
-
-{% if currentWorkEvidence and currentWorkEvidence.items.length %}<section class="current-work-evidence" aria-labelledby="teqcms-evidence-title"><div class="section-heading"><h2 id="teqcms-evidence-title">TeqCMS in my Journal</h2><p>My Journal includes dated notes about my work with TeqCMS.</p></div><ul class="blog-list" role="list">{% for item in currentWorkEvidence.items %}{{ item.html | safe }}{% endfor %}</ul><p><a href="/{{ locale }}/blog/">Browse the Journal →</a></p></section>{% endif %}
-
-<section class="card" aria-labelledby="selected-title"><h2 id="selected-title">Earlier work and history</h2><p>Earlier projects show the kinds of software I have worked on throughout my career.</p><p><a href="/{{ locale }}/projects/portfolio.html">Selected portfolio</a> · <a href="/{{ locale }}/projects/archive.html">Development archive</a> · <a href="/{{ locale }}/blog/">Journal chronology</a></p></section>
-<section class="card" aria-labelledby="next-title"><h2 id="next-title">Explore further</h2><p>Explore a project, browse earlier work, or ask me about an AI-managed website.</p><p><a href="/{{ locale }}/projects/portfolio.html">Portfolio</a> · <a href="/{{ locale }}/projects/archive.html">Archive</a> · <a href="/{{ locale }}/work-with-me.html">Work with me</a></p></section>
+    <header class="card current-work-intro">
+        <p class="eyebrow">Projects</p>
+        <h1>{{ page.intro.title }}</h1>
+        <div class="lead">{{ page.intro.html | safe }}</div>
+    </header>
+    <section class="featured-work" aria-labelledby="systems-title">
+        <div class="section-heading"><h2 id="systems-title">{{ page.systems.title }}</h2></div>
+        <div class="current-work-layout">
+            <article class="featured-work-card current-work-major" id="teqcms">
+                <h3>{{ page.teqcms.title }}</h3>
+                {{ page.teqcms.html | safe }}
+            </article>
+            <article class="featured-work-card current-work-major" id="pde">
+                <h3>{{ page.pde.title }}</h3>
+                {{ page.pde.html | safe }}
+                <section class="current-work-desks" aria-labelledby="desks-title">
+                    <h4 id="desks-title">{{ page.desks.title }}</h4>
+                    {{ page.desks.html | safe }}
+                    <div class="current-work-grid">
+                        <article class="featured-work-card" id="telegram-desk">
+                            <h5>{{ page.telegram.title }}</h5>
+                            {{ page.telegram.html | safe }}
+                        </article>
+                        <article class="featured-work-card" id="shared-files-desk">
+                            <h5>{{ page.files.title }}</h5>
+                            {{ page.files.html | safe }}
+                        </article>
+                    </div>
+                </section>
+            </article>
+            <article class="featured-work-card current-work-major" id="adsm">
+                <h3>{{ page.adsm.title }}</h3>
+                {{ page.adsm.html | safe }}
+            </article>
+            <article class="featured-work-card current-work-major" id="mindstream">
+                <h3>{{ page.mindstream.title }}</h3>
+                {{ page.mindstream.html | safe }}
+            </article>
+            <article class="featured-work-card current-work-major" id="teqfw">
+                <h3>{{ page.teqfw.title }}</h3>
+                {{ page.teqfw.html | safe }}
+            </article>
+            <article class="featured-work-card current-work-major" id="alarisa">
+                <h3>{{ page.alarisa.title }}</h3>
+                {{ page.alarisa.html | safe }}
+            </article>
+        </div>
+    </section>
+    {% if currentWorkEvidence and currentWorkEvidence.items.length %}
+    <section class="current-work-evidence" aria-labelledby="teqcms-evidence-title">
+        <h2 id="teqcms-evidence-title">TeqCMS in my Journal</h2>
+        <ul class="blog-list" role="list">{% for item in currentWorkEvidence.items %}{{ item.html | safe }}{% endfor %}</ul>
+    </section>
+    {% endif %}
+    <section class="card" aria-labelledby="selected-title">
+        <h2 id="selected-title">{{ page.selected.title }}</h2>
+        {{ page.selected.html | safe }}
+    </section>
+    <section class="card" aria-labelledby="next-title">
+        <h2 id="next-title">{{ page.next.title }}</h2>
+        {{ page.next.html | safe }}
+    </section>
 </div>
 {% endblock %}

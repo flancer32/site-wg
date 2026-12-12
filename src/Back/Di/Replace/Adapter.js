@@ -12,6 +12,7 @@ export default class Adapter {
      * @param {Fl32_Cms_Back_Di_Replace_Adapter} deps.cmsAdapter
      * @param {Fl32_Cms_Back_Helper_Web} deps.helpWeb
      * @param {App_Back_Web_Metadata} deps.metadata
+     * @param {App_Back_Web_Markdown_Publication} deps.publication
      * @param {Fl32_Tmpl_Back_Config} deps.tmplConfig
      * @param {TeqFw_Log_Provider} deps.logger
      * @param {App_Back_Web_Cms_Handler_Blog} deps.blogHandler
@@ -22,6 +23,7 @@ export default class Adapter {
             cmsAdapter,
             helpWeb,
             metadata,
+            publication,
             tmplConfig,
             logger,
             blogHandler,
@@ -195,6 +197,20 @@ export default class Adapter {
 
             const effectiveRouteInfo = resolveRouting(req);
             applyLocalizedMetadata({data, routeInfo: effectiveRouteInfo});
+            const name = renderData.target?.name;
+            // Only the Markdown handler may serve source files, including on failed locale lookups.
+            if (name?.endsWith('.md')) return {};
+            if (name?.endsWith('.html')) {
+                const sourcePath = `/${data.locale}/${name.slice(0, -5)}.md`;
+                const route = publication.parseRoute(sourcePath);
+                if (route?.type === 'page') {
+                    const page = await publication.load(route);
+                    if (!page) return {};
+                    data.page = page.blocks;
+                    data.pageMeta = page.metadata;
+                    data.markdownUrl = new URL(sourcePath, data.canonicalUrl).href;
+                }
+            }
             data.isPublication = isPublicationRoute(effectiveRouteInfo?.cleanPath);
             data.isNotFound = isNotFoundRoute(effectiveRouteInfo?.cleanPath);
             if (isContactRoute(effectiveRouteInfo?.cleanPath)) {
@@ -280,6 +296,7 @@ export const __deps__ = Object.freeze({
     cmsAdapter: 'Fl32_Cms_Back_Di_Replace_Adapter$',
     helpWeb: 'Fl32_Cms_Back_Helper_Web$',
     metadata: 'App_Back_Web_Metadata$',
+    publication: 'App_Back_Web_Markdown_Publication$',
     tmplConfig: 'Fl32_Tmpl_Back_Config$',
     logger: 'TeqFw_Log_Provider$',
     blogHandler: 'App_Back_Web_Cms_Handler_Blog$',

@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/code/web/overview.md`
 - Template Version: `20260630`
-- Changed: `20261211`
+- Changed: `20261212`
 
 ## Purpose
 
@@ -14,7 +14,7 @@ This branch isolates implementation-facing documentation for the site's web surf
 
 The current project uses a multilingual SSR site model built from authored composition templates and Markdown publications under `tmpl/`, with runtime adaptation under `src/`.
 
-The current templates predate the public-presentation target. Implement the semantic destinations and paths in [SSR pages](ssr/pages.md), preserving useful routes, evidence and human contact. Labels and final visual composition remain open; retired offers remain historical.
+Implement the semantic destinations and paths in [SSR pages](ssr/pages.md), preserving useful routes, evidence and human contact. Labels and final visual composition remain open; retired offers remain historical.
 
 ## Current Scope
 
@@ -36,7 +36,7 @@ The current web-facing code branch contains:
 
 The current SSR web branch is anchored in these repository areas:
 
-- `tmpl/web/` — authored locale-specific templates, canonical Journal and Library Markdown, shared partials, and page families;
+- `tmpl/web/` — authored locale-specific templates, canonical page, Journal and Library Markdown, shared partials, and page families;
 - `src/Back/Web/Cms/Handler/` — custom SSR request enrichment and redirect handling;
 - `tmpl/web/{locale}/contact.html` — current static new-product contact handoff; the campaign-specific email runtime is retired;
 - `src/Back/Web/Handler/NotFound.js` — final localized HTML fallback for unresolved GET and HEAD requests;

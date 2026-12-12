@@ -1,6 +1,7 @@
 ---
 title: "A website changed through AI, GitHub and Northflank"
 description: "I tested an AI-directed website workflow with a GitHub repository and Northflank deployment, then opened a setup pilot for website owners."
+image: "/img/blog/2026/20261212-ai-managed-website.webp"
 date: 2026-12-12
 display_date: "December 12, 2026"
 relations:
@@ -8,6 +9,8 @@ relations:
 ---
 
 # A website changed through AI, GitHub and Northflank
+
+![A website that grows with your ideas](/img/blog/2026/20261212-ai-managed-website.webp)
 
 I built a [demonstration site](https://nf.cms.teqfw.com/) to explore how a person can create and evolve a website by talking with an AI agent. The project is stored in GitHub; the connected publishing environment deploys changes to Northflank.
 

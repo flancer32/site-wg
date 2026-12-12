@@ -1,15 +1,15 @@
 # Product Visitor Paths
 
 - Path: `ctx/docs/verification/product/visitor-paths.md`
-- Changed: `20261211`
+- Changed: `20261212`
 
 ## P1 — Destinations, Home And Visitor Journeys
 
 **Target:** [public projection](../../product/website.md), [structure](../../architecture/structure.md), [Home](../../code/web/ssr/pages/home.md) and [navigation](../../code/web/ssr/navigation.md).
 
-**Approach:** When the target is implemented, render Home and navigate on desktop and a narrow viewport in en, ru and es. Confirm the semantic Home order: first-person introduction, three recognizable capabilities, four overlapping research directions, cooperation, recent meaningful Journal, then deeper discovery. Check early direct access to current offers and human contact. Walk independent capability-to-evidence/contact, Research-to-project/observation, Journal-to-current-state, and About-to-cooperation paths. Confirm Research is questions, not a catalogue or fixed plan, and Projects relates capability to honest status. Find Books, Library, Archive and Contact without search-only reliance. Do not compare exact marketing wording, link count or geometry.
+**Approach:** When the target is implemented, render Home and navigate on desktop and a narrow viewport in en, ru and es. Review the [editorial criteria](../../product/website.md#editorial-review-criteria): the shared question of useful AI, Alex’s practical exploration and accountable role, inspectable results, and a clear connection to paid help or a concrete offer. Check direct access to current offers and human contact. Walk independent result-to-evidence/offer/contact, Research-to-project/observation, Journal-to-current-state, and About-to-cooperation paths. Confirm Research is questions, not a catalogue or fixed plan, and Projects relates capability to honest status. Find Books, Library, Archive and Contact without search-only reliance. Review meaning and prominence without prescribing exact slogans, layout counts or geometry. Check the Journal preview separately under [P3](../architecture/publication.md#p3--authored-sources-and-evidence-chronology).
 
-**Expected observation:** All destinations and paths are meaningful, accessible and reachable; capabilities precede theoretical depth; responsive and localized presentations retain the same meaning.
+**Expected observation:** The practical AI question, Alex’s practice, relevant results and a path to paid work are clear before specialist explanation; destinations and paths are meaningful, accessible and reachable; responsive and localized presentations retain the same meaning.
 
 **Applicability and acquisition:** Authored sources and a reachable local or approved public build. Human review of rendered pages and link targets; semantic automated probes can support but not replace review.
 

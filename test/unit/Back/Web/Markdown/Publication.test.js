@@ -7,6 +7,26 @@ import * as marked from 'marked';
 
 import Publication from '../../../../../src/Back/Web/Markdown/Publication.js';
 
+test('page sections use stable keys, preserve source and reject ambiguous assignments', async (t) => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'wg-page-'));
+    t.after(() => fs.rm(root, {recursive: true, force: true}));
+    const dir = path.join(root, 'tmpl/web/en');
+    await fs.mkdir(dir, {recursive: true});
+    const publication = new Publication({fs, path, marked, tmplConfig: {getRootPath: () => root}});
+    const route = publication.parseRoute('/en/about.md');
+    const source = '---\ntitle: About\n---\n# My work <!-- intro -->\n\n**Software**\n\n## My path <!-- bio -->\n\nHistory';
+    await fs.writeFile(path.join(dir, 'about.md'), source);
+    const page = await publication.load(route);
+    assert.equal(page.source, source);
+    assert.equal(page.blocks.intro.title, 'My work');
+    assert.match(page.blocks.intro.html, /<strong>Software<\/strong>/);
+    assert.doesNotMatch(page.blocks.intro.html, /History/);
+    assert.match(page.blocks.bio.html, /History/);
+    assert.equal(await publication.load(publication.parseRoute('/ru/about.md')), null);
+    await fs.writeFile(path.join(dir, 'about.md'), source.replace('<!-- bio -->', '<!-- intro -->'));
+    assert.equal(await publication.load(route), null);
+});
+
 test('resolves valid publication routes and renders canonical article metadata', async () => {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), 'wg-publication-'));
     const directory = path.join(root, 'tmpl/web/en/blog/2026');

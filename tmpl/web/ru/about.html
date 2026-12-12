@@ -1,12 +1,34 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Об Алексее Гусеве — Wired Geese{% endblock %}
-{% block description %}Я Алекс Гусев. Исследую технологии на практике, создаю программное обеспечение и направляю агентов в собственной работе. Изучаю, что ещё люди могут делать с ИИ.{% endblock %}
+{% block title %}{{ pageMeta.title }}{% endblock %}
+{% block description %}{{ pageMeta.description }}{% endblock %}
+{% block html_head_extra %}
+<link rel="alternate" type="text/markdown" href="{{ markdownUrl }}">
+{% endblock %}
 
 {% block content %}
 <article class="service-page">
-    <section class="service-hero"><p class="eyebrow">Обо мне</p><h1>Я Алекс Гусев. Независимо исследую технологии на практике, создаю ПО и направляю агентов в собственной работе.</h1><p class="lead">Всю профессиональную жизнь я создаю программное обеспечение и учусь на том, что происходит, когда им пользуются люди. Сейчас я изучаю, что ещё люди могут делать с ИИ: создаю системы и направляю агентов в собственной работе.</p><p>Wired Geese — название моей публичной практики. За свои намерения, решения и принятую работу отвечаю я. Юридическое лицо для официальных коммерческих отношений — F. Lancer, SIA.</p><p class="action-links"><a class="button-primary" href="/{{ locale }}/research.html">Мои исследования</a><a class="button-secondary" href="/{{ locale }}/work-with-me.html">Как можно работать вместе</a></p></section>
-    <section class="about-section about-section--bio"><img src="/img/avatar.jpg" alt="Алекс Гусев" class="bio-photo" width="640" height="640"/><h2>Путь через практическую разработку ПО</h2><p>Я начал создавать ПО в конце 1990-х и работал с интернет-банкингом, финансовыми системами, электронной коммерцией и независимыми продуктами. Я понял, что ПО — это не только код: оно воплощает замысел и компромиссы, влияющие на людей.</p><p>Сейчас я использую этот опыт, ИИ-агентов, TeqFW, TeqCMS и ADSM, чтобы разбираться в этих вопросах.</p></section>
-    <section class="about-section"><h2>Почему я продолжаю создавать</h2><p>Я хочу понять, что становится возможным, когда люди работают с ИИ, сохраняя руководство и ответственность. Я изучаю это, создавая системы, наблюдая за их поведением, фиксируя выводы и пересматривая свой подход. Ответ не предрешён.</p><p>В <a href="/{{ locale }}/projects.html">проектах</a> показаны разные стороны этой работы. В <a href="/{{ locale }}/blog/">Журнале</a> я делюсь наблюдениями, а в <a href="/{{ locale }}/library/">Библиотеке</a> собраны большие тексты и технические материалы.</p><p><a href="/{{ locale }}/how-it-works.html">Как я работаю →</a> · <a href="/{{ locale }}/contact.html">Связаться со мной →</a></p></section>
+    <header class="service-hero">
+        <p class="eyebrow">Обо мне</p>
+        <h1>{{ page.intro.title }}</h1>
+        <div class="lead">{{ page.intro.html | safe }}</div>
+        <div class="hero-links">
+            <a class="button-primary" href="/{{ locale }}/research.html">Мои исследования</a>
+            <a class="button-secondary" href="/{{ locale }}/work-with-me.html">Что можно заказать</a>
+        </div>
+    </header>
+    <section class="about-section about-section--bio" aria-labelledby="bio-title">
+        <img src="/img/avatar.jpg" alt="Алекс Гусев" class="bio-photo" width="640" height="640"/>
+        <h2 id="bio-title">{{ page.bio.title }}</h2>
+        {{ page.bio.html | safe }}
+    </section>
+    <section class="about-section" aria-labelledby="motivation-title">
+        <h2 id="motivation-title">{{ page.motivation.title }}</h2>
+        {{ page.motivation.html | safe }}
+    </section>
+    <section class="about-section" aria-labelledby="business-title">
+        <h2 id="business-title">{{ page.business.title }}</h2>
+        {{ page.business.html | safe }}
+    </section>
 </article>
 {% endblock %}

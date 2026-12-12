@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/code/web/ssr/rendering.md`
 - Template Version: `20260630`
-- Changed: `20261211`
+- Changed: `20261212`
 
 ## Purpose
 
@@ -15,9 +15,9 @@ The project declares its `App_` namespace and CLI lifecycle plugin in `package.j
 ## Request Sequence
 
 1. normalize the request and apply a permanent redirect for mapped legacy paths;
-2. resolve an explicitly published locale-specific Journal, Library, or PDE Telegram Digest Markdown source when the route matches;
+2. resolve an explicitly published locale-specific page source, Journal or Library article, or PDE Telegram Digest notice when the route matches;
 3. return raw source for `.md`, or render its HTML body through the shared article template and locale layout for canonical HTML routes;
-4. otherwise request CMS render data, apply bounded project enrichment, and render the ordinary locale template;
+4. for a [composed page](page-composition.md#markdown-page-sources), the adapter reads the matching localized source and supplies keyed blocks and metadata to the ordinary CMS template. Missing or invalid sources must never be rendered as Nunjucks templates. Other pages use their ordinary locale templates;
 5. return the localized not-found response when no publication or template resolves.
 
 ## Stable Enrichment
@@ -28,7 +28,7 @@ The stable target includes:
 - locale and route classification used by the shared shell;
 - localized not-found handling;
 - journal-index collection from Markdown front matter;
-- a small deterministic recent-Journal projection from those same Markdown sources on locale Home routes;
+- the [recent list, Home preview and full archive](../../../product/journal-and-evidence.md#recent-entries-and-archive) from one localized index. The adapter passes the complete index to the archive and filters the recent list by inclusive cutoff and editorial exclusions. Blog.js computes the cutoff by subtracting one UTC calendar year and identifies excluded entries by slug. Home uses the first three eligible items. Relations use the complete index independently of the filter.
 - optional `relations` front matter on Journal Markdown, used only for a bounded Current Work evidence projection and Event-to-current-state links;
 - redirect behavior supporting canonical routes and intentional legacy-path preservation.
 - a Markdown publication handler that resolves locale-scoped Journal, Library, and the bounded PDE Telegram Digest sources and renders HTML projections through the shared article template and locale layout; it returns raw Markdown without template execution for every locale. The digest notice projects to the canonical directory URL; no dated digest artifacts are published. `/llms.txt` separately curates English URLs for agent discovery.

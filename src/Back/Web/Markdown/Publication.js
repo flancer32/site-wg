@@ -2,7 +2,7 @@
 
 /**
  * @namespace App_Back_Web_Markdown_Publication
- * @description Resolves locale-scoped canonical Markdown sources for Journal and Library publications.
+ * @description Resolves localized Markdown for composed pages, articles and notices.
  */
 
 const BLOG_ROUTE_PATTERN = /^\/(en|es|ru)\/blog\/(\d{4})\/([a-z0-9][a-z0-9-]*)\.(html|md)$/;
@@ -10,6 +10,7 @@ const LIBRARY_ROUTE_PATTERN = /^\/(en|es|ru)\/library\/((?:[a-z0-9-]+\/)*)([a-z0
 const DIGEST_INDEX_ROUTE_PATTERN = /^\/(en|es|ru)\/products\/pde\/telegram-digest\/(?:index\.md)?$/;
 const FRONT_MATTER_PATTERN = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/;
 const RELATION_ID_PATTERN = /^[a-z][a-z0-9-]*$/;
+const PAGES = new Set(['index', 'work-with-me', 'contact', 'projects', 'about', 'how-it-works', 'research']);
 
 export default class Publication {
     /**
@@ -53,7 +54,22 @@ export default class Publication {
             return {attributes, body: match[2]};
         };
 
-        /** @param {string} url @returns {object} */
+        /** @param {string} body */
+        const pageBlocks = (body) => {
+            /** @type {Record<string, {title: string, html: string}>} */
+            const blocks = Object.create(null);
+            const headings = [...body.matchAll(/^#{1,6} (.+?) <!-- ([a-z]+) -->\r?$/gm)];
+            if (!headings.length || body.slice(0, headings[0].index).trim()) return null;
+            for (const [i, heading] of headings.entries()) {
+                const [, title, key] = heading;
+                if (blocks[key]) return null;
+                const text = body.slice(heading.index + heading[0].length, headings[i + 1]?.index).trim();
+                blocks[key] = {title, html: marked.parse(text, {async: false})};
+            }
+            return blocks.intro ? blocks : null;
+        };
+
+        /** @param {string} url */
         this.parseRoute = (url) => {
             const pathname = url.split('?', 1)[0];
             let decoded;
@@ -61,6 +77,10 @@ export default class Publication {
                 decoded = decodeURIComponent(pathname);
             } catch {
                 return null;
+            }
+            const page = /^\/(en|es|ru)\/([a-z-]+)\.md$/.exec(decoded);
+            if (page && PAGES.has(page[2])) {
+                return {type: 'page', locale: page[1], slug: page[2], representation: 'md'};
             }
             const match = BLOG_ROUTE_PATTERN.exec(decoded);
             if (match) {
@@ -92,12 +112,12 @@ export default class Publication {
                 || (route.type === 'digest-notice' && route.slug !== 'index')
                 || (route.type === 'library' && (!Array.isArray(route.directory)
                     || route.directory.some((segment) => !/^[a-z0-9-]+$/.test(segment))))
-                || !['blog', 'library', 'digest-notice'].includes(route.type)) return null;
-            const parts = route.type === 'library'
-                ? [publicationRoot(), route.locale, 'library', ...route.directory]
-                : route.type === 'digest-notice'
-                    ? [publicationRoot(), route.locale, 'products', 'pde', 'telegram-digest']
-                    : [publicationRoot(), route.locale, 'blog', route.year];
+                || (route.type === 'page' && !PAGES.has(route.slug))
+                || !['blog', 'library', 'digest-notice', 'page'].includes(route.type)) return null;
+            const parts = [publicationRoot(), route.locale];
+            if (route.type === 'library') parts.push('library', ...route.directory);
+            if (route.type === 'digest-notice') parts.push('products', 'pde', 'telegram-digest');
+            if (route.type === 'blog') parts.push('blog', route.year);
             const expectedDirectory = path.join(...parts);
             const filePath = path.join(expectedDirectory, `${route.slug}.md`);
             if (path.dirname(filePath) !== expectedDirectory) return null;
@@ -130,10 +150,13 @@ export default class Publication {
             const excerpt = bodyText.length > 180 ? `${bodyText.slice(0, 180).replace(/\s+\S*$/, '')}…` : bodyText;
             const description = typeof sourceDescription === 'string' ? sourceDescription : excerpt;
             if (!description) return null;
+            const blocks = route.type === 'page' ? pageBlocks(parsed.body) : null;
+            if (route.type === 'page' && !blocks) return null;
             return {
                 source,
                 body: parsed.body,
-                html: await marked.parse(parsed.body, {gfm: true}),
+                blocks,
+                html: blocks ? '' : await marked.parse(parsed.body, {gfm: true}),
                 metadata: {...parsed.attributes, title, description, date: date || '', relations},
             };
         };

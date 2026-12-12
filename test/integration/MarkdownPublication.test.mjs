@@ -244,13 +244,15 @@ test('publication resolver rejects malformed, unsupported, and unrelated Markdow
         '/en/library/%2e%2e%2farticle.md',
         '/fr/blog/2026/article.md',
         '/ctx/docs/filesystem.md',
-        '/en/index.md',
+        '/en/unknown.md',
+        '/en/inc/layout.md',
         '/en/library/../article.md',
     ]) assert.equal(publication.parseRoute(url), null, url);
     for (const route of [
         {type: 'blog', locale: 'en', year: '2026', slug: '../article'},
         {type: 'library', locale: 'en', directory: ['..'], slug: 'article'},
         {type: 'blog', locale: 'fr', year: '2026', slug: 'article'},
+        {type: 'page', locale: 'en', slug: 'unlisted'},
         {type: 'other', locale: 'en', year: '2026', slug: 'article'},
     ]) assert.equal(await publication.load(route), null);
     const {root} = await fixture();

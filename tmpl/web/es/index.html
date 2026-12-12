@@ -1,63 +1,64 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Wired Geese — investigación práctica de Alex Gusev{% endblock %}
-{% block description %}Soy Alex Gusev, investigador, creador e ingeniero independiente. Exploro qué podemos hacer con la IA creando, usando y modificando sistemas funcionales.{% endblock %}
-
+{% block title %}{{ pageMeta.title }}{% endblock %}
+{% block description %}{{ pageMeta.description }}{% endblock %}
 {% block html_head_extra %}
+<link rel="alternate" type="text/markdown" href="{{ markdownUrl }}">
 <link rel="stylesheet" href="/styles/blog.css">
 {% endblock %}
 
 {% block content %}
 <div class="home-page">
     <section class="home-hero" aria-labelledby="home-title">
-        <p class="eyebrow">Wired Geese por Alex Gusev</p>
-        <h1 id="home-title">Exploro qué podemos hacer con la IA.</h1>
-        <p class="lead">Soy investigador independiente, creador e ingeniero. Investigo mediante la práctica, construyendo sistemas y dirigiendo agentes.</p>
-        <div class="hero-links"><a class="button-primary" href="/{{ locale }}/work-with-me.html">Trabaja conmigo</a><a class="button-secondary" href="/{{ locale }}/contact.html">Contacta conmigo</a></div>
+        <p class="eyebrow">Wired Geese · Alex Gusev</p>
+        <h1 id="home-title">{{ page.intro.title }}</h1>
+        <div class="lead">{{ page.intro.html | safe }}</div>
+        <div class="hero-links">
+            <a class="button-primary" href="/{{ locale }}/work-with-me.html">Qué puedes encargarme</a>
+            <a class="button-secondary" href="/{{ locale }}/contact.html">Escríbeme</a>
+        </div>
     </section>
 
     <section class="home-section" aria-labelledby="system-title">
-        <div class="section-heading"><h2 id="system-title">En qué puedo ayudarte</h2><p id="proof-title">Estos son algunos sistemas que estoy construyendo y probando.</p></div>
+        <div class="section-heading"><h2 id="system-title">{{ page.system.title }}</h2></div>
         <div class="current-work-grid">
-            <article class="featured-work-card"><h3>Evoluciona un sitio web dirigiendo la IA</h3><p>Con TeqCMS, el propietario puede dirigir cambios del sitio mediante ChatGPT. En el <a href="https://nf.cms.teqfw.com/in-practice/ai-lounge" target="_blank" rel="noopener noreferrer">ejemplo AI Lounge</a>, pedí a ChatGPT que creara una sección y añadiera un enlace desde la página principal. Consulta la <a href="https://nf.cms.teqfw.com/" target="_blank" rel="noopener noreferrer">demostración funcional</a>.</p><p><a href="/{{ locale }}/projects.html#teqcms">Cómo funciona en mis proyectos →</a></p></article>
-            <article class="featured-work-card"><h3>Mantén el control de tu representación digital</h3><p>PDE explora cómo una persona puede decidir quién puede actuar en su nombre, qué recursos y operaciones están disponibles y cómo se limita o revoca la autoridad delegada.</p><p><a href="/{{ locale }}/projects.html#pde">Explora el sistema experimental →</a></p></article>
-            <article class="featured-work-card"><h3>Haz evolucionar software dirigiendo agentes</h3><p>Uso ADSM para hacer explícitos el propósito del producto, las restricciones, las decisiones y la verificación mientras los agentes ayudan a investigar, implementar e inspeccionar cambios. Sigo siendo responsable de lo que acepto.</p><p><a href="/{{ locale }}/how-it-works.html">Lee cómo trabajo →</a></p></article>
+            <article class="featured-work-card">
+                <h3 id="maker-title">{{ page.maker.title }}</h3>
+                {{ page.maker.html | safe }}
+            </article>
+            <article class="featured-work-card">
+                <h3 id="proof-title">{{ page.proof.title }}</h3>
+                {{ page.proof.html | safe }}
+            </article>
         </div>
-    </section>
-
-    <section class="home-section" aria-labelledby="research-title">
-        <div class="section-heading"><h2 id="research-title">Cuatro preguntas guían mi investigación</h2><p>Estas direcciones se solapan; son preguntas que exploro en la práctica, no una hoja de ruta fija.</p></div>
-        <div class="fit-grid">
-            <article class="fit-card"><h3>Comprensión</h3><p>¿Cómo puede la IA ampliar el pensamiento y la memoria de una persona sin sustituir su criterio?</p></article>
-            <article class="fit-card"><h3>Acción bajo control humano</h3><p>¿Cómo pueden actuar las personas en entornos digitales mediante capacidades delegadas que puedan entender y gobernar?</p></article>
-            <article class="fit-card"><h3>Ingeniería con agentes</h3><p>¿Cómo pueden las personas dirigir a agentes para evolucionar software y mantener comprensibles la intención y los cambios?</p></article>
-            <article class="fit-card"><h3>Sostenibilidad económica</h3><p>¿Qué trabajo puede sostener una actividad independiente ampliada por la IA, y qué evidencia demostraría su utilidad?</p></article>
-        </div>
-        <p><a href="/{{ locale }}/research.html">Explora las preguntas de investigación →</a></p>
     </section>
 
     <section class="home-section" aria-labelledby="paths-title">
-        <div class="section-heading"><h2 id="paths-title">Formas de trabajar juntos</h2><p id="start-title">Los sitios web gestionados con IA son mi oferta concreta actual. Personal Software es una hipótesis de trabajo más amplia que sigo investigando.</p></div>
-        <p>En el caso de PDE, podemos hablar por separado de un despliegue remunerado o de adaptar un Desk cuando el software esté listo. La participación experimental es solo por invitación. El alcance, el acceso, los derechos, la seguridad, el soporte y el precio se acuerdan para cada colaboración.</p>
-        <p><a class="button-primary" href="/{{ locale }}/work-with-me.html">Formas actuales de colaborar</a> <a href="/{{ locale }}/contact.html">Contacta conmigo directamente →</a></p>
+        <h2 id="paths-title">{{ page.paths.title }}</h2>
+        <div id="start-title">{{ page.paths.html | safe }}</div>
+        <div class="hero-links">
+            <a class="button-primary" href="/{{ locale }}/contact.html?topic=product">Cuéntame tu idea</a>
+            <a class="button-secondary" href="/{{ locale }}/how-it-works.html">Cómo trabajo</a>
+        </div>
     </section>
 
     {% if recentJournal and recentJournal.items.length %}
     <section class="home-section home-preview" aria-labelledby="journal-title">
-        <div class="section-heading"><h2 id="journal-title">Notas de mi trabajo</h2><p>Lo que estoy probando y aprendiendo.</p><p class="journal-action"><a href="/{{ locale }}/blog/">Lee la Bitácora →</a></p></div>
+        <div class="section-heading">
+            <h2 id="journal-title">Últimas notas de mi Bitácora</h2>
+            <p class="journal-action"><a href="/{{ locale }}/blog/">Bitácora →</a></p>
+        </div>
         <ul class="blog-list" role="list">{% for item in recentJournal.items %}{{ item.html | safe }}{% endfor %}</ul>
     </section>
     {% endif %}
 
+    <section class="home-section" aria-labelledby="research-title">
+        <h2 id="research-title">{{ page.research.title }}</h2>
+        {{ page.research.html | safe }}
+    </section>
     <section class="home-section" aria-labelledby="discover-title">
-        <div class="section-heading"><h2 id="discover-title">Explora en detalle</h2><p id="maker-title">Yo soy responsable de mi investigación, mis decisiones y el trabajo que acepto.</p><p>Descubre qué investigo, cómo llegué hasta aquí y qué he aprendido.</p></div>
-        <div class="fit-grid">
-            <article class="fit-card"><h3>Investigación</h3><p>Sigue las preguntas y los sistemas que me ayudan a explorarlas.</p><a href="/{{ locale }}/research.html">Investigación →</a></article>
-            <article class="fit-card"><h3>Proyectos</h3><p>Descubre qué hace cada sistema y qué investigo con su ayuda.</p><a href="/{{ locale }}/projects.html">Proyectos →</a></article>
-            <article class="fit-card"><h3>Sobre mí</h3><p>Conoce mi trayectoria, motivación y práctica actual.</p><a href="/{{ locale }}/about.html">Sobre mí →</a></article>
-            <article class="fit-card"><h3>Libros y Biblioteca</h3><p>Lee trabajos extensos y material técnico de referencia.</p><a href="/{{ locale }}/products/">Libros</a> · <a href="/{{ locale }}/library/">Biblioteca</a></article>
-        </div>
-        <p><a href="/{{ locale }}/projects/portfolio.html">Portafolio</a> · <a href="/{{ locale }}/projects/archive.html">Archivo de desarrollo</a></p>
+        <h2 id="discover-title">{{ page.discover.title }}</h2>
+        {{ page.discover.html | safe }}
     </section>
 </div>
 {% endblock %}

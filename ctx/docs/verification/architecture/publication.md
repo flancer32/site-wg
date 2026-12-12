@@ -2,15 +2,19 @@
 
 - Path: `ctx/docs/verification/architecture/publication.md`
 - Template Version: `20260923`
-- Changed: `20260923`
+- Changed: `20261212`
 
 ## P3 — Authored Sources And Evidence Chronology
 
-Read [Journal and evidence](../../product/journal-and-evidence.md), [architecture state](../../architecture/state.md), [publication decisions](../../architecture/decisions.md), and [rendering](../../code/web/ssr/rendering.md). Trace a current Journal and Library article from locale Markdown in `tmpl/web/` through publication handling to HTML and raw Markdown responses. Verify titles and publication metadata, chronology, article relationships, current-state links, and discoverability. Check that generated `web/` content, indexes, sitemap, and `/llms.txt` match authored sources without becoming their authority. Run `npm test` and `npm run sitemap` where the publication scope changes; inspect the resulting routes and sitemap rather than relying on command exit alone. A historical event may remain accurate while its current status has changed.
+Read [Journal and evidence](../../product/journal-and-evidence.md), [architecture state](../../architecture/state.md), [publication decisions](../../architecture/decisions.md), and [rendering](../../code/web/ssr/rendering.md). Trace a current Journal and Library article from locale Markdown in `tmpl/web/` through publication handling to HTML and raw Markdown responses. Verify titles and publication metadata, chronology, article relationships, current-state links, and discoverability. Compare the [selection rules](../../product/journal-and-evidence.md#recent-entries-and-archive) against the full index in each maintained locale. Include an eligible item exactly on the cutoff, one a day older and a recent excluded item. Check that the recent list includes only the first of these, Home shows the first three eligible items when available and all three remain in the archive and eligible for relevant relationships. Use the fixed-date cases in `test/unit/Back/Web/Cms/Handler/Blog.test.js` for selection and inspect rendered discovery separately. Check original article links under [P2](../product/visitor-paths.md#p2--routes-and-historical-continuity).
 
-**Applicability:** Journal or Library Markdown is authored for a maintained locale.
+For [composed pages](../../code/web/ssr/page-composition.md#markdown-page-sources), compare each locale’s raw Markdown response to the authored file. Check metadata, heading keys, rendered copy, dynamic lists and the alternate source link on the established HTML route. Missing or malformed sources must not fall through to a different language or template execution.
 
-**Expected observation:** Canonical Markdown drives HTML/raw routes, discovery output, and chronology/current-state relationships.
+Check that generated `web/` content, indexes, sitemap, and `/llms.txt` match authored sources without becoming their authority. Run `npm test` and `npm run sitemap` where the publication scope changes; inspect the resulting routes and sitemap rather than relying on command exit alone. A historical event may remain accurate while its current status has changed.
+
+**Applicability:** Page, Journal or Library Markdown is authored for a maintained locale.
+
+**Expected observation:** Canonical Markdown drives HTML/raw routes and discovery. Filtering never removes an article from the full chronology or severs its current-state relationships.
 
 **Reach and blind spot:** Passing tests and generated indexes cannot establish the truth of article claims or external events.
 

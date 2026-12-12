@@ -1,12 +1,34 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Sobre Alex Gusev — Wired Geese{% endblock %}
-{% block description %}Soy Alex Gusev. Investigo mediante la práctica, creo software y dirijo agentes en mi propio trabajo. Exploro qué más pueden hacer las personas con la IA.{% endblock %}
+{% block title %}{{ pageMeta.title }}{% endblock %}
+{% block description %}{{ pageMeta.description }}{% endblock %}
+{% block html_head_extra %}
+<link rel="alternate" type="text/markdown" href="{{ markdownUrl }}">
+{% endblock %}
 
 {% block content %}
 <article class="service-page">
-    <section class="service-hero"><p class="eyebrow">Sobre mí</p><h1>Soy Alex Gusev. Investigo mediante la práctica, creo software y dirijo agentes en mi propio trabajo.</h1><p class="lead">He dedicado mi vida profesional a crear software y aprender de cómo lo usan las personas. Ahora trabajo con agentes de IA para explorar qué más podemos hacer con esta tecnología.</p><p>Wired Geese es el nombre de mi práctica pública. Sigo siendo responsable de mi intención, mis decisiones y el trabajo que acepto. F. Lancer, SIA es la entidad jurídica para las relaciones comerciales formales.</p><p class="action-links"><a class="button-primary" href="/{{ locale }}/research.html">Explora mi investigación</a><a class="button-secondary" href="/{{ locale }}/work-with-me.html">Formas de colaborar</a></p></section>
-    <section class="about-section about-section--bio"><img src="/img/avatar.jpg" alt="Alex Gusev" class="bio-photo" width="640" height="640"/><h2>Una trayectoria dedicada al software práctico</h2><p>Empecé a crear software a finales de los años noventa y he trabajado en banca en línea, sistemas financieros, comercio electrónico y productos independientes. Esa trayectoria me enseñó que el software es más que código: lleva consigo intención, compromisos y consecuencias para quienes lo usan.</p><p>Mi trabajo actual reúne esa experiencia, los agentes de IA, TeqFW, TeqCMS y ADSM. Investigo estas preguntas mediante el trabajo práctico.</p></section>
-    <section class="about-section"><h2>Por qué sigo creando</h2><p>Quiero entender qué se vuelve posible cuando las personas pueden trabajar con IA sin renunciar a la dirección y la responsabilidad. Lo exploro creando sistemas, observando su comportamiento, registrando lo que aprendo y revisando mi enfoque. La respuesta no está decidida de antemano.</p><p>Mis <a href="/{{ locale }}/projects.html">proyectos</a> muestran distintas partes de este trabajo. En la <a href="/{{ locale }}/blog/">Bitácora</a> comparto observaciones y en la <a href="/{{ locale }}/library/">Biblioteca</a> reúno textos extensos y material técnico.</p><p><a href="/{{ locale }}/how-it-works.html">Cómo trabajo →</a> · <a href="/{{ locale }}/contact.html">Contacta conmigo →</a></p></section>
+    <header class="service-hero">
+        <p class="eyebrow">Sobre mí</p>
+        <h1>{{ page.intro.title }}</h1>
+        <div class="lead">{{ page.intro.html | safe }}</div>
+        <div class="hero-links">
+            <a class="button-primary" href="/{{ locale }}/research.html">Mi investigación</a>
+            <a class="button-secondary" href="/{{ locale }}/work-with-me.html">Qué puedes encargarme</a>
+        </div>
+    </header>
+    <section class="about-section about-section--bio" aria-labelledby="bio-title">
+        <img src="/img/avatar.jpg" alt="Alex Gusev" class="bio-photo" width="640" height="640"/>
+        <h2 id="bio-title">{{ page.bio.title }}</h2>
+        {{ page.bio.html | safe }}
+    </section>
+    <section class="about-section" aria-labelledby="motivation-title">
+        <h2 id="motivation-title">{{ page.motivation.title }}</h2>
+        {{ page.motivation.html | safe }}
+    </section>
+    <section class="about-section" aria-labelledby="business-title">
+        <h2 id="business-title">{{ page.business.title }}</h2>
+        {{ page.business.html | safe }}
+    </section>
 </article>
 {% endblock %}

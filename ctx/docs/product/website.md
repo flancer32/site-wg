@@ -1,14 +1,35 @@
 # Website and Public Projection
 
 - Path: `ctx/docs/product/website.md`
-- Changed: `20261211`
+- Changed: `20261212`
 
-The website selectively represents Alex's identity, research directions, practical work, evidence and ways to access capabilities, including paid offers. It addresses people seeking to understand the person and ideas, explore working systems or evidence, learn from research, or discuss a relevant capability or offer. These needs can overlap; none implies a predetermined purchase journey.
+## First Impression
 
-Visitors need clear human accountability, honest project status, evidence appropriate to each claim, and a way to contact Alex. Public voice normally speaks in Alex's first person, with explicit naming where needed for attribution or legal clarity. English, Russian and Spanish should preserve the same identity and evidence boundaries while allowing idiomatic wording. Public channels include [Wired Geese on Telegram](https://t.me/wiredgeese) and Alex Gusev Lab in [English](https://t.me/alexgusev_lab_en), [Spanish](https://t.me/alexgusev_lab_es), and [Russian](https://t.me/alexgusev_lab_ru); these are external communication destinations, not site runtime integration.
+The primary visitor is a direct client, including a business owner or product creator. Open with a question Alex shares with the visitor — how can I put AI to work for me? Alex seeks answers by creating and using software with AI agents. He can show what worked while remaining open about what he has yet to learn. Avoid speaking for everyone's experience or implying that he lacks the skills to deliver the proposed work.
+
+Explain in plain language what works, what the visitor can obtain for a fee and how to start. Make the [offer](economics.md#direct-client-work) and direct contact easy to find before specialist explanations. Show how Alex directs agents from idea to product, including writing code. Clients choose whether to direct further changes themselves. Keep research, projects, Journal and deeper discovery accessible without a compulsory buying sequence.
+
+## Voice And Discovery
+
+Use Alex's first person by default. Name him explicitly when attribution or legal clarity requires it. Preserve identity, claims and evidence across idiomatic English, Russian and Spanish.
+
+Public channels include [Wired Geese on Telegram](https://t.me/wiredgeese) and Alex Gusev Lab in [English](https://t.me/alexgusev_lab_en), [Spanish](https://t.me/alexgusev_lab_es), and [Russian](https://t.me/alexgusev_lab_ru); these are external communication destinations, not site runtime integration.
 
 Journal and historical material remain discoverable, preserve their chronology and useful search-bearing content, and distinguish past from current claims. Established valuable routes and locale-preserving redirect obligations remain until deliberately addressed in a later stage. The retired GitHub Flows and Agent Orchestration PoC funnels remain historical. Contact remains a direct human handoff; do not infer payment, provisioning or customer-data handling from a link. The existing external Telegram Digest remains in its source community; Wired Geese does not archive its private content.
 
-Public presentation begins with recognizable human capabilities, then explains the systems, practice and motivations behind them. Home introduces Alex in the first person as an independent practical researcher exploring what else people can do with AI. It then presents the demonstrated TeqCMS website-management example, PDE's experimental person-controlled digital representation, and Alex's practice of directing agents to evolve software. It follows with four overlapping research directions: understanding and an intellectual exoskeleton; action in digital environments under human control; engineering with agents; and the economic sustainability of independent AI-augmented activity. Current cooperation possibilities, especially Personal Software, follow with a direct route to current offers; recent meaningful Journal activity and personal, technical and historical discovery follow. Direct contact and an offer route remain readily reachable for visitors arriving with a need, without imposing a purchase funnel.
+Show the [TeqCMS owner demonstration](projects.md) alongside the option of a website the client can change through AI. Other custom work is available for discussion. This site's public history illustrates [Alex's practice](practice.md). Earlier client work documents a different kind of experience.
 
-Research presents questions rather than a catalogue or rigid plan. Projects relate systems to capabilities and their evidence; Journal retains dated observations and continuity; Work with Me presents current replaceable offers and direct human handoff; About explains the person, professional path, worldview and motivation. Books, Library, Archive and Contact remain intentionally reachable. Names and grouping remain presentation choices. Accessible, responsive, idiomatic en/ru/es presentation keeps equivalent claims; evidence-bearing demonstrations, screenshots, diagrams and observations are preferred to generic promotion or decorative AI imagery. Progressive disclosure and concrete-to-general explanation support varied visitor needs; AFKP may help knowledge material but is not a mandatory sales funnel. Media must not imply unestablished capability.
+Research presents questions rather than a catalogue or rigid plan. Projects relate systems to capabilities and their evidence; Journal retains dated observations and continuity; Work with Me presents current replaceable offers and direct human handoff; About explains the person, professional path, worldview and motivation. Books, Library, Archive and Contact remain intentionally reachable. Names and grouping remain presentation choices. Accessible, responsive, idiomatic en/ru/es presentation keeps equivalent claims; evidence-bearing demonstrations, screenshots, diagrams and observations are preferred to generic promotion or decorative AI imagery. Progressive disclosure and concrete-to-general explanation support varied visitor needs. Media must not imply unestablished capability.
+
+## Editorial Review Criteria
+
+Review the public projection for the following relationships, not for a mandatory slogan or fixed wording:
+
+- A visitor can recognize the practical question of making AI useful and Alex's motivation to explore it.
+- Alex's own voice combines uncertainty about a universally correct method with active experimentation, decisions and responsibility.
+- Concrete working results and inspectable evidence show what was actually done and distinguish owner experience, historical client work and independently established customer outcomes.
+- The path from a result of practice to an available paid offer or direct conversation is clear, with price and terms stated only to the extent established.
+- Websites, applications and services are concrete outcomes of a broader interest in what people can create and do with AI, not a substitute for that interest.
+- The presentation differentiates Alex's real practice rather than using generic developer or AI-expert claims; it makes no unsupported promises or universal assertions.
+
+These are semantic editorial criteria for human judgment, not deterministic tests of exact words, conversion rates or market demand.

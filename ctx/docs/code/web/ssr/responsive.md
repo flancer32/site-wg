@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/code/web/ssr/responsive.md`
 - Template Version: `20260909`
-- Changed: `20261211`
+- Changed: `20261212`
 
 ## Purpose
 
@@ -14,7 +14,7 @@ Wide layouts may use multiple columns; medium layouts reduce density; compact la
 
 ## Home Attention
 
-Preserve the [Home attention order](pages/home.md) on wide and compact screens; make offers and direct contact readily reachable without displacing the introduction and capability examples. Research, Projects and Journal remain discoverable. Do not hard-code a card count, carousel or hero arrangement. Collections grow with translated content and never clip meaning through fixed heights.
+Preserve the [Home attention order](pages/home.md) on wide and compact screens; make offers and direct contact readily reachable without displacing the introduction and capability examples. Research, Projects and Journal remain discoverable. Layout does not prescribe card counts, a carousel or a hero arrangement. Preserve the [Journal preview selection](../../../product/journal-and-evidence.md#recent-entries-and-archive) across viewports. Collections grow with translated content and never clip meaning through fixed heights.
 
 ## Accessibility And Enhancement
 

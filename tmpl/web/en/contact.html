@@ -1,13 +1,32 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Contact Alex Gusev — Wired Geese{% endblock %}
-{% block description %}Contact Alex Gusev directly about an AI-managed website, PDE, research, or another relevant capability.{% endblock %}
+{% block title %}{{ pageMeta.title }}{% endblock %}
+{% block description %}{{ pageMeta.description }}{% endblock %}
+{% block html_head_extra %}
+<link rel="alternate" type="text/markdown" href="{{ markdownUrl }}">
+{% endblock %}
 
 {% block content %}
 <div class="contact-page">
-    <section class="contact-hero"><div class="contact-intro"><p class="eyebrow">Contact</p><h1>Tell me what you are exploring</h1><p class="lead">You do not need a technical brief. Tell me what you need or what you are trying to understand; a few sentences are enough.</p></div><aside class="contact-direct" aria-labelledby="direct-contact-title"><h2 id="direct-contact-title">Reach me directly</h2><p>Email works well when a little context helps. Telegram is useful for a short first exchange.</p><ul class="contact-list"><li><a href="mailto:alex@wiredgeese.com?subject=Wired%20Geese%20inquiry"><img src="/img/contacts/email.svg" alt=""/><span>alex@wiredgeese.com</span></a></li><li><a href="https://t.me/wiredgeese" target="_blank" rel="noopener noreferrer"><img src="/img/contacts/telegram.svg" alt=""/><span>@wiredgeese</span></a></li><li><a href="https://t.me/alexgusev_lab_en" target="_blank" rel="noopener noreferrer"><img src="/img/contacts/telegram.svg" alt=""/><span>Alex Gusev Lab — English</span></a></li></ul></aside></section>
-    <section class="contact-section" aria-labelledby="details-title"><div class="section-heading"><h2 id="details-title">What would you like to discuss?</h2></div><div class="next-step-grid"><div><h3>AI-managed website</h3><p>What kind of site do you have in mind, and what would you like to direct through AI?</p></div><div><h3>PDE or a Desk</h3><p>Which capability interests you? Paid deployment or adaptation depends on readiness and separate agreement; experimental participation is invitation-only.</p></div><div><h3>Research or another question</h3><p>Tell me which idea, system or observation you would like to discuss.</p></div><div><h3>Constraints or open questions</h3><p>Let me know what matters or what you are unsure about. We can work out the details together.</p></div></div></section>
-    <section class="contact-section" aria-labelledby="next-steps-title"><h2 id="next-steps-title">Keep the first message simple</h2><p><strong>Please keep first contact free of secrets.</strong> Do not send passwords, access tokens, session files or other credentials. Any access needed for work requires a separate conversation.</p><p>We will agree on the scope before starting work.</p></section>
+    <section class="contact-hero">
+        <div class="contact-intro" id="direct-contact-title">
+            <p class="eyebrow">Contact</p>
+            <h1>{{ page.intro.title }}</h1>
+            {{ page.intro.html | safe }}
+        </div>
+        <aside class="contact-direct" aria-labelledby="channels-title">
+            <h2 id="channels-title">Public Telegram channels</h2>
+            <ul class="contact-list"><li><a href="https://t.me/wiredgeese" target="_blank" rel="noopener noreferrer"><img src="/img/contacts/telegram.svg" alt=""/><span>@wiredgeese</span></a></li><li><a href="https://t.me/alexgusev_lab_en" target="_blank" rel="noopener noreferrer"><img src="/img/contacts/telegram.svg" alt=""/><span>Alex Gusev Lab — English</span></a></li></ul>
+        </aside>
+    </section>
+    <section class="contact-section" aria-labelledby="details-title">
+        <h2 id="details-title">{{ page.details.title }}</h2>
+        {{ page.details.html | safe }}
+    </section>
+    <section class="contact-section" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title">{{ page.next.title }}</h2>
+        {{ page.next.html | safe }}
+    </section>
     <details class="disclosure"><summary>Business details</summary><div class="disclosure-content"><dl class="business-details"><dt>Legal entity</dt><dd>F. Lancer, SIA</dd><dt>Registration number</dt><dd>40103303120 · since 29 June 2010</dd><dt>VAT number</dt><dd>LV40103303120 · since 27 September 2023</dd></dl></div></details>
 </div>
 {% endblock %}

@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/architecture/structure.md`
 - Template Version: `20260605`
-- Changed: `20261211`
+- Changed: `20261212`
 
 ## Purpose
 
@@ -11,7 +11,7 @@ Describe the major architectural blocks, semantic surfaces, page-family relation
 ## Architectural Blocks
 
 - `ctx/` — normative cognitive context governing product meaning and engineering constraints.
-- `tmpl/web/` — multilingual composition templates, canonical Journal, Library, and PDE notice Markdown, and shared partials.
+- `tmpl/web/` — multilingual composition templates, canonical page, Journal, Library and PDE notice Markdown, and shared partials.
 - `src/` plus `teqcms.config.mjs` — thin application-extension block adapting TeqCMS to justified project behavior.
 - `web/` — browser-delivered and generated publication artifacts.
 - `bin/` and `etc/` — site operation and deployment support.
@@ -35,24 +35,14 @@ The shared shell and contextual links make Home, Research, Projects, Journal, Wo
 
 ## Page-Family Relationships
 
-- **Home** introduces Alex and his question, presents the three concrete capabilities before theory, the four research directions, cooperation, recent Journal activity, then deeper discovery in the product-authorized order. Quick access to offers and contact may coexist with that sequence.
+- **Home** links working examples to evidence, offers and contact in the [order set by the product](../product/website.md#first-impression).
 - **Research** presents overlapping cognitive, action, engineering and economic questions; it links illustrative projects and evidence without reducing directions to a catalogue or roadmap.
-- **Projects** associates TeqCMS, PDE, ADSM, Mindstream and TeqFW with human capabilities, honest maturity and claim-specific evidence. Alarisa remains a long-term experimental direction rather than a mandatory flagship. Projects can support several directions.
+- **Projects** connects [systems](../product/projects.md) to capabilities, maturity and evidence across research directions.
 - **Journal** provides dated observations, experiments and results, with chronological discovery, current-state links and honest corrections.
 - **Work with Me** presents replaceable current offers, their maturity and direct human handoff. **About** presents identity, professional path, worldview and motivation. Books, Library, Archive and Contact retain distinct roles and discoverability.
-
-The TeqCMS example supports owner-directed website changes; PDE presents person-controlled representation and limited delegated authority, not mere connectivity; ADSM shows Alex's agent-directed engineering practice. Demonstration, owner experience, potential capability and proven external outcome remain distinct.
 
 ## Journal And Current-State Structure
 
 Journal is an active evidence surface, structurally separate from the durable/history surface. Event pages and cumulative threads must be linkable to affected systems, offers, hypotheses, and status-bearing destinations.
 
-An Event records chronology; a system or offer destination communicates current accepted public state. One may link to and explain the other, but the Journal must not silently become the canonical owner of current product status.
-
-## Site And Product Boundary
-
-The site can describe current offers and link evidence or human contact without becoming a product or customer runtime. PDE, Desks, credentials, customer storage, payment, CRM and provisioning remain outside it. A bounded transfer of source, deployment knowledge or context follows a separate agreement and conveys no automatic rights or support.
-
-## Expansion Rule
-
-No new runtime area, persistent state owner, offer-specific backend, event store, analytics system, or detailed page branch is justified solely by the current semantic model. Introduce such structure only after an upstream requirement and explicit architecture approval establish the owner, authority, trust, and lifecycle boundaries.
+[State](state.md#journal-chronology-and-current-state) separates event history from current facts. [Integration](integration.md) defines external links, human contact and agreed transfers. Adding an application, state owner, detailed page branch or runtime integration requires an upstream need and explicit approval of ownership, trust and lifecycle under the [approval rules](constraints.md#approval-cases).

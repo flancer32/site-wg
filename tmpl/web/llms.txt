@@ -2,7 +2,17 @@
 
 Wired Geese is Alex Gusev's public software-making practice. The human website is maintained in English (`en`), Russian (`ru`), and Spanish (`es`).
 
-Journal and Library articles are authored in locale-specific Markdown and rendered at localized canonical HTML URLs. This file curates the English Journal and Library corpora for agent discovery. Russian and Spanish Markdown URLs are publicly retrievable directly; they are omitted from this English discovery list.
+The following pages and articles have English Markdown sources. Localized Russian and Spanish versions are also available directly.
+
+## Main pages
+
+- https://wiredgeese.com/en/index.md
+- https://wiredgeese.com/en/work-with-me.md
+- https://wiredgeese.com/en/contact.md
+- https://wiredgeese.com/en/projects.md
+- https://wiredgeese.com/en/how-it-works.md
+- https://wiredgeese.com/en/about.md
+- https://wiredgeese.com/en/research.md
 
 English Journal corpus:
 

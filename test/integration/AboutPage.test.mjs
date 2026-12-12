@@ -9,13 +9,13 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 test('About explains identity, motivation, and professional path in each locale', async () => {
     const identity = {
         en: /Alex Gusev.{0,100}(research|software|agent)/is,
-        ru: /Алекс Гусев.{0,140}(исслед|программ|агент)/isu,
-        es: /Alex Gusev.{0,140}(investig|software|agentes)/isu,
+        ru: /Алекс Гусев.{0,180}(исслед|программ|агент)/isu,
+        es: /Alex Gusev.{0,180}(investig|software|agentes|programar)/isu,
     };
     for (const [locale, expected] of Object.entries(identity)) {
-        const source = await fs.readFile(path.join(root, 'tmpl/web', locale, 'about.html'), 'utf8');
+        const source = await fs.readFile(path.join(root, 'tmpl/web', locale, 'about.md'), 'utf8');
         assert.match(source, expected, `${locale}: identity`);
-        assert.match(source, /late 1990s|1990-х|finales de los años noventa/iu, `${locale}: professional path`);
+        assert.match(source, /late 1990s|1990-х|finales de los (?:años )?noventa/iu, `${locale}: professional path`);
         assert.match(source, /Journal|Журнал|Bitácora/);
         assert.doesNotMatch(source, /Vue|Quasar|Knex|HTML\/XML|CSS, JSON/u, `${locale}: no generic skill inventory`);
     }

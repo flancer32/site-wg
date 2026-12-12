@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/environment/overview.md`
 - Template Version: `20261205`
-- Changed: `20261211`
+- Changed: `20261212`
 
 ## Purpose
 
@@ -28,18 +28,7 @@ Template locale settings use the `TEQFW_TMPL__*` namespace, web transport settin
 
 ## Product-Delivery Boundary
 
-PDE, MCP access, Telegram sessions, Shared Files, and client-specific product deployments are not website runtime dependencies.
-
-The site may sell or explain those capabilities while the corresponding runtime operates on:
-
-- a client's existing VPS;
-- a VPS controlled by the client;
-- a dedicated host provisioned for the engagement;
-- a host controlled by Alex when separately agreed.
-
-This list describes possible product-level arrangements, not a website deployment topology or a promise that every option is routinely supported.
-
-Environment documentation for a concrete PDE deployment belongs with that product or delivery context after its boundaries are agreed. It must not be invented here.
+Local development and website hosting must work independently of PDE, MCP access, Telegram sessions, Shared Files and customer infrastructure. Client VPSs, dedicated hosts or separately agreed Alex-controlled hosts belong to external delivery contexts. Document concrete deployment instructions there after agreement. No hosting option is universally promised.
 
 ## Credential And Configuration Boundary
 
@@ -58,7 +47,7 @@ Ordinary access logs and direct-contact conversations may remain operational evi
 - Runtime configuration remains subordinate to product and architecture context.
 - Secrets remain outside version control and are scoped to the runtime that needs them.
 - New classes of site dependency require documentation and approval before they become durable requirements.
-- Local development must not require live PDE, Telegram, customer credentials, or product-delivery infrastructure.
+- Local development must require no customer credentials.
 - The retired GitHub offer creates no current environment requirement and must not be generalized into future environment rules.
 
 ## Installation And Release Boundary

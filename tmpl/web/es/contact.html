@@ -1,13 +1,32 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Contacta con Alex Gusev — Wired Geese{% endblock %}
-{% block description %}Contacta directamente con Alex Gusev sobre un sitio web gestionado con IA, PDE, investigación u otra capacidad pertinente.{% endblock %}
+{% block title %}{{ pageMeta.title }}{% endblock %}
+{% block description %}{{ pageMeta.description }}{% endblock %}
+{% block html_head_extra %}
+<link rel="alternate" type="text/markdown" href="{{ markdownUrl }}">
+{% endblock %}
 
 {% block content %}
 <div class="contact-page">
-    <section class="contact-hero"><div class="contact-intro"><p class="eyebrow">Contacto</p><h1>Cuéntame qué estás explorando</h1><p class="lead">No necesitas un informe técnico. Cuéntame qué necesitas o qué quieres entender; bastan unas pocas frases.</p></div><aside class="contact-direct" aria-labelledby="direct-contact-title"><h2 id="direct-contact-title">Contacta conmigo directamente</h2><p>El correo funciona bien cuando ayuda aportar algo de contexto. Telegram es útil para un primer intercambio breve.</p><ul class="contact-list"><li><a href="mailto:alex@wiredgeese.com?subject=Wired%20Geese%20inquiry"><img src="/img/contacts/email.svg" alt=""/><span>alex@wiredgeese.com</span></a></li><li><a href="https://t.me/wiredgeese" target="_blank" rel="noopener noreferrer"><img src="/img/contacts/telegram.svg" alt=""/><span>@wiredgeese</span></a></li><li><a href="https://t.me/alexgusev_lab_es" target="_blank" rel="noopener noreferrer"><img src="/img/contacts/telegram.svg" alt=""/><span>Alex Gusev Lab — español</span></a></li></ul></aside></section>
-    <section class="contact-section" aria-labelledby="details-title"><div class="section-heading"><h2 id="details-title">¿De qué te gustaría hablar?</h2></div><div class="next-step-grid"><div><h3>Sitio web gestionado con IA</h3><p>¿Qué tipo de sitio tienes en mente y qué te gustaría dirigir mediante IA?</p></div><div><h3>PDE o un Desk</h3><p>¿Qué capacidad te interesa? El despliegue remunerado o la adaptación dependen de la preparación del software y de un acuerdo aparte; la participación experimental es solo por invitación.</p></div><div><h3>Investigación u otra pregunta</h3><p>Cuéntame qué idea, sistema u observación te gustaría comentar.</p></div><div><h3>Límites o preguntas abiertas</h3><p>Cuéntame qué condiciones te importan o qué dudas tienes. Podemos aclarar los detalles juntos.</p></div></div></section>
-    <section class="contact-section" aria-labelledby="next-steps-title"><h2 id="next-steps-title">Empieza con un mensaje breve</h2><p><strong>Evita incluir secretos en el primer contacto.</strong> No envíes contraseñas, tokens de acceso, archivos de sesión ni otras credenciales. Cualquier acceso necesario para el trabajo requiere una conversación aparte.</p><p>Acordaremos el alcance antes de empezar.</p></section>
+    <section class="contact-hero">
+        <div class="contact-intro" id="direct-contact-title">
+            <p class="eyebrow">Contacto</p>
+            <h1>{{ page.intro.title }}</h1>
+            {{ page.intro.html | safe }}
+        </div>
+        <aside class="contact-direct" aria-labelledby="channels-title">
+            <h2 id="channels-title">Canales públicos de Telegram</h2>
+            <ul class="contact-list"><li><a href="https://t.me/wiredgeese" target="_blank" rel="noopener noreferrer"><img src="/img/contacts/telegram.svg" alt=""/><span>@wiredgeese</span></a></li><li><a href="https://t.me/alexgusev_lab_es" target="_blank" rel="noopener noreferrer"><img src="/img/contacts/telegram.svg" alt=""/><span>Alex Gusev Lab — español</span></a></li></ul>
+        </aside>
+    </section>
+    <section class="contact-section" aria-labelledby="details-title">
+        <h2 id="details-title">{{ page.details.title }}</h2>
+        {{ page.details.html | safe }}
+    </section>
+    <section class="contact-section" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title">{{ page.next.title }}</h2>
+        {{ page.next.html | safe }}
+    </section>
     <details class="disclosure"><summary>Datos comerciales</summary><div class="disclosure-content"><dl class="business-details"><dt>Entidad jurídica</dt><dd>F. Lancer, SIA</dd><dt>Número de registro</dt><dd>40103303120 · desde el 29 de junio de 2010</dd><dt>Número de IVA</dt><dd>LV40103303120 · desde el 27 de septiembre de 2023</dd></dl></div></details>
 </div>
 {% endblock %}

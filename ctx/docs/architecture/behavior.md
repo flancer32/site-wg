@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/architecture/behavior.md`
 - Template Version: `20261105`
-- Changed: `20261211`
+- Changed: `20261212`
 
 ## Purpose
 
@@ -30,7 +30,7 @@ This is a development-process relationship, not a request-time or production-run
 
 ## Request-Time Flow
 
-An inbound request is normalized and checked for a permanent redirect. Journal and Library publication routes resolve to locale-specific Markdown: .md returns the raw source, while canonical HTML routes render the Markdown body in the shared SSR shell. The localized Telegram Digest index resolves to a notice in Markdown and canonical HTML. Other routes use ordinary locale-aware TeqCMS/Nunjucks rendering. Unresolved publication and HTML requests reach the localized not-found surface.
+An inbound request is normalized and checked for a permanent redirect. Journal and Library publication routes resolve to locale-specific Markdown: .md returns the raw source, while canonical HTML routes render the Markdown body in the shared SSR shell. The localized Telegram Digest index resolves to a notice in Markdown and canonical HTML. [Composed pages](../code/web/ssr/page-composition.md) expose the source Markdown directly and use ordinary locale-aware TeqCMS rendering for HTML. Unresolved publication and HTML requests reach the localized not-found surface.
 
 Work-with-Alex, current work, Journal, foundation explanation, history, and book pages use this shared site flow. A semantic destination does not gain its own application or backend merely because its content role is distinct.
 
@@ -46,7 +46,7 @@ The shell and contextual links support independent paths, with no compulsory seq
 
 ## Home Behavior
 
-Follow the ordered semantic contract in [website](../product/website.md). Responsive composition may group regions, but the introduction and capability examples precede theoretical explanation; current offers, human contact, Journal and deeper discovery remain reachable. No exact copy, layout or equal navigation weight is fixed.
+Follow the [product-authorized Home contract](../product/website.md). Responsive composition may group regions while preserving its attention order and discovery paths. No exact copy, layout or equal navigation weight is fixed.
 
 ## Evidence And Status Behavior
 
