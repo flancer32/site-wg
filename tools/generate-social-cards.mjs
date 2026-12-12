@@ -1,8 +1,7 @@
 // Generate homepage social cards with Chromium and the existing public portrait.
 // Requires Chromium and DejaVu Sans. Run from the repository root.
 import {execFileSync} from 'node:child_process';
-import {readFileSync, mkdtempSync, writeFileSync, rmSync} from 'node:fs';
-import {tmpdir} from 'node:os';
+import {readFileSync, mkdtempSync, writeFileSync, rmSync, copyFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 
 const cards = {
@@ -11,7 +10,8 @@ const cards = {
     es: {name: 'Alex Gusev', title: '¿Cómo puedes poner la IA<br>a trabajar para ti?', offer: 'Sitios web que actualizas por chat con IA<br>y aplicaciones web a medida.'},
 };
 const portrait = readFileSync('web/img/avatar.jpg').toString('base64');
-const temp = mkdtempSync(join(tmpdir(), 'wiredgeese-cards-'));
+// Keep the source HTML under the project: snap Chromium cannot read arbitrary files in /tmp.
+const temp = mkdtempSync(join(process.cwd(), 'wiredgeese-cards-'));
 try {
     for (const [locale, card] of Object.entries(cards)) {
         const html = `<!doctype html><html lang="${locale}"><meta charset="utf-8"><style>
@@ -27,6 +27,14 @@ h1{font-size:48px;line-height:1.19;letter-spacing:-1.6px;margin:0;font-weight:70
 </style><div class="card"><div class="text"><div class="brand">Wired Geese</div><h1>${card.title}</h1><p class="offer">${card.offer}</p><div class="name">${card.name}</div><div class="domain">wiredgeese.com</div></div><img class="portrait" src="data:image/jpeg;base64,${portrait}" alt=""></div></html>`;
         const path = join(temp, `${locale}.html`);
         writeFileSync(path, html);
-        execFileSync(process.env.CHROME_PATH || 'chromium', ['--headless', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1200,630', `--screenshot=${resolve(`web/img/social/home-${locale}-v1.png`)}`, `file://${path}`], {stdio: 'ignore'});
+        const output = resolve(`web/img/social/home-${locale}-v1.png`);
+        const generated = join(temp, `home-${locale}-v1.png`);
+        execFileSync(process.env.CHROME_PATH || 'chromium', ['--headless', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1200,630', `--screenshot=${generated}`, `file://${path}`], {stdio: 'ignore'});
+        const png = readFileSync(generated);
+        const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+        if (!png.subarray(0, 8).equals(signature) || png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630) {
+            throw new Error(`Chromium did not create a valid 1200 x 630 PNG for ${locale}.`);
+        }
+        copyFileSync(generated, output);
     }
 } finally { rmSync(temp, {recursive: true, force: true}); }
