@@ -114,10 +114,11 @@ export default class Publication {
                     || route.directory.some((segment) => !/^[a-z0-9-]+$/.test(segment))))
                 || (route.type === 'page' && !PAGES.has(route.slug))
                 || !['blog', 'library', 'digest-notice', 'page'].includes(route.type)) return null;
-            const parts = [publicationRoot(), route.locale];
-            if (route.type === 'library') parts.push('library', ...route.directory);
-            if (route.type === 'digest-notice') parts.push('products', 'pde', 'telegram-digest');
-            if (route.type === 'blog') parts.push('blog', route.year);
+            const sourceParts = [route.locale];
+            if (route.type === 'library') sourceParts.push('library', ...route.directory);
+            if (route.type === 'digest-notice') sourceParts.push('products', 'pde', 'telegram-digest');
+            if (route.type === 'blog') sourceParts.push('blog', route.year);
+            const parts = [publicationRoot(), ...sourceParts];
             const expectedDirectory = path.join(...parts);
             const filePath = path.join(expectedDirectory, `${route.slug}.md`);
             if (path.dirname(filePath) !== expectedDirectory) return null;
@@ -154,6 +155,7 @@ export default class Publication {
             if (route.type === 'page' && !blocks) return null;
             return {
                 source,
+                sourcePath: ['tmpl', 'web', ...sourceParts, `${route.slug}.md`].join('/'),
                 body: parsed.body,
                 blocks,
                 html: blocks ? '' : await marked.parse(parsed.body, {gfm: true}),

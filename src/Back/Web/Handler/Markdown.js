@@ -76,6 +76,7 @@ export default class Markdown {
                     markdownUrl: route.type === 'digest-notice'
                         ? `${routeMetadata.canonicalUrl}index.md`
                         : `${routeMetadata.canonicalUrl.slice(0, -5)}.md`,
+                    markdownSourceUrl: `https://github.com/flancer32/site-wg/blob/main/${article.sourcePath}`,
                     article: {
                         ...article.metadata,
                         dateLabel: route.locale === 'ru' ? 'Дата публикации'

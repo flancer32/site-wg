@@ -35,6 +35,8 @@ The stable target includes:
 
 The relation identifier states that a dated Event materially concerns an object. It does not change status, prove validation, or create an Event store. The status-bearing Current Work destination remains authoritative.
 
+Footer publication controls derive from the same validated, resolved public Markdown identity used by composed pages and the Markdown publication handler. MD addresses the published locale-specific raw representation; Source maps that identity to the tracked public authored file under `tmpl/web` on `https://github.com/flancer32/site-wg/blob/main/`. Do not derive links by blindly replacing request extensions or consult GitHub at runtime. Suppress each unavailable resource rather than inventing a link; do not expose local filesystem paths, request queries, arbitrary request-controlled URLs, private context or shared Nunjucks templates. Preserve Markdown alternate metadata, public routes and the raw response content type.
+
 Request host and forwarding headers do not define the public metadata origin.
 
 ## Historical-Route Enrichment

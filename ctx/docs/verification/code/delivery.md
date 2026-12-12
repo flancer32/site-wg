@@ -2,11 +2,13 @@
 
 - Path: `ctx/docs/verification/code/delivery.md`
 - Template Version: `20260923`
-- Changed: `20260923`
+- Changed: `20261212`
 
 ## P4 — Locale, Metadata, Accessibility, And Failure Paths
 
 Read [multilingual architecture constraints](../../architecture/constraints.md), [localization](../../code/web/ssr/localization.md), [rendering](../../code/web/ssr/rendering.md), [assets](../../code/web/ssr/assets.md), [responsive](../../code/web/ssr/responsive.md), [UI states](../../code/web/ssr/ui-states.md), and applicable component documents. For `en`, `ru`, and `es`, compare equivalent page structure, claims, link intent, canonical/alternate metadata, article routes, and discovery links. Inspect visible headings, image alt/captions, keyboard and narrow-viewport behavior, empty or missing content, 404/redirect behavior, and `HEAD` handling where relevant. Confirm the public origin comes from validated configuration, not request-controlled host headers. Use source inspection, focused tests, and rendered output together; a locale file count alone cannot prove semantic parity.
+
+For the shared footer, inspect Home in all locales, a composed secondary page, Journal and nested Library articles, and the digest notice. Confirm MD responses are raw Markdown in the page locale and Source targets the corresponding tracked public authored file on `main`; check queries do not leak. Inspect an HTML-only index, localized 404 and missing or invalid publication for absent controls. Check the preserved destinations, Books anchor, locale channel, attribution, accessible names, keyboard focus and hover. Compare rendered desktop footer height with a same-viewport and zoom baseline where available, and inspect intermediate and narrow widths in all locales for wrapping, clipping and overflow. Sample public GitHub targets without making tests or runtime depend on GitHub. Record unavailable baseline or checks as unknown; a height reduction is a design objective rather than a rigid requirement.
 
 **Applicability:** A maintained locale, representative page, and relevant failure state can be rendered.
 

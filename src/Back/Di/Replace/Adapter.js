@@ -209,6 +209,7 @@ export default class Adapter {
                     data.page = page.blocks;
                     data.pageMeta = page.metadata;
                     data.markdownUrl = new URL(sourcePath, data.canonicalUrl).href;
+                    data.markdownSourceUrl = `https://github.com/flancer32/site-wg/blob/main/${page.sourcePath}`;
                 }
             }
             data.isPublication = isPublicationRoute(effectiveRouteInfo?.cleanPath);

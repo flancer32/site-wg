@@ -33,3 +33,7 @@ Review the public projection for the following relationships, not for a mandator
 - The presentation differentiates Alex's real practice rather than using generic developer or AI-expert claims; it makes no unsupported promises or universal assertions.
 
 These are semantic editorial criteria for human judgment, not deterministic tests of exact words, conversion rates or market demand.
+
+## Inspectable Site
+
+Wired Geese is itself a working example of TeqCMS and agent-directed development. Visitors can discover the published Markdown and public authored Markdown source for a page where available, as secondary links rather than commercial calls to action. The repository link follows its evolving main branch and does not imply that the source exactly matches the deployed version.

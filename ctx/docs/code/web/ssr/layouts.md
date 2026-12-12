@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/code/web/ssr/layouts.md`
 - Template Version: `20260630`
-- Changed: `20260917`
+- Changed: `20261212`
 
 ## Purpose
 
@@ -12,7 +12,15 @@ Describe the shared SSR shell, its stable regions, and its accessibility baselin
 
 Each locale defines the structural layout under `tmpl/web/{locale}/inc/layout.html`. It owns localized document metadata, canonical and alternate links from the adapter, shared assets, a skip link, header, one focusable main region, optional publication-discussion CTA, and footer. The footer keeps the main `@wiredgeese` contact and the Alex Gusev Lab Telegram destination matching the current locale permanently discoverable. Page templates own route-specific metadata, content, and narrowly justified assets.
 
-The shell supports brand, navigation, commercial action where required, locale switching, main content, and secondary discovery. Its eventual semantic grouping derives from Product and Architecture, not a Products/Knowledge split. Current header and footer groups are migration state documented in `navigation.md`.
+The shell supports brand, navigation, commercial action where required, locale switching, main content, and secondary discovery. Its eventual semantic grouping derives from Product and Architecture, not a Products/Knowledge split. The header remains subject to the navigation model in `navigation.md`.
+
+## Footer
+
+Keep the existing palette and identity in a compact, secondary footer. At wide desktop widths arrange four aligned groups: identity (Wired Geese, Alex Gusev, development and research), Work (Work with me, Contact, How I work), Materials (Research, Projects, Journal, Books, Library, Archive), and Connection (About me, @wiredgeese, the locale-specific Alex Gusev Lab channel). Localize labels naturally in English, Russian, and Spanish. Preserve existing meaningful destinations, including the Books anchor. Remove repeated brand and author taglines and avoid a separate Telegram row.
+
+Use smaller regular-weight navigation with tight but readable spacing, clear hierarchy, adequate contrast and usable targets. Links need visible hover and keyboard-focus treatment; persistent underlines are unnecessary in identified footer navigation. Beneath a subtle divider, place copyright and author on the left and linked [Powered by TeqCMS](https://cms.teqfw.com/) attribution and conditional MD and Source controls on the right. Wrap the row and reflow or stack groups without overflow, clipping or lost links at intermediate and narrow widths. Copyright and attribution remain visible without publication controls.
+
+MD and Source are ordinary, discreet links with decorative document and GitHub icons, accessible names and localized destination hints. MD opens the current locale's published raw Markdown without download semantics. Source opens the corresponding public authored Markdown file on the repository `main` branch; it is not release provenance. Show each control only when its resource is available. HTML-only pages, redirects and not-found pages have no Markdown-specific controls.
 
 ## Stable Presentation And Accessibility
 

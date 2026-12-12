@@ -39,8 +39,30 @@ test('Each locale exposes the main Telegram contact and its matching language ch
             assert.doesNotMatch(footer, new RegExp(channels[otherLocale].replaceAll('/', '\\/')), `${locale}: footer does not promote ${otherLocale} channel`);
         }
 
-        assert.match(footer, /<nav class="footer-groups"[^>]*>[\s\S]*<h2>Telegram<\/h2>/);
+        const connectionLabel = {en: 'Connection', ru: 'Связь', es: 'Contacto'}[locale];
+        assert.match(footer, new RegExp(`<h2>${connectionLabel}<\\/h2>`));
+        assert.ok(footer.includes(`/${locale}/how-it-works.html`), `${locale}: footer exposes How I work`);
+        assert.match(footer, /Alex Gusev[\s\S]*Development and research|Alex Gusev[\s\S]*Разработка и исследования|Alex Gusev[\s\S]*Desarrollo e investigación/);
     }
+});
+
+test('Markdown footer controls appear only for resolved resources and use ordinary accessible links', () => {
+    for (const locale of locales) {
+        const empty = render(locale, 'inc/footer.html');
+        assert.doesNotMatch(empty, /footer-source-link/);
+        const footer = render(locale, 'inc/footer.html', {
+            markdownUrl: `https://wiredgeese.com/${locale}/index.md`,
+            markdownSourceUrl: `https://github.com/flancer32/site-wg/blob/main/tmpl/web/${locale}/index.md`,
+        });
+        assert.match(footer, new RegExp(`href="https:\\/\\/wiredgeese\\.com\\/${locale}\\/index\\.md"`));
+        assert.match(footer, new RegExp(`href="https:\\/\\/github\\.com\\/flancer32\\/site-wg\\/blob\\/main\\/tmpl\\/web\\/${locale}\\/index\\.md"`));
+        assert.match(footer, /aria-label="MD —/);
+        assert.match(footer, /aria-label="Source —/);
+        assert.match(footer, /class="footer-source-github-icon"/);
+        assert.doesNotMatch(footer, /download=/i);
+    }
+    const markdownOnly = render('en', 'inc/footer.html', {markdownUrl: 'https://wiredgeese.com/en/index.md'});
+    assert.doesNotMatch(markdownOnly, /footer-source-github-icon/);
 });
 
 test('Publication discussion CTA follows the page locale', () => {

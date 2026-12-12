@@ -18,6 +18,7 @@ test('page sections use stable keys, preserve source and reject ambiguous assign
     await fs.writeFile(path.join(dir, 'about.md'), source);
     const page = await publication.load(route);
     assert.equal(page.source, source);
+    assert.equal(page.sourcePath, 'tmpl/web/en/about.md');
     assert.equal(page.blocks.intro.title, 'My work');
     assert.match(page.blocks.intro.html, /<strong>Software<\/strong>/);
     assert.doesNotMatch(page.blocks.intro.html, /History/);
@@ -37,6 +38,7 @@ test('resolves valid publication routes and renders canonical article metadata',
     assert.deepEqual(route, {type: 'blog', locale: 'en', year: '2026', slug: 'article', representation: 'html'});
     const article = await publication.load(route);
     assert.equal(article.metadata.title, 'Article');
+    assert.equal(article.sourcePath, 'tmpl/web/en/blog/2026/article.md');
     assert.deepEqual(article.metadata.relations, ['pde']);
     assert.match(article.html, /<h1>Body<\/h1>/);
     assert.equal(publication.parseRoute('/en/blog/2026/%2e%2e%2farticle.html'), null);

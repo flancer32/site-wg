@@ -23,6 +23,7 @@ test('digest routes expose only localized notices and no dated archive', async (
 
         const notice = await publication.load(route);
         assert.ok(notice);
+        assert.equal(notice.sourcePath, `tmpl/web/${locale}/products/pde/telegram-digest/index.md`);
         assert.match(notice.body, /hidden from this website|скрыт на этом сайте|(?:архив.*скрыт|archivo.*oculto)/iu);
         assert.ok(notice.body.includes('https://vas3k.club/room/ai/chat/'));
         const entries = (await fs.readdir(path.join(root, 'tmpl/web', locale, 'products/pde/telegram-digest'))).sort();
