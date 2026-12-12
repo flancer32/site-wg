@@ -1,7 +1,7 @@
 {% extends "inc/layout.html" %}
 
 {% block title %}Wired Geese — investigación práctica de Alex Gusev{% endblock %}
-{% block description %}Soy Alex Gusev, investigador práctico independiente. Exploro qué más pueden hacer las personas con la IA mediante sitios web funcionales, representación digital controlada y evolución de software dirigida con agentes.{% endblock %}
+{% block description %}Soy Alex Gusev, investigador, creador e ingeniero independiente. Exploro qué podemos hacer con la IA creando, usando y modificando sistemas funcionales.{% endblock %}
 
 {% block html_head_extra %}
 <link rel="stylesheet" href="/styles/blog.css">
@@ -11,15 +11,15 @@
 <div class="home-page">
     <section class="home-hero" aria-labelledby="home-title">
         <p class="eyebrow">Wired Geese por Alex Gusev</p>
-        <h1 id="home-title">Soy un investigador práctico independiente que explora qué más pueden hacer las personas con la IA.</h1>
-        <p class="lead">Creo y uso sistemas funcionales para descubrir cuándo resulta útil la IA, cuándo las personas necesitan control y cómo puede seguir evolucionando el software.</p>
+        <h1 id="home-title">Exploro qué podemos hacer con la IA.</h1>
+        <p class="lead">Soy investigador independiente, creador e ingeniero. Investigo mediante la práctica, construyendo sistemas y dirigiendo agentes.</p>
         <div class="hero-links"><a class="button-primary" href="/{{ locale }}/work-with-me.html">Trabaja conmigo</a><a class="button-secondary" href="/{{ locale }}/contact.html">Contacta conmigo</a></div>
     </section>
 
-    <section class="home-section" aria-labelledby="capabilities-title">
-        <div class="section-heading"><h2 id="system-title">En qué puedo ayudarte</h2><p id="proof-title">Los ejemplos funcionales concretan la investigación.</p></div>
+    <section class="home-section" aria-labelledby="system-title">
+        <div class="section-heading"><h2 id="system-title">En qué puedo ayudarte</h2><p id="proof-title">Estos son algunos sistemas que estoy construyendo y probando.</p></div>
         <div class="current-work-grid">
-            <article class="featured-work-card"><h3>Evoluciona un sitio web dirigiendo la IA</h3><p>TeqCMS es la base funcional para sitios web cuyos propietarios dirigen cambios mediante ChatGPT. Consulta la <a href="https://nf.cms.teqfw.com/" target="_blank" rel="noopener noreferrer">demostración</a> y su <a href="https://nf.cms.teqfw.com/in-practice/ai-lounge" target="_blank" rel="noopener noreferrer">ejemplo AI Lounge</a>. Es evidencia de mi propio uso, no una promesa de resultados para clientes independientes.</p><p><a href="/{{ locale }}/projects.html#teqcms">Cómo funciona en mis proyectos →</a></p></article>
+            <article class="featured-work-card"><h3>Evoluciona un sitio web dirigiendo la IA</h3><p>Con TeqCMS, el propietario puede dirigir cambios del sitio mediante ChatGPT. En el <a href="https://nf.cms.teqfw.com/in-practice/ai-lounge" target="_blank" rel="noopener noreferrer">ejemplo AI Lounge</a>, pedí a ChatGPT que creara una sección y añadiera un enlace desde la página principal. Consulta la <a href="https://nf.cms.teqfw.com/" target="_blank" rel="noopener noreferrer">demostración funcional</a>.</p><p><a href="/{{ locale }}/projects.html#teqcms">Cómo funciona en mis proyectos →</a></p></article>
             <article class="featured-work-card"><h3>Mantén el control de tu representación digital</h3><p>PDE explora cómo una persona puede decidir quién puede actuar en su nombre, qué recursos y operaciones están disponibles y cómo se limita o revoca la autoridad delegada.</p><p><a href="/{{ locale }}/projects.html#pde">Explora el sistema experimental →</a></p></article>
             <article class="featured-work-card"><h3>Haz evolucionar software dirigiendo agentes</h3><p>Uso ADSM para hacer explícitos el propósito del producto, las restricciones, las decisiones y la verificación mientras los agentes ayudan a investigar, implementar e inspeccionar cambios. Sigo siendo responsable de lo que acepto.</p><p><a href="/{{ locale }}/how-it-works.html">Lee cómo trabajo →</a></p></article>
         </div>
@@ -36,24 +36,24 @@
         <p><a href="/{{ locale }}/research.html">Explora las preguntas de investigación →</a></p>
     </section>
 
-    <section class="home-section" aria-labelledby="cooperation-title">
-        <div class="section-heading"><h2 id="paths-title">Qué podemos explorar juntos</h2><p id="start-title">Los sitios web gestionados con IA son mi oferta concreta actual. Personal Software es una hipótesis de trabajo más amplia que sigo investigando.</p></div>
+    <section class="home-section" aria-labelledby="paths-title">
+        <div class="section-heading"><h2 id="paths-title">Formas de trabajar juntos</h2><p id="start-title">Los sitios web gestionados con IA son mi oferta concreta actual. Personal Software es una hipótesis de trabajo más amplia que sigo investigando.</p></div>
         <p>En el caso de PDE, podemos hablar por separado de un despliegue remunerado o de adaptar un Desk cuando el software esté listo. La participación experimental es solo por invitación. El alcance, el acceso, los derechos, la seguridad, el soporte y el precio se acuerdan para cada colaboración.</p>
         <p><a class="button-primary" href="/{{ locale }}/work-with-me.html">Formas actuales de colaborar</a> <a href="/{{ locale }}/contact.html">Contacta conmigo directamente →</a></p>
     </section>
 
     {% if recentJournal and recentJournal.items.length %}
     <section class="home-section home-preview" aria-labelledby="journal-title">
-        <div class="section-heading"><h2 id="journal-title">Notas recientes del trabajo</h2><p>Observaciones y cambios conservados en su cronología original.</p><p class="journal-action"><a href="/{{ locale }}/blog/">Lee la Bitácora →</a></p></div>
+        <div class="section-heading"><h2 id="journal-title">Notas de mi trabajo</h2><p>Lo que estoy probando y aprendiendo.</p><p class="journal-action"><a href="/{{ locale }}/blog/">Lee la Bitácora →</a></p></div>
         <ul class="blog-list" role="list">{% for item in recentJournal.items %}{{ item.html | safe }}{% endfor %}</ul>
     </section>
     {% endif %}
 
     <section class="home-section" aria-labelledby="discover-title">
-        <div class="section-heading"><h2 id="discover-title">Explora en detalle</h2><p id="maker-title">Yo soy responsable de mi investigación, mis decisiones y el trabajo que acepto.</p><p>Conoce los sistemas, la evidencia y la historia detrás de este trabajo.</p></div>
+        <div class="section-heading"><h2 id="discover-title">Explora en detalle</h2><p id="maker-title">Yo soy responsable de mi investigación, mis decisiones y el trabajo que acepto.</p><p>Descubre qué investigo, cómo llegué hasta aquí y qué he aprendido.</p></div>
         <div class="fit-grid">
             <article class="fit-card"><h3>Investigación</h3><p>Sigue las preguntas y los sistemas que me ayudan a explorarlas.</p><a href="/{{ locale }}/research.html">Investigación →</a></article>
-            <article class="fit-card"><h3>Proyectos</h3><p>Descubre qué hace cada sistema, su estado actual y la evidencia que lo respalda.</p><a href="/{{ locale }}/projects.html">Proyectos →</a></article>
+            <article class="fit-card"><h3>Proyectos</h3><p>Descubre qué hace cada sistema y qué investigo con su ayuda.</p><a href="/{{ locale }}/projects.html">Proyectos →</a></article>
             <article class="fit-card"><h3>Sobre mí</h3><p>Conoce mi trayectoria, motivación y práctica actual.</p><a href="/{{ locale }}/about.html">Sobre mí →</a></article>
             <article class="fit-card"><h3>Libros y Biblioteca</h3><p>Lee trabajos extensos y material técnico de referencia.</p><a href="/{{ locale }}/products/">Libros</a> · <a href="/{{ locale }}/library/">Biblioteca</a></article>
         </div>

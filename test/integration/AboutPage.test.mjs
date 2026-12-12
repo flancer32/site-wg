@@ -8,9 +8,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 
 test('About explains identity, motivation, and professional path in each locale', async () => {
     const identity = {
-        en: /independent practical researcher and software maker/i,
-        ru: /практический исследователь и создатель программного обеспечения/iu,
-        es: /investigador práctico independiente y creador de software/iu,
+        en: /Alex Gusev.{0,100}(research|software|agent)/is,
+        ru: /Алекс Гусев.{0,140}(исслед|программ|агент)/isu,
+        es: /Alex Gusev.{0,140}(investig|software|agentes)/isu,
     };
     for (const [locale, expected] of Object.entries(identity)) {
         const source = await fs.readFile(path.join(root, 'tmpl/web', locale, 'about.html'), 'utf8');

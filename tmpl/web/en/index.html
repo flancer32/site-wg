@@ -1,7 +1,7 @@
 {% extends "inc/layout.html" %}
 
 {% block title %}Wired Geese — practical research by Alex Gusev{% endblock %}
-{% block description %}I am Alex Gusev, an independent practical researcher exploring what else people can do with AI through working websites, controlled digital representation, and agent-directed software evolution.{% endblock %}
+{% block description %}I am Alex Gusev, an independent researcher, creator and engineer. I explore what people can do with AI by building, using and changing working systems.{% endblock %}
 
 {% block html_head_extra %}
 <link rel="stylesheet" href="/styles/blog.css">
@@ -11,15 +11,15 @@
 <div class="home-page">
     <section class="home-hero" aria-labelledby="home-title">
         <p class="eyebrow">Wired Geese by Alex Gusev</p>
-        <h1 id="home-title">I am an independent practical researcher exploring what else people can do with AI.</h1>
-        <p class="lead">I build and use working systems to learn where AI becomes useful, where people need control, and how software can keep evolving.</p>
+        <h1 id="home-title">I explore what people can do with AI.</h1>
+        <p class="lead">I am an independent researcher, creator and engineer. I build working systems to learn what helps and where people need control.</p>
         <div class="hero-links"><a class="button-primary" href="/{{ locale }}/work-with-me.html">Work with me</a><a class="button-secondary" href="/{{ locale }}/contact.html">Contact me</a></div>
     </section>
 
-    <section class="home-section" aria-labelledby="capabilities-title">
-        <div class="section-heading"><h2 id="system-title">Things I can help you do</h2><p id="proof-title">Working examples make the research concrete.</p></div>
+    <section class="home-section" aria-labelledby="system-title">
+        <div class="section-heading"><h2 id="system-title">Things I can help you do</h2><p id="proof-title">Here are a few things I am building and testing.</p></div>
         <div class="current-work-grid">
-            <article class="featured-work-card"><h3>Evolve a website by directing AI</h3><p>TeqCMS is the working basis for websites whose owners direct changes through ChatGPT. See the <a href="https://nf.cms.teqfw.com/" target="_blank" rel="noopener noreferrer">demonstration</a> and its <a href="https://nf.cms.teqfw.com/in-practice/ai-lounge" target="_blank" rel="noopener noreferrer">AI Lounge example</a>. This is evidence from my own use, not a promise of independent customer outcomes.</p><p><a href="/{{ locale }}/projects.html#teqcms">How it works in my projects →</a></p></article>
+            <article class="featured-work-card"><h3>Evolve a website by directing AI</h3><p>TeqCMS lets a site owner direct changes through ChatGPT. In the <a href="https://nf.cms.teqfw.com/in-practice/ai-lounge" target="_blank" rel="noopener noreferrer">AI Lounge example</a>, I asked ChatGPT to create a section and add a link to it from the home page. See the <a href="https://nf.cms.teqfw.com/" target="_blank" rel="noopener noreferrer">working demonstration</a>.</p><p><a href="/{{ locale }}/projects.html#teqcms">How it works in my projects →</a></p></article>
             <article class="featured-work-card"><h3>Keep control of your digital representation</h3><p>PDE explores how a person can decide who may act on their behalf, which resources and operations are available, and how delegated authority is limited or withdrawn.</p><p><a href="/{{ locale }}/projects.html#pde">Explore the experimental system →</a></p></article>
             <article class="featured-work-card"><h3>Evolve software by directing agents</h3><p>I use ADSM to make product intent, constraints, decisions and verification explicit while agents help research, implement and inspect changes. I remain responsible for what I accept.</p><p><a href="/{{ locale }}/how-it-works.html">Read how I work →</a></p></article>
         </div>
@@ -36,24 +36,24 @@
         <p><a href="/{{ locale }}/research.html">Explore the research questions →</a></p>
     </section>
 
-    <section class="home-section" aria-labelledby="cooperation-title">
-        <div class="section-heading"><h2 id="paths-title">What we can explore together</h2><p id="start-title">AI-managed websites are my current concrete offer. Personal Software is a broader working hypothesis that I continue to investigate.</p></div>
+    <section class="home-section" aria-labelledby="paths-title">
+        <div class="section-heading"><h2 id="paths-title">Ways we could work together</h2><p id="start-title">AI-managed websites are my current concrete offer. Personal Software is a broader working hypothesis that I continue to investigate.</p></div>
         <p>For PDE, paid deployment or Desk adaptation can be discussed separately when the software is ready. Experimental participation is invitation-only. Scope, access, rights, safety, support and price are agreed for each engagement.</p>
         <p><a class="button-primary" href="/{{ locale }}/work-with-me.html">Current ways to work together</a> <a href="/{{ locale }}/contact.html">Contact me directly →</a></p>
     </section>
 
     {% if recentJournal and recentJournal.items.length %}
     <section class="home-section home-preview" aria-labelledby="journal-title">
-        <div class="section-heading"><h2 id="journal-title">Recent notes from the work</h2><p>Observations and changes, kept in their original chronology.</p><p class="journal-action"><a href="/{{ locale }}/blog/">Read the Journal →</a></p></div>
+        <div class="section-heading"><h2 id="journal-title">Recent notes</h2><p>Recent observations from my work.</p><p class="journal-action"><a href="/{{ locale }}/blog/">Read the Journal →</a></p></div>
         <ul class="blog-list" role="list">{% for item in recentJournal.items %}{{ item.html | safe }}{% endfor %}</ul>
     </section>
     {% endif %}
 
     <section class="home-section" aria-labelledby="discover-title">
-        <div class="section-heading"><h2 id="discover-title">Look closer</h2><p id="maker-title">I am the person responsible for my research, decisions and accepted work.</p><p>Find the systems, evidence and history behind this work.</p></div>
+        <div class="section-heading"><h2 id="discover-title">Look closer</h2><p id="maker-title">I am responsible for my research and the work I take on.</p><p>See what I am exploring, how I got here and what I have learned.</p></div>
         <div class="fit-grid">
             <article class="fit-card"><h3>Research</h3><p>Follow the questions and the systems that help me explore them.</p><a href="/{{ locale }}/research.html">Research →</a></article>
-            <article class="fit-card"><h3>Projects</h3><p>See what each system does, its current status and supporting evidence.</p><a href="/{{ locale }}/projects.html">Projects →</a></article>
+            <article class="fit-card"><h3>Projects</h3><p>See what each system does and what I am exploring with it.</p><a href="/{{ locale }}/projects.html">Projects →</a></article>
             <article class="fit-card"><h3>About</h3><p>Learn about my path, motivation and current practice.</p><a href="/{{ locale }}/about.html">About me →</a></article>
             <article class="fit-card"><h3>Books and Library</h3><p>Read longer-form work and technical reference material.</p><a href="/{{ locale }}/products/">Books</a> · <a href="/{{ locale }}/library/">Library</a></article>
         </div>

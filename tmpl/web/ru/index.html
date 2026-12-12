@@ -1,7 +1,7 @@
 {% extends "inc/layout.html" %}
 
 {% block title %}Wired Geese — практические исследования Алекса Гусева{% endblock %}
-{% block description %}Я, Алекс Гусев, независимый практический исследователь. Изучаю, что ещё люди могут делать с ИИ, создавая работающие сайты, средства контролируемого цифрового представительства и развивая ПО с помощью агентов.{% endblock %}
+{% block description %}Я, Алекс Гусев, независимый исследователь, создатель и инженер. На практике изучаю возможности ИИ, создавая и проверяя работающие системы.{% endblock %}
 
 {% block html_head_extra %}
 <link rel="stylesheet" href="/styles/blog.css">
@@ -11,16 +11,16 @@
 <div class="home-page">
     <section class="home-hero" aria-labelledby="home-title">
         <p class="eyebrow">Wired Geese — Алекс Гусев</p>
-        <h1 id="home-title">Я независимый практический исследователь и изучаю, что ещё люди могут делать с ИИ.</h1>
-        <p class="lead">Я создаю и использую работающие системы, чтобы понять, в чём ИИ полезен, где людям нужен контроль и как продолжать развивать программное обеспечение.</p>
+        <h1 id="home-title">Я независимо исследую, что люди могут делать с ИИ, создавая и проверяя работающие системы.</h1>
+        <p class="lead">Создавая системы и пользуясь ими, я проверяю, чем полезен ИИ, где человеку нужен контроль и как развивать ПО с помощью агентов.</p>
         <div class="hero-links"><a class="button-primary" href="/{{ locale }}/work-with-me.html">Работать со мной</a><a class="button-secondary" href="/{{ locale }}/contact.html">Связаться со мной</a></div>
     </section>
 
-    <section class="home-section" aria-labelledby="capabilities-title">
-        <div class="section-heading"><h2 id="system-title">Чем я могу помочь</h2><p id="proof-title">Работающие примеры делают исследования конкретными.</p></div>
+    <section class="home-section" aria-labelledby="system-title">
+        <div class="section-heading"><h2 id="system-title">Чем я могу помочь</h2><p id="proof-title">Вот несколько систем, которые я создаю и проверяю.</p></div>
         <div class="current-work-grid">
-            <article class="featured-work-card"><h3>Развивать сайт, направляя ИИ</h3><p>TeqCMS — работающая основа для сайтов, изменения в которых владельцы направляют через ChatGPT. Посмотрите <a href="https://nf.cms.teqfw.com/" target="_blank" rel="noopener noreferrer">демонстрацию</a> и пример <a href="https://nf.cms.teqfw.com/in-practice/ai-lounge" target="_blank" rel="noopener noreferrer">AI Lounge</a>. Это свидетельство моего собственного опыта, а не обещание результатов для независимых заказчиков.</p><p><a href="/{{ locale }}/projects.html#teqcms">Как это работает в моих проектах →</a></p></article>
-            <article class="featured-work-card"><h3>Сохранять контроль над своим цифровым представительством</h3><p>PDE исследует, как человек может решать, кто вправе действовать от его имени, какие ресурсы и операции доступны и как ограничивать или отзывать делегированные полномочия.</p><p><a href="/{{ locale }}/projects.html#pde">Узнать об экспериментальной системе →</a></p></article>
+            <article class="featured-work-card"><h3>Развивать сайт, направляя ИИ</h3><p>С помощью TeqCMS владелец сайта может направлять изменения через ChatGPT. В <a href="https://nf.cms.teqfw.com/in-practice/ai-lounge" target="_blank" rel="noopener noreferrer">AI Lounge</a> я попросил ChatGPT создать раздел и добавить ссылку на него с главной страницы. Посмотрите <a href="https://nf.cms.teqfw.com/" target="_blank" rel="noopener noreferrer">демонстрацию</a>.</p><p><a href="/{{ locale }}/projects.html#teqcms">Как это работает в моих проектах →</a></p></article>
+            <article class="featured-work-card"><h3>Решать, кто может действовать от вашего имени</h3><p>PDE исследует, как человек может решать, кто вправе действовать от его имени, какие ресурсы и операции доступны и как ограничивать или отзывать делегированные полномочия.</p><p><a href="/{{ locale }}/projects.html#pde">Узнать об экспериментальной системе →</a></p></article>
             <article class="featured-work-card"><h3>Развивать ПО, направляя агентов</h3><p>Я применяю ADSM, чтобы явно фиксировать замысел продукта, ограничения, решения и критерии проверки, пока агенты помогают исследовать, реализовывать и изучать изменения. За то, что я принимаю, отвечаю я.</p><p><a href="/{{ locale }}/how-it-works.html">Как я работаю →</a></p></article>
         </div>
     </section>
@@ -36,24 +36,24 @@
         <p><a href="/{{ locale }}/research.html">Изучить исследовательские вопросы →</a></p>
     </section>
 
-    <section class="home-section" aria-labelledby="cooperation-title">
-        <div class="section-heading"><h2 id="paths-title">Что мы можем исследовать вместе</h2><p id="start-title">Сайты с управлением через ИИ — моё текущее конкретное предложение. Personal Software — более широкая рабочая гипотеза, которую я продолжаю изучать.</p></div>
+    <section class="home-section" aria-labelledby="paths-title">
+        <div class="section-heading"><h2 id="paths-title">Как мы можем поработать вместе</h2><p id="start-title">Сайты с управлением через ИИ — моё текущее конкретное предложение. Personal Software — более широкая рабочая гипотеза, которую я продолжаю изучать.</p></div>
         <p>Развёртывание PDE за плату или адаптацию Desk можно обсудить отдельно, когда ПО будет готово. Участие в эксперименте возможно только по приглашению. Объём работ, доступ, права, безопасность, поддержка и цена согласуются отдельно для каждого сотрудничества.</p>
         <p><a class="button-primary" href="/{{ locale }}/work-with-me.html">Как можно работать вместе</a> <a href="/{{ locale }}/contact.html">Связаться напрямую →</a></p>
     </section>
 
     {% if recentJournal and recentJournal.items.length %}
     <section class="home-section home-preview" aria-labelledby="journal-title">
-        <div class="section-heading"><h2 id="journal-title">Последние заметки о работе</h2><p>Наблюдения и изменения в их первоначальной хронологии.</p><p class="journal-action"><a href="/{{ locale }}/blog/">Читать Журнал →</a></p></div>
+        <div class="section-heading"><h2 id="journal-title">Последние заметки</h2><p>Наблюдения из моей работы.</p><p class="journal-action"><a href="/{{ locale }}/blog/">Читать Журнал →</a></p></div>
         <ul class="blog-list" role="list">{% for item in recentJournal.items %}{{ item.html | safe }}{% endfor %}</ul>
     </section>
     {% endif %}
 
     <section class="home-section" aria-labelledby="discover-title">
-        <div class="section-heading"><h2 id="discover-title">Узнать больше</h2><p id="maker-title">Я отвечаю за свои исследования, решения и принятую работу.</p><p>Познакомьтесь с системами, свидетельствами и историей этой работы.</p></div>
+        <div class="section-heading"><h2 id="discover-title">Узнать больше</h2><p id="maker-title">За свои исследования и работу, которую я принимаю, отвечаю я.</p><p>Узнайте, что я исследую, как пришёл к этой работе и что уже понял.</p></div>
         <div class="fit-grid">
             <article class="fit-card"><h3>Исследования</h3><p>Вопросы и системы, с помощью которых я их изучаю.</p><a href="/{{ locale }}/research.html">Исследования →</a></article>
-            <article class="fit-card"><h3>Проекты</h3><p>Назначение каждой системы, её текущий статус и подтверждающие свидетельства.</p><a href="/{{ locale }}/projects.html">Проекты →</a></article>
+            <article class="fit-card"><h3>Проекты</h3><p>Узнайте, что делает каждая система и какие вопросы я с её помощью изучаю.</p><a href="/{{ locale }}/projects.html">Проекты →</a></article>
             <article class="fit-card"><h3>Обо мне</h3><p>Мой путь, мотивация и текущая практика.</p><a href="/{{ locale }}/about.html">Обо мне →</a></article>
             <article class="fit-card"><h3>Книги и Библиотека</h3><p>Большие тексты и справочные технические материалы.</p><a href="/{{ locale }}/products/">Книги</a> · <a href="/{{ locale }}/library/">Библиотека</a></article>
         </div>

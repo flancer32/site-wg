@@ -32,12 +32,20 @@ function structure(html) {
 test('Home presents human capabilities, four research directions, cooperation, Journal, and discovery', () => {
     const canonical = structure(render('en', 'index.html'));
     assert.equal(canonical.headings.filter(({level}) => level === '1').length, 1);
-    assert.match(render('en', 'index.html'), /independent practical researcher/i);
+    assert.match(render('en', 'index.html'), /independent researcher/i);
     assert.match(render('en', 'index.html'), /TeqCMS/);
     assert.match(render('en', 'index.html'), /control.{0,30}digital representation/is);
     assert.match(render('en', 'index.html'), /ADSM/);
-    assert.match(render('en', 'index.html'), /recent notes from the work/i);
+    assert.match(render('en', 'index.html'), /recent notes/i);
     assert.match(render('en', 'index.html'), /AI-managed websites are my current concrete offer/i);
+
+    for (const locale of locales) {
+        const html = render(locale, 'index.html');
+        for (const target of ['system-title', 'paths-title']) {
+            assert.match(html, new RegExp(`<section class="home-section" aria-labelledby="${target}">`), `${locale}: section references #${target}`);
+            assert.match(html, new RegExp(`<h2 id="${target}">`), `${locale}: #${target} resolves to its heading`);
+        }
+    }
 
     for (const locale of ['ru', 'es']) {
         const localized = render(locale, 'index.html');
@@ -68,20 +76,20 @@ test('Projects keep valuable status fragments and distinguish PDE intent from ob
     }
 
     const english = render('en', 'projects.html');
-    assert.match(english, /who acts on their behalf/i);
-    assert.match(english, /withdrawal does not undo effects/i);
+    assert.match(english, /who may act on their behalf/i);
+    assert.match(english, /revocation does not undo effects/i);
     assert.match(english, /other state-changing operations had not been tested/i);
     assert.doesNotMatch(english, /early deployment for your own account|v3 planned/i);
 });
 
 test('Work with Me separates the current website offer, Personal Software hypothesis, and PDE path', () => {
     const english = render('en', 'work-with-me.html');
-    assert.match(english, /current concrete offer/i);
-    assert.match(english, /Personal Software is a broader working hypothesis/i);
+    assert.match(english, /current concrete offer|I currently offer/i);
+    assert.match(english, /Personal Software.{0,60}broader working hypothesis/i);
     assert.match(english, /subject to readiness and individually agreed terms/i);
-    assert.match(english, /invitation-only/i);
-    assert.match(english, /who may act, which resources and operations are available/i);
-    assert.match(english, /withdrawal is scoped to the responsible owner/i);
+    assert.match(english, /currently by invitation/i);
+    assert.match(english, /who acts on their behalf.{0,100}resources and actions are available/i);
+    assert.match(english, /can revoke authority only within their scope/i);
     assert.match(english, /rights and continuation/i);
     assert.match(english, /access and safety/i);
     assert.match(english, /price and support/i);
