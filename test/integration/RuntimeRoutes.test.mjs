@@ -47,6 +47,35 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                 const title = source.match(/^# (.+) <!-- intro -->/m)[1];
                 assert.ok(html.includes('>' + title + '</h1>'), route);
                 assert.doesNotMatch(html, /<!-- intro -->/);
+                const socialTags = [...html.matchAll(/<meta (?:property|name)="((?:og|twitter):[^"]+)" content="([^"]*)"/g)];
+                const social = Object.fromEntries(socialTags.map(([, key, value]) => [key, value]));
+                if (name === 'index') {
+                    const image = `https://wiredgeese.com/img/social/home-${locale}-v1.png`;
+                    for (const tag of ['og:title', 'og:description', 'og:url', 'og:type', 'og:image', 'og:image:width', 'og:image:height', 'og:image:type', 'og:image:alt', 'twitter:card', 'twitter:title', 'twitter:description', 'twitter:image', 'twitter:image:alt']) {
+                        assert.equal(socialTags.filter(([ , key]) => key === tag).length, 1, `${route}: ${tag}`);
+                    }
+                    assert.equal(social['og:url'], `https://wiredgeese.com/${locale}/`);
+                    assert.equal(social['og:type'], 'website');
+                    assert.equal(social['og:image'], image);
+                    assert.equal(social['twitter:image'], image);
+                    assert.equal(social['og:image:width'], '1200');
+                    assert.equal(social['og:image:height'], '630');
+                    assert.equal(social['og:image:type'], 'image/png');
+                    assert.equal(social['twitter:card'], 'summary_large_image');
+                    assert.equal(social['twitter:title'], social['og:title']);
+                    assert.equal(social['twitter:description'], social['og:description']);
+                    assert.equal(social['twitter:image:alt'], social['og:image:alt']);
+                    assert.ok(social['og:image:alt']);
+                    const asset = await fetch(origin + new URL(image).pathname);
+                    assert.equal(asset.status, 200);
+                    assert.match(asset.headers.get('content-type'), /^image\/png/);
+                    const png = Buffer.from(await asset.arrayBuffer());
+                    assert.equal(png.readUInt32BE(16), 1200);
+                    assert.equal(png.readUInt32BE(20), 630);
+                } else {
+                    assert.equal(social['og:image'], undefined, route);
+                    assert.equal(social['twitter:card'], undefined, route);
+                }
             }
             for (const [path, type] of [[`/${locale}/blog/`, 'text/html'],
                 [`/${locale}/blog/2026/20261030-01-pde-network-site.html`, 'text/html'],

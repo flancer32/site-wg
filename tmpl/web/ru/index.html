@@ -3,6 +3,22 @@
 {% block title %}{{ pageMeta.title }}{% endblock %}
 {% block description %}{{ pageMeta.description }}{% endblock %}
 {% block html_head_extra %}
+{% if homeImage %}
+<meta property="og:title" content="{{ pageMeta.title }}">
+<meta property="og:description" content="{{ pageMeta.description }}">
+<meta property="og:url" content="{{ canonicalUrl }}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{ homeImage }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="{{ homeImageAlt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ pageMeta.title }}">
+<meta name="twitter:description" content="{{ pageMeta.description }}">
+<meta name="twitter:image" content="{{ homeImage }}">
+<meta name="twitter:image:alt" content="{{ homeImageAlt }}">
+{% endif %}
 <link rel="alternate" type="text/markdown" href="{{ markdownUrl }}">
 <link rel="stylesheet" href="/styles/blog.css">
 {% endblock %}

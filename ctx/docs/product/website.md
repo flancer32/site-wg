@@ -37,3 +37,7 @@ These are semantic editorial criteria for human judgment, not deterministic test
 ## Inspectable Site
 
 Wired Geese is itself a working example of TeqCMS and agent-directed development. Visitors can discover the published Markdown and public authored Markdown source for a page where available, as secondary links rather than commercial calls to action. The repository link follows its evolving main branch and does not imply that the source exactly matches the deployed version.
+
+## Shared Home Preview
+
+When a localized Home link is shared, its preview presents Alex personally using his actual public About portrait, his name, the Wired Geese identity, the localized Home question and a concise invitation to collaborate. The supporting message reflects the existing offer of websites owners can update through an AI chat and custom web application development. Preserve equivalent, idiomatic meaning in English, Russian and Spanish without adding claims or treating the preview as a separate campaign. Use one composition consistent with the site's visual character, with readable text, sufficient contrast and comfortable margins even at social-feed scale.

@@ -34,6 +34,18 @@ export default class Metadata {
                     [targetLocale, localize(targetLocale)])),
             };
         };
+
+        const homeImageAlt = {
+            en: 'Alex Gusev: websites you can update through an AI chat and custom web applications',
+            ru: 'Алекс Гусев: сайты, которые можно менять через чат с ИИ, и веб-приложения на заказ',
+            es: 'Alex Gusev: sitios web que puedes actualizar por chat con IA y aplicaciones web a medida',
+        };
+
+        /** @param {string} locale */
+        this.homeImage = (locale) => `${origin}/img/social/home-${locale}-v1.png`;
+
+        /** @param {string} locale */
+        this.homeImageAlt = (locale) => homeImageAlt[locale];
     }
 }
 

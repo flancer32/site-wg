@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/code/web/ssr/localization.md`
 - Template Version: `20260630`
-- Changed: `20260923`
+- Changed: `20261212`
 
 ## Purpose
 
@@ -17,6 +17,8 @@ All dated Markdown-backed Journal publications derive HTML in every existing loc
 Library articles use locale-specific Markdown sources in English, Russian, and Spanish. Each localized `.html` URL is rendered through the shared layout, while the corresponding `.md` URL serves that locale's raw Markdown representation. Library indexes remain localized Nunjucks pages. `/llms.txt` lists the English Journal and Library Markdown corpora; it is a discovery list, not an access control.
 
 The layout metadata origin is a validated `TEQ_CMS__BASE_URL` using `http` or `https`, with `https://wiredgeese.com` fallback; request hosts and forwarding headers are not metadata sources.
+
+Each canonical locale Home exposes one localized social preview through Open Graph and Twitter summary-large-image metadata. Reuse its composed title and description and canonical URL; provide an absolute image URL derived from the validated origin, image dimensions, MIME type and localized descriptive alt text. Public production image URLs use HTTPS; HTTP origins remain usable in local environments. The three 1200 × 630 JPEG or PNG assets share one design and use a faithful crop of `web/img/avatar.jpg`. Serve them publicly as static assets. Home-only preview metadata must not appear on other routes or localized 404 responses; preserve existing canonical, alternate and unrelated metadata.
 
 ## Semantic Vocabulary
 

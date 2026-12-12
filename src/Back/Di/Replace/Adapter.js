@@ -208,6 +208,10 @@ export default class Adapter {
                     if (!page) return {};
                     data.page = page.blocks;
                     data.pageMeta = page.metadata;
+                    if (name === 'index.html' && toCanonicalCleanPath(effectiveRouteInfo?.cleanPath) === '/') {
+                        data.homeImage = metadata.homeImage(data.locale);
+                        data.homeImageAlt = metadata.homeImageAlt(data.locale);
+                    }
                     data.markdownUrl = new URL(sourcePath, data.canonicalUrl).href;
                     data.markdownSourceUrl = `https://github.com/flancer32/site-wg/blob/main/${page.sourcePath}`;
                 }
