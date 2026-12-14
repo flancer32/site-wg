@@ -18,7 +18,6 @@ test('How I work connects an authorized change to the result and the source file
             'https://nf.cms.teqfw.com/in-practice',
             'https://github.com/flancer32/site-wg',
             'https://github.com/flancer32/teq-cms',
-            'https://github.com/flancer32/alarisa',
             '/' + locale + '/how-it-works.md',
             '/' + locale + '/projects.html#adsm',
             '/' + locale + '/projects.html#teqfw',

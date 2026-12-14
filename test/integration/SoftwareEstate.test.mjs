@@ -19,13 +19,6 @@ const canonicalUrls = [
     'https://github.com/flancer32/mindstream',
     'https://github.com/flancer32/teq-cms',
     'https://github.com/flancer32/teq-tmpl',
-    'https://github.com/flancer32/alarisa',
-    'https://github.com/flancer32/alarisa-back-state',
-    'https://github.com/flancer32/alarisa-desk',
-    'https://github.com/flancer32/alarisa-comm',
-    'https://github.com/flancer32/alarisa-back',
-    'https://github.com/flancer32/alarisa-mob',
-    'https://github.com/flancer32/alarisa-back-control',
     'https://github.com/flancer32/site-wg',
     'https://github.com/flancer32/site-teqfw',
 ];
@@ -35,7 +28,6 @@ test('canonical software-estate inventory preserves all repository evidence and 
     assert.equal((source.match(/https:\/\/github\.com\//g) || []).length, canonicalUrls.length);
     for (const url of canonicalUrls) assert.ok(source.includes(url), url);
     assert.match(source, /mindstream.*applied web application/is);
-    assert.match(source, /PDE repositories are separate from the Alarisa group/i);
     assert.match(source, /PDE context owns.*package inventory and access status/i);
     assert.match(source, /skill-adsm-ctx .*restricted access/i);
     assert.match(source, /activity alone cannot establish.*revenue/i);

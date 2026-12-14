@@ -55,7 +55,7 @@ Empezamos con algo que puedas probar. En un servicio de reservas para un taller,
 
 ## Dónde puedes ver el código
 
-Desarrollo [wiredgeese.com](https://github.com/flancer32/site-wg), [TeqCMS](https://github.com/flancer32/teq-cms) y [Alarisa](https://github.com/flancer32/alarisa) con agentes. En el sitio web público no se ejecutan agentes.
+Desarrollo [wiredgeese.com](https://github.com/flancer32/site-wg) y [TeqCMS](https://github.com/flancer32/teq-cms) con agentes. En el sitio web público no se ejecutan agentes.
 
 <span id="continuity-title"></span>
 

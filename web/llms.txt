@@ -137,7 +137,6 @@ Human locales: en, es, ru
 - https://wiredgeese.com/library/web/20240704-01-esm-and-cdns.md
 - https://wiredgeese.com/products/index.md
 - https://wiredgeese.com/projects.md
-- https://wiredgeese.com/projects/alarisa.md
 - https://wiredgeese.com/projects/archive.md
 - https://wiredgeese.com/projects/cases/20230123-01-browser-oauth2.md
 - https://wiredgeese.com/projects/cases/20230310-01-deepgram-pwa.md

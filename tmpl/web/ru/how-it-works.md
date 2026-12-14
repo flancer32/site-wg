@@ -55,7 +55,7 @@ ChatGPT отредактировал файлы на GitHub. Northflank авто
 
 ## Где посмотреть код
 
-Вместе с агентами я разрабатываю [wiredgeese.com](https://github.com/flancer32/site-wg), [TeqCMS](https://github.com/flancer32/teq-cms) и [Alarisa](https://github.com/flancer32/alarisa). Сам сайт, на котором вы сейчас находитесь, агентов не запускает.
+Вместе с агентами я разрабатываю [wiredgeese.com](https://github.com/flancer32/site-wg) и [TeqCMS](https://github.com/flancer32/teq-cms). Сам сайт, на котором вы сейчас находитесь, агентов не запускает.
 
 <span id="continuity-title"></span>
 

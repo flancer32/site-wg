@@ -35,9 +35,7 @@
         <h2 id="related-current-work-title">Что описано сейчас</h2>
         <ul>
             {% for relation in journalRelations %}
-            {% if relation == 'alarisa' %}
-            <li><a href="/{{ locale }}/projects/alarisa.html">Alarisa — текущее направление</a></li>
-            {% elif relation == 'pde' %}
+            {% if relation == 'pde' %}
             <li><a href="/{{ locale }}/projects.html#pde">PDE — текущий статус</a></li>
             {% elif relation == 'telegram-desk' %}
             <li><a href="/{{ locale }}/projects.html#telegram-desk">Telegram Desk — текущий статус</a></li>

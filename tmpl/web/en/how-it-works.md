@@ -55,7 +55,7 @@ We start with something you can try. For a workshop booking service, for example
 
 ## Where you can inspect the code
 
-I develop [wiredgeese.com](https://github.com/flancer32/site-wg), [TeqCMS](https://github.com/flancer32/teq-cms) and [Alarisa](https://github.com/flancer32/alarisa) with agents. The public site itself does not run agents.
+I develop [wiredgeese.com](https://github.com/flancer32/site-wg) and [TeqCMS](https://github.com/flancer32/teq-cms) with agents. The public site itself does not run agents.
 
 <span id="continuity-title"></span>
 

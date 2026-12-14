@@ -7,7 +7,7 @@
 
 const PAGE_BLOCK_KEYS = Object.freeze({
     index: ['intro', 'system', 'maker', 'proof', 'paths', 'research', 'discover'],
-    projects: ['intro', 'systems', 'teqcms', 'pde', 'desks', 'telegram', 'files', 'adsm', 'mindstream', 'teqfw', 'alarisa', 'selected', 'next'],
+    projects: ['intro', 'systems', 'teqcms', 'pde', 'desks', 'telegram', 'files', 'adsm', 'mindstream', 'teqfw', 'selected', 'next'],
 });
 
 /** @param {string} route @param {string} locale @param {Record<string, Fl32_Cms_Back_Publication_Block>} page @returns {void} */
