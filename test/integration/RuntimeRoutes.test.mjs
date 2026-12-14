@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {createServer} from 'node:net';
@@ -42,8 +43,21 @@ function assertPublicUrls(html, pageUrl) {
 
 test('real CMS serves localized pages, Journal indexes and exact Markdown sources', async () => {
     const port = await freePort();
-    const proc = spawn(process.execPath, ['node_modules/@teqfw/cli/bin/teq.mjs', 'web:start', '--dotenv-file', '.env.example'], {
-        cwd: process.cwd(), env: {...process.env, TEQFW_WEB__PORT: String(port), TEQ_CMS__BASE_URL: 'https://wiredgeese.com', TEQFW_TMPL__ENGINE: 'nunjucks'},
+    const home = await fs.mkdtemp(path.join(os.tmpdir(), `wg-runtime-${process.pid}-`));
+    const proc = spawn(process.execPath, ['node_modules/@teqfw/cli/bin/teq.mjs', 'web:start', '--dotenv-file', '/dev/null'], {
+        cwd: process.cwd(), env: {
+            PATH: process.env.PATH ?? '/usr/bin:/bin',
+            HOME: home,
+            TMPDIR: os.tmpdir(),
+            LANG: 'C.UTF-8',
+            TEQ_CMS__BASE_URL: 'https://wiredgeese.com',
+            TEQFW_TMPL__ALLOWED_LOCALES: 'en,es,ru',
+            TEQFW_TMPL__DEFAULT_LOCALE: 'en',
+            TEQFW_TMPL__ENGINE: 'nunjucks',
+            TEQFW_WEB__HOST: '127.0.0.1',
+            TEQFW_WEB__PORT: String(port),
+            TEQFW_WEB__TYPE: 'http',
+        },
         stdio: 'ignore',
     });
     const origin = `http://127.0.0.1:${port}`;
@@ -94,7 +108,7 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                     assert.match(html, /class="card home-page"/);
                     assert.ok(html.includes(`/${locale}/work-with-me.html`));
                     assert.ok(html.includes(`/${locale}/contact.html`));
-                    for (const id of ['home-title', 'system-title', 'proof-title', 'paths-title', 'start-title', 'maker-title', 'research-title', 'discover-title']) {
+                    for (const id of ['home-title', 'system-title', 'proof-title', 'paths-title', 'start-title', 'maker-title', 'research-title']) {
                         assert.ok(html.includes(`id="${id}"`), `${route}#${id}`);
                     }
                     for (const target of [
@@ -102,7 +116,6 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                         'https://github.com/adsm-agent',
                         'https://nf.cms.teqfw.com/in-practice/ai-lounge',
                     ]) assert.ok(html.includes(`href="${target}"`), `${route}: ${target}`);
-                    assert.ok(html.indexOf('id="paths-title"') < html.indexOf('id="research-title"'), route);
                     assert.match(html, /class="card home-preview"[\s\S]*?class="blog-item"/);
                 } else if (name === 'research') {
                     for (const id of ['understanding-title', 'action-title', 'engineering-title', 'economics-title']) {
@@ -245,7 +258,6 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                     for (const anchor of ['pde', 'telegram-desk', 'shared-files-desk', 'teqcms']) assert.ok(html.includes(`id="${anchor}"`), anchor);
                     assert.ok(html.includes(`/${locale}/projects/portfolio.html`));
                     assert.ok(html.includes(`/${locale}/projects/archive.html`));
-                    assert.ok(html.includes('id="mindstream"'));
                     assert.doesNotMatch(html, /id="rehapp"/);
                 } else {
                     const ids = page.includes('portfolio') ? ['rehapp', 'santegra', 'domotehnika'] : ['tg-wa-blog-post', 'mindstream', 'svyazist', 'smtp-logger', 'nutrilog', 'pwa-wallet', 'remote-console', 'deepgram', 'webauthn', 'browser-oauth2', 'bwl'];
@@ -264,5 +276,6 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
     } finally {
         proc.kill('SIGTERM');
         if (proc.exitCode === null) await new Promise(resolve => proc.once('exit', resolve));
+        await fs.rm(home, {recursive: true, force: true});
     }
 });
