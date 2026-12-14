@@ -1,0 +1,88 @@
+.home-page,
+.projects-page {
+  display: block;
+  max-width: var(--content-reading);
+  line-height: 1.68;
+}
+
+.home-page > :first-child,
+.projects-page > :first-child {
+  margin-top: 0;
+}
+
+.home-page h1,
+.projects-page h1 {
+  max-width: 22ch;
+  margin-bottom: 1.35rem;
+  font-size: clamp(2.15rem, 3.8vw, 3rem);
+  line-height: 1.08;
+}
+
+.home-page h2,
+.projects-page h2 {
+  max-width: 34ch;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 1rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--color-line);
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+  line-height: 1.2;
+}
+
+.home-page h3,
+.projects-page h3 {
+  max-width: 42ch;
+  margin: 1.9rem 0 0.75rem;
+  font-size: clamp(1.18rem, 1.8vw, 1.4rem);
+  line-height: 1.3;
+}
+
+.home-page h4,
+.projects-page h4,
+.home-page h5,
+.projects-page h5 {
+  margin: 1.35rem 0 0.55rem;
+  color: var(--color-brand-dark);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.home-page :is(p, ul, ol),
+.projects-page :is(p, ul, ol) {
+  max-width: 68ch;
+}
+
+.home-page > :last-child,
+.projects-page > :last-child {
+  margin-bottom: 0;
+}
+
+.home-preview {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.72fr) minmax(0, 1.28fr);
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.home-preview .section-heading {
+  margin-bottom: 0;
+}
+
+.home-preview .journal-action {
+  margin-top: 0.6rem;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.home-preview .blog-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.projects-page + .current-work-evidence {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+@media (max-width: 50rem) {
+  .home-preview .blog-list {
+    grid-template-columns: 1fr;
+  }
+}

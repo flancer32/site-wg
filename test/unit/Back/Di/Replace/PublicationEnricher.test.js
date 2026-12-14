@@ -7,7 +7,6 @@ import Blog from '../../../../../src/Back/Web/Cms/Handler/Blog.js';
 function createContactEnricher() {
     const routing = {getMarkdownUrl: ({locale, route}) => `/${locale}/${route}.md`};
     return new PublicationEnricher({
-        blocks: {project: () => ({intro: {}, details: {}, next: {}})},
         routing,
         blog: new Blog({catalog: {listHtml: async () => []}, routing}),
         webMetadata: {},
@@ -50,7 +49,6 @@ test('treats a nested undated blog Markdown page as an ordinary publication', as
     };
     const blog = new Blog({catalog: {listHtml: async () => []}, routing});
     const enricher = new PublicationEnricher({
-        blocks: {},
         routing,
         blog,
         webMetadata: {},
@@ -73,4 +71,35 @@ test('treats a nested undated blog Markdown page as an ordinary publication', as
     assert.equal(result.article.date, '');
     assert.equal(result.article.html, '<p>Ordinary body.</p>');
     assert.equal('journalRelations' in result, false);
+});
+
+test('enriches composed page data without requiring a named-block inventory', async () => {
+    const routing = {
+        getMarkdownUrl: ({locale, route}) => `/${locale}/${route}.md`,
+        getUrl: ({locale, route}) => `/${locale}/${route}`,
+    };
+    const blog = new Blog({catalog: {listHtml: async () => []}, routing});
+    const enricher = new PublicationEnricher({
+        routing,
+        blog,
+        webMetadata: {homeImage: () => 'https://wiredgeese.com/home.png', homeImageAlt: () => 'Home preview'},
+        tmplConfig: {getDefaultLocale: () => 'en'},
+    });
+    const publication = {
+        locale: 'en',
+        route: 'projects',
+        metadata: {title: 'Projects', description: 'Project descriptions'},
+        markdown: '# An arbitrary heading key',
+        html: '<h1>An arbitrary heading key</h1>',
+    };
+    const result = await enricher.enrich({
+        req: {url: '/en/projects.html'},
+        publication,
+        data: {canonicalUrl: 'https://wiredgeese.com/en/projects'},
+    });
+
+    assert.equal(result.isProjects, true);
+    assert.equal(result.article.html, publication.html);
+    assert.equal('page' in result, false);
+    assert.deepEqual(result.currentWorkEvidence.items, []);
 });

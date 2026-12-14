@@ -11,7 +11,6 @@ export default class PublicationPolicy {
         const presentations = new Map([
             ['index', 'index.html'],
             ['blog/index', 'blog.html'],
-            ['projects', 'projects.html'],
         ]);
         /** @returns {Fl32_Cms_Back_Publication_Policy_Mode} */
         this.getMode = () => 'site';

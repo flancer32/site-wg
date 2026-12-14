@@ -30,7 +30,7 @@ This is a development-process relationship, not a request-time or production-run
 
 ## Request-Time Flow
 
-An inbound request is checked for a continuity redirect before CMS publication, template or static delivery. TeqCMS resolves public Markdown in site mode, serving raw source and rendering HTML in the shared SSR shell. The localized Telegram Digest index resolves to a notice; [composed pages](../code/web/ssr/page-composition.md) project named blocks into their presentations. Unresolved publication and HTML requests reach the localized CMS not-found surface.
+An inbound request is checked for a continuity redirect before CMS publication, template or static delivery. TeqCMS resolves public Markdown in site mode, serving raw source and rendering HTML in the shared SSR shell. The localized Telegram Digest index resolves to a notice; [composed pages](../code/web/ssr/page-composition.md) render authored Markdown in source order and may add separate derived presentation regions. Unresolved publication and HTML requests reach the localized CMS not-found surface.
 
 Work-with-Alex, current work, Journal, foundation explanation, history, and book pages use this shared site flow. A semantic destination does not gain its own application or backend merely because its content role is distinct.
 

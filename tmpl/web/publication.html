@@ -3,6 +3,10 @@
 {% block description %}{{ article.description }}{% endblock %}
 {% block html_head_extra %}
 {% if markdownAlternateUrl %}<link rel="alternate" type="text/markdown" href="{{ markdownAlternateUrl }}" title="{{ article.title }} (Markdown)">{% endif %}
+{% if isProjects %}
+<link rel="stylesheet" href="/styles/blog.css">
+<link rel="stylesheet" href="/styles/content-pages.css">
+{% endif %}
 {% endblock %}
 {% block content %}
 {% if isLibrary %}
@@ -13,13 +17,19 @@
     {{ article.html | safe }}
 </article>
 {% elif isDigestNotice %}
-<article class="card digest-notice">
-    {{ article.html | safe }}
-</article>
+<article class="card digest-notice">{{ article.html | safe }}</article>
 {% else %}
-<article class="card blog-post">
+<article class="card{% if isProjects %} projects-page{% else %} blog-post{% endif %}">
     {% if article.date %}<time datetime="{{ article.date }}">{{ article.display_date or article.date }}</time>{% endif %}
     {{ article.html | safe }}
 </article>
+{% endif %}
+{% if isProjects and currentWorkEvidence and currentWorkEvidence.items.length %}
+<section class="card current-work-evidence" aria-labelledby="teqcms-evidence-title">
+    {% if locale == 'ru' %}<h2 id="teqcms-evidence-title">TeqCMS в Журнале</h2>
+    {% elif locale == 'es' %}<h2 id="teqcms-evidence-title">TeqCMS en la bitácora</h2>
+    {% else %}<h2 id="teqcms-evidence-title">TeqCMS in my Journal</h2>{% endif %}
+    <ul class="blog-list" role="list">{% for item in currentWorkEvidence.items %}{{ item.html | safe }}{% endfor %}</ul>
+</section>
 {% endif %}
 {% endblock %}

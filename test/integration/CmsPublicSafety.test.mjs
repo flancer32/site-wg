@@ -11,6 +11,36 @@ import test from 'node:test';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const locales = ['en', 'es', 'ru'];
 
+function reorderProjects(source, locale) {
+    const start = source.indexOf('## <a id="systems-title"></a>');
+    const end = source.indexOf('## <a id="selected-title"></a>');
+    assert.ok(start >= 0 && end > start, `project section boundaries for ${locale}`);
+    const body = source.slice(start, end);
+    const pattern = /^### <a id="(teqcms|pde|adsm|mindstream|teqfw)"><\/a>.*$/gm;
+    const matches = [...body.matchAll(pattern)];
+    const sections = new Map(matches.map((match, index) => {
+        const from = match.index;
+        const to = matches[index + 1]?.index ?? body.length;
+        return [match[1], body.slice(from, to)];
+    }));
+    const added = `### Markdown-only acceptance project ${locale}\n\nAdded through Markdown in the temporary acceptance copy.\n\n`;
+    return source.slice(0, start) + body.slice(0, matches[0].index) +
+        ['pde', 'teqcms', 'adsm', 'teqfw'].map(key => sections.get(key)).join('') + added + source.slice(end);
+}
+
+function reorderHome(source, locale) {
+    const matches = [...source.matchAll(/^## <a id="(system-title|paths-title|research-title|discover-title)"><\/a>.*$/gm)];
+    const sections = new Map(matches.map((match, index) => {
+        const from = match.index;
+        const to = matches[index + 1]?.index ?? source.length;
+        return [match[1], source.slice(from, to)];
+    }));
+    assert.equal(matches.length, 4, `Home section inventory for ${locale}`);
+    const prefix = source.slice(0, matches[0].index);
+    const added = `## Markdown-only acceptance section ${locale}\n\nAdded through Markdown in the temporary acceptance copy.\n\n`;
+    return prefix + ['system-title', 'research-title', 'paths-title'].map(key => sections.get(key)).join('') + added;
+}
+
 async function freePort() {
     const server = createServer();
     await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
@@ -19,7 +49,7 @@ async function freePort() {
     return port;
 }
 
-test('CMS serves only valid public sources and scopes Journal context to Journal articles', async () => {
+test('CMS serves valid sources and renders Markdown-driven Home and Projects in every locale', async () => {
     const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'wg-cms-public-safety-'));
     const appRoot = path.join(tempRoot, 'app');
     const home = path.join(tempRoot, 'home');
@@ -47,6 +77,15 @@ test('CMS serves only valid public sources and scopes Journal context to Journal
             if (['.git', '.agents', '.codex', 'test', 'tmp', 'var'].includes(parts[0])) return false;
             return parts[0] !== '.env' && !parts[0].startsWith('.env.');
         }});
+
+        for (const locale of locales) {
+            const projectsPath = path.join(appRoot, 'tmpl/web', locale, 'projects.md');
+            const homePath = path.join(appRoot, 'tmpl/web', locale, 'index.md');
+            const projects = await fs.readFile(projectsPath, 'utf8');
+            const homePage = await fs.readFile(homePath, 'utf8');
+            await fs.writeFile(projectsPath, reorderProjects(projects, locale));
+            await fs.writeFile(homePath, reorderHome(homePage, locale));
+        }
 
         const fixture = path.join(appRoot, 'tmpl/web/en/safety');
         await fs.mkdir(fixture, {recursive: true});
@@ -90,6 +129,35 @@ test('CMS serves only valid public sources and scopes Journal context to Journal
             await delay(250);
         }
         assert.ok(ready, `CMS server did not become ready: ${output}`);
+
+        for (const locale of locales) {
+            const projectsPath = `/${locale}/projects.md`;
+            const projectsSource = await fs.readFile(path.join(appRoot, 'tmpl/web', projectsPath), 'utf8');
+            const projectsRaw = await fetch(`${origin}${projectsPath}`);
+            assert.equal(projectsRaw.status, 200, projectsPath);
+            assert.equal(await projectsRaw.text(), projectsSource, projectsPath);
+            const projectsResponse = await fetch(`${origin}/${locale}/projects.html`);
+            assert.equal(projectsResponse.status, 200, `/${locale}/projects.html`);
+            const projectsHtml = await projectsResponse.text();
+            assert.ok(projectsHtml.includes(`Markdown-only acceptance project ${locale}`));
+            assert.ok(!projectsHtml.includes('id="mindstream"'), `${locale} removed project`);
+            assert.ok(projectsHtml.indexOf('id="pde"') < projectsHtml.indexOf('id="teqcms"'), `${locale} project order`);
+            assert.ok(projectsHtml.includes('id="teqcms-evidence-title"'), `${locale} derived Journal region`);
+
+            const homePath = `/${locale}/index.md`;
+            const homeSource = await fs.readFile(path.join(appRoot, 'tmpl/web', homePath), 'utf8');
+            const homeRaw = await fetch(`${origin}/${locale}/index.md`);
+            assert.equal(homeRaw.status, 200, homePath);
+            assert.equal(await homeRaw.text(), homeSource, homePath);
+            const homeResponse = await fetch(`${origin}/${locale}/`);
+            assert.equal(homeResponse.status, 200, `/${locale}/`);
+            const homeHtml = await homeResponse.text();
+            assert.ok(homeHtml.includes(`Markdown-only acceptance section ${locale}`));
+            assert.ok(!homeHtml.includes('id="discover-title"'), `${locale} removed Home section`);
+            assert.ok(homeHtml.indexOf('id="research-title"') < homeHtml.indexOf('id="paths-title"'), `${locale} Home order`);
+            assert.ok(homeHtml.includes('property="og:image"'), `${locale} social preview`);
+            assert.ok(homeHtml.includes('class="card home-preview"') && homeHtml.includes('class="blog-item"'), `${locale} dynamic Journal preview`);
+        }
 
         for (const locale of locales) {
             const response = await fetch(`${origin}/${locale}/safety/locale-check.md`);
@@ -145,6 +213,13 @@ test('CMS serves only valid public sources and scopes Journal context to Journal
         assert.equal(staticHead.status, 200, 'static HEAD response');
         assert.equal(staticHead.headers.get('content-type'), staticGet.headers.get('content-type'));
         assert.equal(await staticHead.text(), '', 'static HEAD has no response body');
+
+        const contentPageStyles = await fetch(`${origin}/styles/content-pages.css`);
+        const contentPageStylesBody = await contentPageStyles.text();
+        assert.equal(contentPageStyles.status, 200, 'content page styles are delivered as a public asset');
+        assert.match(contentPageStyles.headers.get('content-type') ?? '', /^text\/css/);
+        assert.match(contentPageStylesBody, /\.home-page h2/);
+        assert.match(contentPageStylesBody, /\.projects-page h2/);
     } finally {
         if (server && server.exitCode === null) {
             server.kill('SIGTERM');

@@ -88,14 +88,13 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                 assert.ok(html.includes(`class="footer-source-link" href="https://wiredgeese.com${raw}"`), route);
                 const canonicalRoute = name === 'index' ? `/${locale}/` : `/${locale}/${name}`;
                 assert.ok(html.includes(`rel="canonical" href="https://wiredgeese.com${canonicalRoute}"`), route);
-                const title = source.match(/^# (.+?)(?: <!-- intro -->)?$/m)[1];
-                assert.ok(html.includes('>' + title + '</h1>'), route);
-                assert.doesNotMatch(html, /<!-- intro -->/);
+                const title = source.match(/^# (.+)$/m)[1].replace(/<a id="[^"]+"><\/a>/, '');
+                assert.ok(html.includes(`${title}</h1>`), route);
                 if (name === 'index') {
-                    assert.match(html, /class="home-hero"/);
+                    assert.match(html, /class="card home-page"/);
                     assert.ok(html.includes(`/${locale}/work-with-me.html`));
                     assert.ok(html.includes(`/${locale}/contact.html`));
-                    for (const id of ['home-title', 'system-title', 'proof-title', 'paths-title', 'start-title', 'maker-title']) {
+                    for (const id of ['home-title', 'system-title', 'proof-title', 'paths-title', 'start-title', 'maker-title', 'research-title', 'discover-title']) {
                         assert.ok(html.includes(`id="${id}"`), `${route}#${id}`);
                     }
                     for (const target of [
@@ -104,7 +103,7 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                         'https://nf.cms.teqfw.com/in-practice/ai-lounge',
                     ]) assert.ok(html.includes(`href="${target}"`), `${route}: ${target}`);
                     assert.ok(html.indexOf('id="paths-title"') < html.indexOf('id="research-title"'), route);
-                    assert.match(html, /class="home-section home-preview"[\s\S]*?class="blog-item"/);
+                    assert.match(html, /class="card home-preview"[\s\S]*?class="blog-item"/);
                 } else if (name === 'research') {
                     for (const id of ['understanding-title', 'action-title', 'engineering-title', 'economics-title']) {
                         assert.ok(html.includes(`id="${id}"`), `${route}#${id}`);
@@ -112,6 +111,7 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                     assert.match(html, new RegExp(`/${locale}/projects\\.html#pde`));
                     assert.match(html, new RegExp(`/${locale}/projects\\.html#teqcms`));
                 } else if (name === 'projects') {
+                    assert.match(html, /class="card projects-page"/);
                     for (const id of ['pde', 'telegram-desk', 'shared-files-desk', 'teqcms', 'selected-title', 'teqcms-evidence-title', 'next-title']) {
                         assert.ok(html.includes(`id="${id}"`), `${route}#${id}`);
                     }
