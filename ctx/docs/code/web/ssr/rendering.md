@@ -12,7 +12,7 @@ Describe stable request-to-render behavior and historical-route boundaries witho
 
 TeqCMS 0.12.1 owns publication routing, source parsing, named blocks, catalog and discovery in site mode. Continuity redirects run before publication and static assets. Public Markdown is resolved by CMS without per-route registration; ordinary undated pages need only an authored Markdown source. CMS serves raw Markdown, negotiates extensionless requests and renders HTML through the appropriate presentation. Invalid or missing sources must not fall through to template execution.
 
-The host replaces the CMS publication enricher and projects composed-page blocks with the CMS blocks service. It validates required keys and their cross-language stability, and uses the resolved publication identity, locale, metadata, Markdown and HTML without rereading sources. CMS-owned render fields remain intact. The ordinary adapter denies direct publication of internal templates. CMS handles errors; localized 404 templates consume its error and status data and omit canonical and Source metadata.
+The host replaces the CMS publication enricher to supply site-specific derived data. It uses the resolved publication identity, locale, metadata and rendered HTML without rereading sources. Home and Projects render complete authored Markdown in source order without a required block inventory. Projects uses the shared publication presentation; Home uses one presentation shared across locales for its social metadata and derived Journal region. CMS-owned render fields remain intact. The ordinary adapter denies direct publication of internal templates. CMS handles errors; localized 404 templates consume its error and status data and omit canonical and Source metadata.
 
 ## Site Enrichment
 

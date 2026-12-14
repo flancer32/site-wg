@@ -24,7 +24,7 @@ MD and Source are ordinary, discreet links with decorative document and GitHub i
 
 ## Stable Presentation And Accessibility
 
-The shared styles provide tokens, readable wide and long-form surfaces, and shared controls. The visual register remains calm, specific, technically credible, and candid about maturity.
+The shared styles provide tokens, centered reading surfaces with aligned authored and derived regions, consistent heading and spacing rhythm, restrained cards, visible commercial links and shared controls. Use a comfortable reading measure where practical and preserve responsive reflow. The visual register remains calm, specific, technically credible, and candid about maturity. Page-specific CSS may refine presentation without depending on the membership or order of authored sections.
 
 - A skip link reaches the focusable main region.
 - Keyboard focus is visible; current navigation uses `aria-current`.
