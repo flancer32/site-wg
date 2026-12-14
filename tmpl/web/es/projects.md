@@ -9,11 +9,13 @@ Puedes probar el sitio de ejemplo en tu navegador. Cuando un experimento requier
 
 ## Software que ya funciona y experimentos en curso <!-- systems -->
 
-### TeqCMS · Un sitio web que puedo editar desde ChatGPT <!-- teqcms -->
+### TeqCMS · El gestor de contenidos de mis webs y aplicaciones <!-- teqcms -->
 
 Diseñé mi gestor de contenidos para que un agente pueda trabajar directamente con archivos Markdown. Compara [el texto de esta página](/es/projects.md) con lo que ves en el navegador.
 
-Le pedí a ChatGPT que añadiera una sección a mi [sitio de demostración en inglés](https://nf.cms.teqfw.com/). Cuando di el visto bueno, el agente hizo los cambios en el repositorio de GitHub y Northflank publicó el resultado. Como propietario del sitio, lo comprobé yo mismo.
+Uso TeqCMS en [Wired Geese](https://wiredgeese.com/), [teqfw.com](https://teqfw.com/), [pde.network](https://pde.network/), [cms.teqfw.com](https://cms.teqfw.com/) y [Mindstream](https://mindstream.app.wiredgeese.com/). También lo utilizo para las interfaces web de los Offices y Desks de PDE.
+
+En una demostración aparte probé cómo un propietario puede gestionar su web por chat. Le pedí a ChatGPT que añadiera una sección a mi [sitio de demostración en inglés](https://nf.cms.teqfw.com/). Cuando di el visto bueno, el agente hizo los cambios en el repositorio de GitHub y Northflank publicó el resultado. Como propietario del sitio, lo comprobé yo mismo.
 
 [El cambio tras la charla en AI Lounge (en inglés)](https://nf.cms.teqfw.com/in-practice/ai-lounge) · [Mi entrada del 12 de diciembre](/es/blog/2026/20261212-01-ai-managed-website-northflank.html) · [Código fuente](https://github.com/flancer64/site-cms-promo-nf)
 
@@ -47,15 +49,11 @@ Dejo por escrito qué debe hacer el software y cómo voy a comprobarlo. Los agen
 
 ### Mindstream · Un canal de información a mi medida <!-- mindstream -->
 
-Con [Mindstream](https://github.com/flancer32/mindstream) exploro cómo organizar la información que me llega según lo que me interesa.
+Con [Mindstream](https://mindstream.app.wiredgeese.com/) exploro cómo organizar la información que me llega según lo que me interesa.
 
 ### TeqFW · La base de mis aplicaciones <!-- teqfw -->
 
 Uso [TeqFW](https://teqfw.com/) para crear aplicaciones modulares en JavaScript. Puedes consultar [el paquete de inyección de dependencias](https://github.com/teqfw/di) para ver cómo encajan los componentes.
-
-### Alarisa · Un asistente personal <!-- alarisa -->
-
-Algunas partes de este experimento a largo plazo ya las uso en mi día a día. Puedes [leer más sobre Alarisa](/es/projects/alarisa.html) o [ver el código](https://github.com/flancer32/alarisa).
 
 ## Trabajos anteriores <!-- selected -->
 

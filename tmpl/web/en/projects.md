@@ -9,11 +9,13 @@ You can try the website example in your browser. For the experiments that need a
 
 ## Working software and experiments <!-- systems -->
 
-### TeqCMS · A website I can edit through ChatGPT <!-- teqcms -->
+### TeqCMS · The CMS I use for sites and applications <!-- teqcms -->
 
 I designed my CMS so an agent can work directly with Markdown files. Compare [this page’s text](/en/projects.md) with what you see in the browser.
 
-On my [demo site](https://nf.cms.teqfw.com/), I asked ChatGPT for a new section. Once I approved it, the agent changed the GitHub repository and Northflank published the result. I checked it as the site owner.
+I use TeqCMS on [Wired Geese](https://wiredgeese.com/), [teqfw.com](https://teqfw.com/), [pde.network](https://pde.network/), [cms.teqfw.com](https://cms.teqfw.com/) and [Mindstream](https://mindstream.app.wiredgeese.com/). It also serves the web interfaces of PDE Offices and Desks.
+
+On a separate [demo site](https://nf.cms.teqfw.com/), I asked ChatGPT for a new section. Once I approved it, the agent changed the GitHub repository and Northflank published the result. I checked it as the site owner.
 
 [See the change after the AI Lounge discussion](https://nf.cms.teqfw.com/in-practice/ai-lounge) · [Read my 12 December account](/en/blog/2026/20261212-01-ai-managed-website-northflank.html) · [Inspect the source](https://github.com/flancer64/site-cms-promo-nf)
 
@@ -47,15 +49,11 @@ I keep a record of what the software should do and how I’ll check it. Agents u
 
 ### Mindstream · A personal feed <!-- mindstream -->
 
-With [Mindstream](https://github.com/flancer32/mindstream) I’m exploring how to organize incoming information by what interests me.
+With [Mindstream](https://mindstream.app.wiredgeese.com/) I’m exploring how to organize incoming information by what interests me.
 
 ### TeqFW · The foundation for my applications <!-- teqfw -->
 
 I use [TeqFW](https://teqfw.com/) to build modular applications in JavaScript. You can inspect [the dependency injection package](https://github.com/teqfw/di) to see how the components fit together.
-
-### Alarisa · A personal assistant <!-- alarisa -->
-
-I use parts of this long-term experiment in my own life. [Read about Alarisa](/en/projects/alarisa.html) or [look at the code](https://github.com/flancer32/alarisa).
 
 ## Earlier work <!-- selected -->
 

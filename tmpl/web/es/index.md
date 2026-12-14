@@ -9,9 +9,9 @@ Soy Alex Gusev. Desarrollo este sitio con agentes de IA y sigo averiguando qué 
 
 [Qué puedes encargarme](/es/work-with-me.html) · [Escríbeme](/es/contact.html)
 
-## Lo que he hecho con IA hasta ahora <!-- system -->
+## Cómo uso la IA en mis proyectos <!-- system -->
 
-### El primer ejemplo lo tienes delante <!-- maker -->
+### Tienes un ejemplo delante <!-- maker -->
 
 Antes escribía yo todo el código y cada palabra de este sitio, hasta las traducciones al inglés. Luego les pedí a los agentes de IA que tradujeran mis textos del ruso al inglés y al español. Ahora también escriben código y preparan los borradores. Yo decido qué cambiar y reviso el resultado. Tú dirás qué tal escriben.
 

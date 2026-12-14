@@ -9,9 +9,9 @@ I’m Alex Gusev. I build this site with AI agents. I’m still figuring out wha
 
 [What you can order](/en/work-with-me.html) · [Write to me](/en/contact.html)
 
-## What I’ve done with AI so far <!-- system -->
+## How I use AI in my projects <!-- system -->
 
-### You’re reading the first one <!-- maker -->
+### One example is right in front of you <!-- maker -->
 
 I used to write the code and every word here, even the English translations. Then I asked AI agents to translate my Russian into English and Spanish. Now they write code and draft the text too. I decide what to change and review the result. You can judge the writing yourself.
 

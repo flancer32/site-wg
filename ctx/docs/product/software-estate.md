@@ -36,27 +36,13 @@ These are applied software, reusable components, and infrastructure. `mindstream
 - https://github.com/flancer32/teq-cms
 - https://github.com/flancer32/teq-tmpl
 
-### Alarisa System
-
-These repositories document work across several components of Alarisa using TeqFW and ADSM.
-
-- https://github.com/flancer32/alarisa
-- https://github.com/flancer32/alarisa-back-state
-- https://github.com/flancer32/alarisa-desk
-- https://github.com/flancer32/alarisa-comm
-- https://github.com/flancer32/alarisa-back
-- https://github.com/flancer32/alarisa-mob
-- https://github.com/flancer32/alarisa-back-control
-
 ### PDE System And Desks
-
-PDE repositories are separate from the Alarisa group.
 
 The independently maintained PDE context owns the authoritative current package inventory and access status. PDE repository or package presence does not establish deployment, readiness or public access.
 
 ### Sites Built Through The Same Model
 
-The history of Wired Geese shows how Alex and agents develop the site that describes their work.
+The history of Wired Geese shows how Alex and agents develop the site that describes their work. Alex uses TeqCMS for the five named sites and application surfaces and PDE Offices and Desks described in [Projects](projects.md). The Northflank demonstration is a separate example of an owner-directed change.
 
 - https://github.com/flancer32/site-wg
 - https://github.com/flancer32/site-teqfw

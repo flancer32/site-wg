@@ -12,7 +12,6 @@ Defines the code-facing page documents for existing SSR routes and target page-f
 
 - `AGENTS.md` — level definition for `ctx/docs/code/web/ssr/pages/`.
 - `about.md` — retained About route and accountable-maker evidence role.
-- `alarisa.md` — existing Alarisa route as ongoing proof/direction and continuity candidate.
 - `contact.md` — shared direct-human commercial handoff and current query-context boundary.
 - `home.md` — locale-root Home responsibilities and migration boundary.
 - `how-it-works.md` — existing working-model route and semantic continuity boundary.
