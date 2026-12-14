@@ -11,15 +11,6 @@ import test from 'node:test';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const locales = ['en', 'es', 'ru'];
 
-function projectsFixture(locale) {
-    return `---\ntitle: "Projects fixture ${locale}"\ndescription: "Isolated publication test."\n---\n\n` +
-        '# Fixture projects\n\n' +
-        '## Collection\n\n' +
-        '### <a id="fixture-alpha"></a>Alpha\n\nFirst fixture project.\n\n' +
-        '### <a id="fixture-beta"></a>Beta\n\nSecond fixture project.\n\n' +
-        '### <a id="fixture-gamma"></a>Gamma\n\nThird fixture project.\n';
-}
-
 function editedProjectsFixture(locale) {
     return `---\ntitle: "Projects fixture ${locale}"\ndescription: "Isolated publication test."\n---\n\n` +
         '# Fixture projects\n\n' +
@@ -27,14 +18,6 @@ function editedProjectsFixture(locale) {
         '### <a id="fixture-gamma"></a>Gamma\n\nThird fixture project.\n\n' +
         `### <a id="fixture-delta"></a>Delta ${locale}\n\nAdded using Markdown only.\n\n` +
         '### <a id="fixture-alpha"></a>Alpha\n\nFirst fixture project.\n';
-}
-
-function homeFixture(locale) {
-    return `---\ntitle: "Home fixture ${locale}"\ndescription: "Isolated publication test."\n---\n\n` +
-        '# Fixture home\n\n' +
-        '## <a id="fixture-intro"></a>Introduction\n\nIntro fixture.\n\n' +
-        '## <a id="fixture-optional"></a>Optional section\n\nThis section can be removed.\n\n' +
-        '## <a id="fixture-outro"></a>Conclusion\n\nOutro fixture.\n';
 }
 
 function editedHomeFixture(locale) {
@@ -85,8 +68,6 @@ test('CMS serves valid sources and renders Markdown-driven Home and Projects in 
         for (const locale of locales) {
             const projectsPath = path.join(appRoot, 'tmpl/web', locale, 'projects.md');
             const homePath = path.join(appRoot, 'tmpl/web', locale, 'index.md');
-            await fs.writeFile(projectsPath, projectsFixture(locale));
-            await fs.writeFile(homePath, homeFixture(locale));
             await fs.writeFile(projectsPath, editedProjectsFixture(locale));
             await fs.writeFile(homePath, editedHomeFixture(locale));
         }

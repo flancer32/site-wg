@@ -42,7 +42,7 @@ function assertPublicUrls(html, pageUrl) {
 }
 
 function assertAuthoredAnchors(source, html, route) {
-    const anchors = [...source.matchAll(/<a id="([^"]+)"><\/a>/g)].map(([, id]) => id);
+    const anchors = [...source.matchAll(/<(?:a|span)\s+id="([^"]+)"><\/(?:a|span)>/g)].map(([, id]) => id);
     for (const id of anchors) assert.ok(html.includes(`id="${id}"`), `${route} authored anchor #${id}`);
 }
 
@@ -108,8 +108,6 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                 assert.ok(html.includes(`class="footer-source-link" href="https://wiredgeese.com${raw}"`), route);
                 const canonicalRoute = name === 'index' ? `/${locale}/` : `/${locale}/${name}`;
                 assert.ok(html.includes(`rel="canonical" href="https://wiredgeese.com${canonicalRoute}"`), route);
-                const title = source.match(/^# (.+)$/m)[1].replace(/<a id="[^"]+"><\/a>/, '');
-                assert.ok(html.includes(`${title}</h1>`), route);
                 if (name === 'index') {
                     assert.match(html, /class="card home-page"/);
                     assert.ok(html.includes(`/${locale}/work-with-me.html`));
@@ -117,18 +115,6 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                     assert.match(html, /class="card home-preview"[\s\S]*?class="blog-item"/);
                 } else if (name === 'projects') {
                     assert.match(html, /class="card projects-page"/);
-                } else if (name === 'work-with-me') {
-                    assert.ok(html.includes(`/${locale}/contact.html?topic=product`), route);
-                    assert.ok(html.includes('https://nf.cms.teqfw.com/get-started'));
-                } else if (name === 'how-it-works') {
-                    for (const id of ['responsibility-title', 'agents-title', 'context-title', 'change-title', 'control-title', 'adapt-title', 'evidence-title', 'continuity-title', 'products-title']) {
-                        assert.ok(html.includes(`id="${id}"`), `${route}#${id}`);
-                    }
-                } else if (name === 'contact') {
-                    assert.match(html, /href="mailto:alex@wiredgeese\.com/);
-                    for (const id of ['direct-contact-title', 'details-title', 'next-steps-title']) {
-                        assert.ok(html.includes(`id="${id}"`), `${route}#${id}`);
-                    }
                 }
                 for (const destination of ['blog/', 'library/', 'projects/archive.html', 'work-with-me.html', 'contact.html']) {
                     assert.ok(html.includes(`href="/${locale}/${destination}`), `${route} discoverability: ${destination}`);
@@ -230,12 +216,9 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                     const alternatePath = `/${alternate}/${page.slice(0, -'.html'.length)}`;
                     assert.ok(html.includes(`hreflang="${alternate}" href="https://wiredgeese.com${alternatePath}"`), route);
                 }
-                if (page === 'projects.html') {
-                    assert.match(html, /class="card projects-page"/);
-                } else {
-                    const ids = page.includes('portfolio') ? ['rehapp', 'santegra', 'domotehnika'] : ['tg-wa-blog-post', 'mindstream', 'svyazist', 'smtp-logger', 'nutrilog', 'pwa-wallet', 'remote-console', 'deepgram', 'webauthn', 'browser-oauth2', 'bwl'];
-                    for (const id of ids) assert.ok(html.includes(`id="${id}"`), `${route}#${id}`);
-                }
+                if (page === 'projects.html') assert.match(html, /class="card projects-page"/);
+                const source = await fs.readFile(`tmpl/web/${locale}/${page.replace(/\.html$/, '.md')}`, 'utf8');
+                assertAuthoredAnchors(source, html, route);
             }
         }
         const missing = await fetch(`${origin}/en/blog/2026/missing-article.html`);

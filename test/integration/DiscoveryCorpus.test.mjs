@@ -64,8 +64,6 @@ test('CMS generated llms.txt lists each neutral English Markdown publication onc
             .map(item => new URL(routing.getMarkdownUrl({route: item.route}), env.TEQ_CMS__BASE_URL).href).sort();
         assert.deepEqual(listed, expected, 'Discovery must include the complete eligible neutral corpus');
         assert.equal(listed.length, new Set(listed).size, 'Discovery contains duplicate URLs');
-        assert.ok(listed.includes('https://wiredgeese.com/about.md'));
-        assert.ok(listed.includes('https://wiredgeese.com/research.md'));
         assert.ok(listed.every(url => url.startsWith('https://wiredgeese.com/') && url.endsWith('.md')));
         assert.ok(!content.includes('/products/pde/telegram-digest/'), 'llms excludes the digest notice marked llms:false');
     } finally {

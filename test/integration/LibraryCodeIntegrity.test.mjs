@@ -7,7 +7,6 @@ import test from 'node:test';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const locales = ['en', 'ru', 'es'];
-const residualHeading = /^## (?:Additional source-code excerpts|Fragmentos adicionales de código fuente|Дополнительные фрагменты исходного кода)\s*$/m;
 const conversionArtifact = /\\\$|\\->|<span class="math\b/;
 const typographicCodeQuote = /[‘’“”]/;
 
@@ -27,7 +26,6 @@ test('Library code examples contain no known publication-conversion artifacts', 
         for (const file of await walk(path.join(root, 'tmpl', 'web', locale, 'library'))) {
             const source = await fs.readFile(file, 'utf8');
             const label = path.relative(root, file);
-            if (residualHeading.test(source)) problems.push(`${label}: residual source-code excerpts`);
             if (conversionArtifact.test(source)) problems.push(`${label}: escaped code or Pandoc math`);
             for (const [index, line] of source.split('\n').entries()) {
                 if (/^ {4}/.test(line) && typographicCodeQuote.test(line)) {

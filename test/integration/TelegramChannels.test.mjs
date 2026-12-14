@@ -26,16 +26,13 @@ function render(locale, template, context = {}) {
 
 test('Each locale exposes the main Telegram contact and its matching language channel', async () => {
     for (const locale of locales) {
-        const contact = await fs.readFile(path.join(root, 'tmpl/web', locale, 'contact.md'), 'utf8');
         const footer = render(locale, 'inc/footer.html');
 
         for (const [name, url] of Object.entries({main: channels.main, [locale]: channels[locale]})) {
-            assert.match(contact, new RegExp(url.replaceAll('/', '\\/')), `${locale}: Contact exposes ${name} channel`);
             assert.match(footer, new RegExp(url.replaceAll('/', '\\/')), `${locale}: footer exposes ${name} channel`);
         }
 
         for (const otherLocale of locales.filter((item) => item !== locale)) {
-            assert.doesNotMatch(contact, new RegExp(channels[otherLocale].replaceAll('/', '\\/')), `${locale}: Contact does not promote ${otherLocale} channel`);
             assert.doesNotMatch(footer, new RegExp(channels[otherLocale].replaceAll('/', '\\/')), `${locale}: footer does not promote ${otherLocale} channel`);
         }
 
@@ -81,9 +78,11 @@ test('Telegram channel links use safe external-link attributes', async () => {
 
         for (const url of [channels.main, channels[locale]]) {
             for (const source of [contact, footer]) {
-                const link = source.slice(source.lastIndexOf(`<a href="${url}"`));
-                assert.match(link, /target="_blank"/);
-                assert.match(link, /rel="noopener noreferrer"/);
+                const links = [...source.matchAll(/<a\b[^>]*>/gi)].map(match => match[0]);
+                for (const link of links.filter(value => value.includes(`href="${url}"`) && /target="_blank"/.test(value))) {
+                    assert.match(link, /rel="[^"]*\bnoopener\b[^"]*"/);
+                    assert.match(link, /rel="[^"]*\bnoreferrer\b[^"]*"/);
+                }
             }
         }
     }

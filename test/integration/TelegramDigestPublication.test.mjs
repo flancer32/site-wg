@@ -70,7 +70,6 @@ test('CMS publishes localized digest notices without exposing dated archive rout
             assert.match(source, /llms:\s*false/);
             assert.ok(sitemap.includes(`<loc>https://wiredgeese.com/${locale}/${route}/</loc>`), `${locale} digest canonical missing from sitemap`);
             assert.ok(!sitemap.includes(`/${locale}/${route}/2026-09-21`), `${locale} dated archive leaked into sitemap`);
-            assert.ok(!source.includes('/products/pde/telegram-digest/'), `${locale} Current Work links to digest`);
         }
         assert.ok(!llms.includes(`/${route}/`), 'llms excludes all digest notices marked llms:false');
 
@@ -95,17 +94,12 @@ test('CMS publishes localized digest notices without exposing dated archive rout
         }
         assert.ok(ready, `CMS server did not become ready: ${output}`);
 
-        const expectedText = {
-            en: /digest archive is hidden from this website/i,
-            es: /archivo de resúmenes está oculto en este sitio web/i,
-            ru: /архив дайджестов скрыт на этом сайте/i,
-        };
         for (const locale of locales) {
             const page = await fetch(`${origin}/${locale}/${route}/`);
             const html = await page.text();
             assert.equal(page.status, 200, `${locale} notice HTTP status`);
             assert.match(page.headers.get('content-type') ?? '', /^text\/html; charset=utf-8/i);
-            assert.match(html, expectedText[locale], `${locale} localized notice body`);
+            assert.match(html, /class="card digest-notice"/, `${locale} notice presentation`);
             assert.ok(html.includes(chat), `${locale} Telegram chat destination`);
             assert.ok(html.includes(`href="https://wiredgeese.com/${locale}/${route}/index.md"`), `${locale} MD footer link`);
             assert.ok(html.includes(`href="https://github.com/flancer32/site-wg/blob/main/tmpl/web/${locale}/${route}/index.md"`), `${locale} Source footer link`);

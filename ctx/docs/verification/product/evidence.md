@@ -3,6 +3,8 @@
 - Path: `ctx/docs/verification/product/evidence.md`
 - Changed: `20261212`
 
+Product meaning, changing offers, repository inventory, editorial wording and evidence selection are reviewed by the human/content owner against current declarations. They are not hard-coded CI content inventories. Automated publication checks cover technical validity, authored-source projection, interface and safety contracts. Preserve explicit privacy and historical continuity boundaries.
+
 ## E1 — Identity, Research And Practice
 
 **Target:** [identity](../../product/identity.md), [research](../../product/research.md), [practice](../../product/practice.md), and [website](../../product/website.md).
@@ -17,7 +19,7 @@
 
 **Target:** [projects](../../product/projects.md), [evidence](../../product/journal-and-evidence.md) and [website](../../product/website.md).
 
-**Approach:** For each prominent TeqCMS, PDE and ADSM capability, identify claim, maturity, source and claim-specific evidence. Follow TeqCMS demo and AI Lounge; distinguish observed demo and Alex's owner report from independent customer success. Where PDE is presented on Home, Projects or an offer surface, its leading proposition must be the person's control over who is authorized, resources and operations, and limiting or withdrawing delegated authority; a compatible AI agent is an example, not the proposition. Compare specific capability and maturity claims with current authoritative PDE context and available operational evidence, distinguishing intended contracts from demonstrated behavior. Check for unsupported absolute security, universal control, general access or readiness. Confirm Mindstream, TeqFW and Alarisa roles and link them to research without a mandatory flagship.
+**Approach:** For each prominent TeqCMS, PDE and ADSM capability, identify claim, maturity, source and claim-specific evidence. Follow TeqCMS demo and AI Lounge; distinguish observed demo and Alex's owner report from independent customer success. Where PDE is presented on Home, Projects or an offer surface, its leading proposition must be the person's control over who is authorized, resources and operations, and limiting or withdrawing delegated authority; a compatible AI agent is an example, not the proposition. Compare specific capability and maturity claims with current authoritative PDE context and available operational evidence, distinguishing intended contracts from demonstrated behavior. Check for unsupported absolute security, universal control, general access or readiness. Confirm current project roles against product context and link them to research without a mandatory flagship. Alarisa is no longer an active project; retain historical records as history.
 
 **Expected observation:** Claims preserve source scope and project maturity; PDE is control-first. Reject inferences of customer independence, demand or security from a demonstration or repository. Repeated payments alone cannot prove durable retention. Check the duration and economics behind any such claim.
 
