@@ -1,6 +1,7 @@
 ---
 title: "Resumen de Telegram"
 description: "Las publicaciones del resumen de Telegram ya no están disponibles en este sitio web. Léelas en el chat de Telegram «Вастрик.Ай»."
+llms: false
 ---
 
 # Resumen de Telegram

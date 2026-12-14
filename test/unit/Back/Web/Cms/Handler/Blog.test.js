@@ -1,52 +1,84 @@
 import assert from 'node:assert/strict';
-import fs from 'node:fs/promises';
-import os from 'node:os';
-import path from 'node:path';
 import test from 'node:test';
-import * as marked from 'marked';
 
 import Blog from '../../../../../../src/Back/Web/Cms/Handler/Blog.js';
-import Publication from '../../../../../../src/Back/Web/Markdown/Publication.js';
 
-test('builds localized Journal index, recent entries, and relations from Markdown only', async () => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'wg-blog-'));
-    const blogRoot = path.join(root, 'tmpl', 'web', 'en', 'blog');
-    await fs.mkdir(path.join(blogRoot, '2025'), {recursive: true});
-    await fs.mkdir(path.join(blogRoot, '2026'), {recursive: true});
-    const source = (title, date, relations) => `---\ntitle: "${title}"\ndescription: "Summary"\ndate: ${date}\nrelations:\n  - ${relations}\n---\n\n# ${title}\n`;
-    await fs.writeFile(path.join(blogRoot, '2025', '20250101-old.md'), source('Old entry', '2025-01-01', 'teqcms'));
-    await fs.writeFile(path.join(blogRoot, '2026', '20260102-new.md'), source('New entry', '2026-01-02', 'pde'));
-    await fs.writeFile(path.join(blogRoot, '2026', '20260103-legacy.html'), '<!-- journal-relations: teqcms -->');
-    const tmplConfig = {getRootPath: () => root};
-    const publication = new Publication({fs, path, marked, tmplConfig});
-    const blog = new Blog({fs, path, tmplConfig, publication});
+function publication(route, date, relations = [], overrides = {}) {
+    const slug = route.split('/').at(-1);
+    return {
+        locale: 'en',
+        route,
+        metadata: {
+            title: slug,
+            description: `${slug} summary`,
+            date,
+            relations,
+            ...overrides,
+        },
+    };
+}
+
+function createBlog(entries) {
+    const catalogCalls = [];
+    const catalog = {
+        listHtml: async ({locale}) => {
+            catalogCalls.push(locale);
+            return entries;
+        },
+    };
+    const routing = {getUrl: ({locale, route}) => `/${locale}/${route}`};
+    return {blog: new Blog({catalog, routing}), catalogCalls};
+}
+
+test('projects locale Journal cards from CMS publications in date order and uses canonical CMS URLs', async () => {
+    const {blog, catalogCalls} = createBlog([
+        publication('about', undefined),
+        publication('blog/2025/20250821-02-teqfw-di-release', '2025-08-22', ['teqcms']),
+        publication('blog/2026/20261030-01-pde-network-site', '2026-10-30', ['pde'], {
+            display_date: 'October 30, 2026', image: 'image.webp', image_alt: 'Diagram',
+        }),
+    ]);
     const items = await blog.collectBlogIndex('en');
-    assert.deepEqual(items.map((item) => item.slug), ['20260102-new', '20250101-old']);
-    assert.match(items[0].html, /<h2>New entry<\/h2>/);
+    assert.deepEqual(items.map(item => item.slug), [
+        '20261030-01-pde-network-site', '20250821-02-teqfw-di-release',
+    ]);
+    assert.equal(items[0].url, '/en/blog/2026/20261030-01-pde-network-site');
+    assert.match(items[0].html, /href="\/en\/blog\/2026\/20261030-01-pde-network-site"/);
     assert.match(items[0].html, /loading="lazy" decoding="async"/);
-    assert.deepEqual(items[0].relations, ['pde']);
-    assert.deepEqual((await blog.collectRecentBlogEntries('en', 1, new Date('2026-12-12T00:00:00Z'))).map((item) => item.slug), ['20260102-new']);
-    assert.deepEqual((await blog.collectRelatedBlogEntries('en', 'teqcms')).map((item) => item.slug), ['20250101-old']);
-    assert.deepEqual(await blog.collectEntryRelations('en', '/blog/2026/20260102-new.html'), ['pde']);
-    assert.deepEqual(await blog.collectRelatedBlogEntries('en', 'not valid'), []);
+    assert.match(items[0].html, /October 30, 2026/);
+    assert.equal(items[1].year, '2025');
+    assert.deepEqual(items[1].relations, ['teqcms']);
+    assert.deepEqual(catalogCalls, ['en']);
 });
 
-
-test('curated Journal and Home omit routine updates without removing them from the archive or relations', async (t) => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'wg-journal-selection-'));
-    t.after(() => fs.rm(root, {recursive: true, force: true}));
-    const directory = path.join(root, 'tmpl', 'web', 'en', 'blog', '2026');
-    await fs.mkdir(directory, {recursive: true});
-    const source = (title, date) => `---\ntitle: "${title}"\ndescription: "Summary"\ndate: ${date}\nrelations:\n  - teqcms\n---\n\n# ${title}\n`;
-    await fs.writeFile(path.join(directory, '20261022-01-teqcms-0-10-1-release.md'), source('Routine update', '2026-10-22'));
-    await fs.writeFile(path.join(directory, '20261001-meaningful.md'), source('Meaningful event', '2026-10-01'));
-    const tmplConfig = {getRootPath: () => root};
-    const publication = new Publication({fs, path, marked, tmplConfig});
-    const blog = new Blog({fs, path, tmplConfig, publication});
+test('keeps the inclusive one-year cutoff and curated archived updates', async () => {
+    const {blog} = createBlog([
+        publication('blog/2025/20251212-boundary', '2025-12-12'),
+        publication('blog/2025/20251211-outside', '2025-12-11'),
+        publication('blog/2026/20261022-01-teqcms-0-10-1-release', '2026-10-22', ['teqcms']),
+        publication('blog/2026/20261001-meaningful', '2026-10-01'),
+    ]);
     const archive = await blog.collectBlogIndex('en');
-    assert.deepEqual(archive.map((item) => item.slug), ['20261022-01-teqcms-0-10-1-release', '20261001-meaningful']);
-    assert.deepEqual(blog.selectJournalEntries(archive, new Date('2026-12-12T00:00:00Z')).map((item) => item.slug), ['20261001-meaningful']);
-    assert.deepEqual(blog.selectJournalEntries([{slug: 'boundary', date: '2025-12-12'}, {slug: 'older', date: '2025-12-11'}], new Date('2026-12-12T12:00:00Z')).map((item) => item.slug), ['boundary']);
-    assert.deepEqual((await blog.collectRecentBlogEntries('en', 1, new Date('2026-12-12T00:00:00Z'))).map((item) => item.slug), ['20261001-meaningful']);
-    assert.equal((await blog.collectRelatedBlogEntries('en', 'teqcms')).length, 2);
+    assert.deepEqual(blog.selectJournalEntries(archive, new Date('2026-12-12T12:00:00Z')).map(item => item.slug), [
+        '20261001-meaningful', '20251212-boundary',
+    ]);
+    assert.deepEqual((await blog.collectRecentBlogEntries('en', 1, new Date('2026-12-12T12:00:00Z')))
+        .map(item => item.slug), ['20261001-meaningful']);
+    assert.deepEqual((await blog.collectRelatedBlogEntries('en', ['teqcms'], 2)).map(item => item.slug), [
+        '20261022-01-teqcms-0-10-1-release',
+    ]);
+    assert.deepEqual(await blog.collectRelatedBlogEntries('en', 'not-valid'), []);
+});
+
+test('requires valid real Journal dates and declared relation identifiers', () => {
+    const {blog} = createBlog([]);
+    assert.throws(() => blog.validateJournalPublication({
+        route: 'blog/2026/missing-date', metadata: {title: 'Title', description: 'Summary'},
+    }), /valid ISO date/);
+    assert.throws(() => blog.validateJournalPublication({
+        route: 'blog/2026/invalid-date', metadata: {title: 'Title', description: 'Summary', date: '2025-02-29'},
+    }), /valid ISO date/);
+    assert.throws(() => blog.validateJournalPublication({
+        route: 'blog/2026/invalid-relation', metadata: {title: 'Title', description: 'Summary', date: '2026-01-01', relations: ['unknown']},
+    }), /invalid relation/);
 });

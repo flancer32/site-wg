@@ -2,22 +2,30 @@
 
 /**
  * @namespace App_Back_Di_Replace_PublicationPolicy
- * @description Leaves site-specific publication routing with the host handlers.
+ * @description Selects TeqCMS site publication and public static-only prefixes.
  */
 export default class PublicationPolicy {
     /**
-     * @param {object} deps
-     * @param {Fl32_Cms_Back_Config} deps.config
      */
-    constructor({config}) {
-        void config;
+    constructor() {
+        const presentations = new Map([
+            ['index', 'index.html'],
+            ['work-with-me', 'work-with-me.html'],
+            ['contact', 'contact.html'],
+            ['projects', 'projects.html'],
+            ['how-it-works', 'how-it-works.html'],
+            ['about', 'about.html'],
+            ['research', 'research.html'],
+        ]);
         /** @returns {Fl32_Cms_Back_Publication_Policy_Mode} */
-        this.getMode = () => 'families';
+        this.getMode = () => 'site';
         /** @returns {Array<string>} */
-        this.getStaticPrefixes = () => ['/assets/'];
-        /** @returns {string} */
-        this.getPresentationName = () => 'publication.html';
+        this.getStaticPrefixes = () => ['/assets/', '/img/', '/js/', '/medium/', '/styles/'];
+        /**
+         * @param {object} params
+         * @param {string} params.route
+         * @returns {string}
+         */
+        this.getPresentationName = ({route}) => presentations.get(route) || 'publication.html';
     }
 }
-
-export const __deps__ = Object.freeze({config: 'Fl32_Cms_Back_Config$'});

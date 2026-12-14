@@ -1,5 +1,6 @@
 ---
 title: "¿Para qué sirve la inyección de dependencias en JavaScript?"
+description: "Explica cómo la inyección de dependencias separa la creación de objetos de su uso y facilita probar y cambiar código JavaScript."
 date: 2026-07-21
 ---
 

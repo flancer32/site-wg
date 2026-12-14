@@ -1,7 +1,7 @@
 {
   "name": "@flancer32/site_wg",
   "version": "0.2.0",
-  "description": "Sources for Alex Gusev’s personal website wiredgeese.com powered by TeqCMS — a minimal multilingual CMS with SSR and AI localization.",
+  "description": "Sources for Alex Gusev’s multilingual personal website wiredgeese.com, powered by TeqCMS with server-side rendering.",
   "type": "module",
   "keywords": [
     "teqcms",
@@ -11,8 +11,7 @@
     "static site",
     "localization",
     "cms",
-    "nodejs",
-    "openai"
+    "nodejs"
   ],
   "homepage": "https://github.com/flancer32/site_wg#readme",
   "bugs": {
@@ -36,14 +35,11 @@
   "scripts": {
     "start": "teq web:start",
     "test": "node --test $(find ./test -type f -name '*.test.js' -o -name '*.test.mjs')",
-    "typecheck": "tsc -p jsconfig.json",
-    "sitemap": "node bin/generate-sitemap.mjs",
-    "translate": "teq cms:translate"
+    "typecheck": "tsc -p jsconfig.json"
   },
   "dependencies": {
-    "@flancer32/teq-cms": "git+https://github.com/flancer32/teq-cms.git#main",
+    "@flancer32/teq-cms": "0.12.1",
     "@flancer32/teq-tmpl": "git+https://github.com/flancer32/teq-tmpl.git#main",
-    "marked": "^15.0.12",
     "nunjucks": "^3.2.4"
   },
   "devDependencies": {

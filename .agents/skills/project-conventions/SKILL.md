@@ -58,7 +58,7 @@ description: Project-specific conventions. Use for every task in this repository
 
 - Run `npm test` for runtime, template, route, generated-output, or test changes.
 - Run `npm run typecheck` for JavaScript, TypeScript configuration, or type-contract changes.
-- Run `npm run sitemap` when templates, routes, locales, or public URLs change, and verify the resulting `web/sitemap.xml` when it is part of the affected output.
+- Run CMS discovery generation when templates, routes, locales, or public URLs change, and verify the resulting sitemap and other affected discovery output.
 - Run `git diff --check` before handoff.
 
 ## GitHub

@@ -1,5 +1,6 @@
 ---
 title: "Why Dependency Injection Matters in JavaScript"
+description: "Explains how dependency injection separates object creation from use and makes JavaScript code easier to test and change."
 date: 2026-07-21
 ---
 

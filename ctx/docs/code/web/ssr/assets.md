@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/code/web/ssr/assets.md`
 - Template Version: `20260630`
-- Changed: `20260909`
+- Changed: `20261214`
 
 ## Purpose
 
@@ -17,7 +17,7 @@ Describe passive browser-facing resources and shared delivered files relevant to
 - `/favicon.ico` — browser icon and visual mark used inside the site identity widget.
 - `/sitemap.xml` — generated localized route inventory with reciprocal `hreflang` links.
 
-`bin/generate-sitemap.mjs`, exposed as `npm run sitemap`, derives the sitemap from current locale templates. It excludes error pages and normalized legacy aliases and must run before publication packaging.
+TeqCMS generates the sitemap, robots.txt and llms.txt from its publication inventory and the host standalone HTML policy. Generation uses the public origin and locale configuration before publication packaging. Error pages and legacy aliases are excluded.
 
 ## Content Assets
 

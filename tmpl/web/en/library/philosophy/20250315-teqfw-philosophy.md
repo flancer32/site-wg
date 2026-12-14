@@ -1,5 +1,6 @@
 ---
 title: "TeqFW Platform Philosophy (update March 15, 2025)"
+description: "Updates the TeqFW platform philosophy and explains its approach to modular application development."
 date: 2025-03-15
 ---
 

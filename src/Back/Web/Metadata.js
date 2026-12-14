@@ -41,10 +41,10 @@ export default class Metadata {
             es: 'Alex Gusev: sitios web que puedes actualizar por chat con IA y aplicaciones web a medida',
         };
 
-        /** @param {string} locale */
+        /** @param {string} locale @returns {string} */
         this.homeImage = (locale) => `${origin}/img/social/home-${locale}-v1.png`;
 
-        /** @param {string} locale */
+        /** @param {string} locale @returns {string} */
         this.homeImageAlt = (locale) => homeImageAlt[locale];
     }
 }

@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/architecture/behavior.md`
 - Template Version: `20261105`
-- Changed: `20261212`
+- Changed: `20261214`
 
 ## Purpose
 
@@ -30,7 +30,7 @@ This is a development-process relationship, not a request-time or production-run
 
 ## Request-Time Flow
 
-An inbound request is normalized and checked for a permanent redirect. Journal and Library publication routes resolve to locale-specific Markdown: .md returns the raw source, while canonical HTML routes render the Markdown body in the shared SSR shell. The localized Telegram Digest index resolves to a notice in Markdown and canonical HTML. [Composed pages](../code/web/ssr/page-composition.md) expose the source Markdown directly and use ordinary locale-aware TeqCMS rendering for HTML. Unresolved publication and HTML requests reach the localized not-found surface.
+An inbound request is checked for a continuity redirect before CMS publication, template or static delivery. TeqCMS resolves public Markdown in site mode, serving raw source and rendering HTML in the shared SSR shell. The localized Telegram Digest index resolves to a notice; [composed pages](../code/web/ssr/page-composition.md) project named blocks into their presentations. Unresolved publication and HTML requests reach the localized CMS not-found surface.
 
 Work-with-Alex, current work, Journal, foundation explanation, history, and book pages use this shared site flow. A semantic destination does not gain its own application or backend merely because its content role is distinct.
 

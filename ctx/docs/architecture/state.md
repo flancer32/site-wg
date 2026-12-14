@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/architecture/state.md`
 - Template Version: `20260605`
-- Changed: `20261212`
+- Changed: `20261214`
 
 ## State Domains
 
@@ -20,7 +20,7 @@
 
 ## Authority And Derivation
 
-For each [composed Markdown page](../code/web/ssr/page-composition.md), dated Journal publication and Library article, its locale-specific Markdown file is the single authored content and metadata state for that locale. Its HTML SSR page is derived, not an editable copy. Markdown routes for all these localized sources are publicly retrievable. `/llms.txt` specially lists the complete English corpora for agent discovery; omitting localized URLs there does not restrict direct access. This adds neither a database nor a new authority boundary.
+For each [composed Markdown page](../code/web/ssr/page-composition.md), dated Journal publication and Library article, its locale-specific Markdown file is the single authored content and metadata state for that locale. Its HTML SSR page is derived, not an editable copy. Localized Markdown routes remain publicly retrievable; CMS-generated `/llms.txt` advertises neutral source identities. This adds neither a database nor a new authority boundary.
 
 Trace derived output to reproducible authored inputs under the approved publication process. Implementation cannot override accepted requirements.
 

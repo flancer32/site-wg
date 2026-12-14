@@ -1,5 +1,6 @@
 ---
 title: "AGENTS.md en ADSM: experiencia personal y conclusiones"
+description: "Comparte aprendizajes personales sobre el uso de archivos AGENTS.md en proyectos ADSM."
 date: 2025-12-14
 ---
 

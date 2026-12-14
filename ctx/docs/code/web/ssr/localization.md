@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/code/web/ssr/localization.md`
 - Template Version: `20260630`
-- Changed: `20261212`
+- Changed: `20261214`
 
 ## Purpose
 
@@ -10,11 +10,9 @@ Describe locale-aware SSR routes, metadata, shell copy, and locale switching.
 
 ## Supported Locales And URLs
 
-The authored trees are `en`, `ru`, and `es`, each with localized pages and shared includes. Public routes use `/{locale}/...`. The shared metadata component supplies a clean canonical URL and equivalent alternates to both the Markdown handler and ordinary CMS adapter; the layout emits an English `x-default` where English exists. Directory indexes retain trailing slashes; current standalone and detail templates use `.html` paths.
+The authored trees are `en`, `ru`, and `es`, each with localized pages and shared includes. Public localized routes use `/{locale}/...`. CMS metadata supplies Markdown canonical and alternate URLs; standalone HTML alternatives reflect actual availability. An English `x-default` is emitted only where valid.
 
-All dated Markdown-backed Journal publications derive HTML in every existing locale, and all locales expose their corresponding raw `.md` routes. `/llms.txt` specially lists the English Journal corpus for agent discovery; Russian and Spanish `.md` routes remain directly retrievable.
-
-Library articles use locale-specific Markdown sources in English, Russian, and Spanish. Each localized `.html` URL is rendered through the shared layout, while the corresponding `.md` URL serves that locale's raw Markdown representation. Library indexes remain localized Nunjucks pages. `/llms.txt` lists the English Journal and Library Markdown corpora; it is a discovery list, not an access control.
+CMS uses extensionless canonical URLs for direct Markdown publications and trailing slashes for nested indexes and Home. Established `.html` and localized raw `.md` addresses remain reachable. CMS discovery lists neutral Markdown identities in `/llms.txt`; exact-language raw URLs remain available. Library indexes remain localized HTML templates.
 
 The layout metadata origin is a validated `TEQ_CMS__BASE_URL` using `http` or `https`, with `https://wiredgeese.com` fallback; request hosts and forwarding headers are not metadata sources.
 

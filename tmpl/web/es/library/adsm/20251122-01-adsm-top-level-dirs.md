@@ -1,5 +1,6 @@
 ---
 title: "ADSM: directorios de nivel superior"
+description: "Describe cómo ADSM organiza los directorios principales y relaciona su estructura con el proceso AFKP."
 date: 2025-11-22
 ---
 

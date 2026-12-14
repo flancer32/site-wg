@@ -46,6 +46,7 @@ export default class Redirect {
             name: 'App_Back_Web_Cms_Handler_Redirect',
             stage: STAGE.PROCESS,
             before: [
+                'Fl32_Cms_Back_Publication_Handler',
                 'TeqFw_Web_Back_Handler_Static',
                 'Fl32_Cms_Back_Web_Handler_Template',
             ],
@@ -71,8 +72,12 @@ export default class Redirect {
             }
             const withSlash = raw.startsWith('/') ? raw : `/${raw}`;
             const normalized = posix.normalize(withSlash);
+            const hasTrailingSlash = normalized.length > 1 && normalized.endsWith('/');
             const cleaned = normalized.replace(/\/+$/, '');
-            return cleaned === '' ? '/' : cleaned;
+            if (cleaned === '') {
+                return '/';
+            }
+            return hasTrailingSlash ? `${cleaned}/` : cleaned;
         };
 
         /** @param {string} value @returns {boolean} */
@@ -154,14 +159,20 @@ export default class Redirect {
                 if (!isHtmlRoute(normalizedFrom) || !isHtmlRoute(normalizedTo)) {
                     return;
                 }
-                result.set(normalizedFrom, normalizedTo);
+                const addAlias = (from, to) => {
+                    if (from !== to) {
+                        result.set(from, to);
+                    }
+                };
+                addAlias(normalizedFrom, normalizedTo);
                 if (HTML_EXTENSION_PATTERN.test(normalizedFrom)) {
                     const directoryAlias = normalizeRoute(
                         normalizedFrom.replace(HTML_EXTENSION_PATTERN, '')
                     );
-                    if (directoryAlias !== normalizedFrom) {
-                        result.set(directoryAlias, normalizedTo);
-                    }
+                    addAlias(directoryAlias, normalizedTo);
+                    addAlias(normalizeRoute(`${directoryAlias}/`), normalizedTo);
+                } else if (normalizedFrom.endsWith('/')) {
+                    addAlias(normalizeRoute(normalizedFrom.replace(/\/+$/, '')), normalizedTo);
                 }
             };
 

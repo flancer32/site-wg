@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/code/web/overview.md`
 - Template Version: `20260630`
-- Changed: `20261212`
+- Changed: `20261214`
 
 ## Purpose
 
@@ -39,9 +39,8 @@ The current SSR web branch is anchored in these repository areas:
 - `tmpl/web/` — authored locale-specific templates, canonical page, Journal and Library Markdown, shared partials, and page families;
 - `src/Back/Web/Cms/Handler/` — custom SSR request enrichment and redirect handling;
 - `tmpl/web/{locale}/contact.html` — current static new-product contact handoff; the campaign-specific email runtime is retired;
-- `src/Back/Web/Handler/NotFound.js` — final localized HTML fallback for unresolved GET and HEAD requests;
 - `src/Back/Di/Replace/Adapter.js` — project-specific render-data adaptation around the CMS renderer;
 - `src/Back/Cli/Plugin.js` — application lifecycle plugin that registers project-specific web handlers before the standard web command starts;
-- `bin/generate-sitemap.mjs` — deterministic multilingual sitemap generation from composition templates and Markdown article sources;
-- `teqcms.config.mjs` — pre-DI host configuration selecting the project CMS adapter and template engine provider;
+- TeqCMS publication, catalog and discovery services — source resolution and derived discovery output;
+- `teqcms.config.mjs` — pre-DI host configuration selecting site publication, host enrichment and discovery policies;
 - `etc/redirect-map.json` — declarative redirect source used by SSR request normalization.

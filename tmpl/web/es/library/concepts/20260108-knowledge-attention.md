@@ -1,5 +1,6 @@
 ---
 title: "Hay demasiados conocimientos. ¿Qué hacer? (conocimiento y atención)"
+description: "Explora cómo el exceso de conocimiento compite por la atención y qué puede ayudar a gestionarlo."
 date: 2026-01-08
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: "Principios clave para crear documentación"
+description: "Resume principios prácticos para crear documentación clara, útil y fácil de mantener."
 date: 2025-02-12
 ---
 

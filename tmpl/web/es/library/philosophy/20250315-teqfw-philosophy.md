@@ -1,5 +1,6 @@
 ---
 title: "Filosofía de la plataforma TeqFW (actualización del 15 de marzo de 2025)"
+description: "Actualiza la filosofía de TeqFW y explica su enfoque para desarrollar aplicaciones modulares."
 date: 2025-03-15
 ---
 

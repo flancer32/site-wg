@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/architecture/decisions.md`
 - Template Version: `20261118`
-- Changed: `20261212`
+- Changed: `20261214`
 
 ## Purpose
 
@@ -15,15 +15,15 @@ Record current durable architecture decisions and relevant rationale, refining p
 
 ## Decision 13: Publish The Journal From Canonical Markdown
 
-- **Decision:** use locale-specific Markdown as the canonical authored form for every dated Journal article. The existing TeqCMS SSR application derives all localized HTML presentations, and every locale's `.md` URL remains publicly retrievable. `/llms.txt` specially lists the complete English Journal corpus for agent discovery; localized Russian and Spanish Markdown URLs are not listed there.
-- **Rejected alternatives:** an agent application, a database or parallel CMS, editable generated HTML, creation of agent-only translations without a demonstrated need, a migration of shared or structurally complex pages, or a sitemap dump as agent discovery.
-- **Reasoning:** Markdown is efficient for agents and durable prose authoring across the Journal, while Nunjucks/HTML remains the appropriate authored form for shared layout, human-facing composition, navigation, CTAs, widgets, and structurally complex non-Journal pages. One curated English discovery list avoids duplicating the full multilingual corpus there without preventing direct access to localized Markdown.
+- **Decision:** use locale-specific Markdown as the canonical authored form for every dated Journal article. TeqCMS derives localized HTML presentations, and each locale's `.md` URL remains publicly retrievable. CMS discovery lists neutral Markdown URLs for agent discovery.
+- **Rejected alternatives:** an agent application, a database or parallel CMS, editable generated HTML, creation of agent-only translations without a demonstrated need, moving shared composition and controls into duplicated Markdown, or a sitemap dump as agent discovery.
+- **Reasoning:** Markdown supports durable agent-assisted authoring, while templates provide composition and controls. CMS discovery presents one neutral identity without restricting localized source access.
 
 ## Decision 14: Publish Library Articles From Localized Markdown
 
-- **Decision:** author every Library article in locale-specific Markdown. Render its established `.html` URL through the shared SSR layout and expose the matching raw `.md` route in English, Russian, and Spanish. Keep Library indexes and shared composition as Nunjucks templates; preserve specialized elements as raw HTML inside Markdown where needed, while keeping the publication understandable from the Markdown source without executing those elements.
-- **Rejected alternatives:** duplicate authored HTML and Markdown, change established human URLs, convert collection indexes into Markdown, or publish only one locale's durable knowledge to agents.
-- **Reasoning:** Library articles are durable explanatory material that benefits from agent-friendly editing and direct machine reading in each maintained language. Localized sources preserve the site's human-language parity while derived HTML retains the current public route and shared shell.
+- **Decision:** author every Library article in locale-specific Markdown. Render through the shared SSR layout, retain established `.html` access and expose the matching raw `.md` route in English, Russian, and Spanish. Keep Library indexes and shared composition as Nunjucks templates; preserve specialized elements as raw HTML inside Markdown where needed.
+- **Rejected alternatives:** duplicate authored HTML and Markdown, remove established human URLs, convert collection indexes into Markdown, or publish only one locale's durable knowledge to agents.
+- **Reasoning:** Library articles are durable explanatory material that benefits from agent-friendly editing and direct machine reading in each maintained language. Localized sources preserve the site's human-language parity while derived HTML retains established URL access and the shared shell.
 
 ## Decision 16: Keep Telegram Digests In Their Source Channel
 

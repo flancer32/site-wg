@@ -1,5 +1,6 @@
 ---
 title: "Filosofía de la plataforma TeqFW"
+description: "Presenta los principios de TeqFW para crear aplicaciones JavaScript modulares con límites explícitos."
 date: 2025-02-12
 ---
 

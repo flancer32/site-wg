@@ -1,6 +1,7 @@
 ---
 title: "Дайджест Telegram"
 description: "Публикации дайджеста в Telegram больше недоступны на этом сайте. Читайте их в чате «Вастрик.Ай» в Telegram."
+llms: false
 ---
 
 # Дайджест Telegram

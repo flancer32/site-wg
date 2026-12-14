@@ -1,7 +1,7 @@
 # Product Visitor Paths
 
 - Path: `ctx/docs/verification/product/visitor-paths.md`
-- Changed: `20261212`
+- Changed: `20261214`
 
 ## P1 — Destinations, Home And Visitor Journeys
 
@@ -19,7 +19,7 @@
 
 **Target:** [routes](../../code/web/ssr/routes.md), [Journal](../../product/journal-and-evidence.md) and [architecture preservation](../../architecture/behavior.md#preservation-flow).
 
-**Approach:** Compare the pre-change route inventory and redirect map with authored and served routes in all three locales. Check each affected valuable path remains available or reaches its closest truthful equivalent by a locale-preserving permanent redirect; test mapped legacy campaign and article aliases. Verify `/{locale}/blog/` is the canonical Journal index, and `/{locale}/blog.html` remains a reachable noncanonical alias or redirects deliberately to the equivalent locale index. Check Books metadata separately from incoming and final paths: currently both `/{locale}/products/` and `/{locale}/products.html` redirect to `/{locale}/products`, while canonical metadata identifies `/{locale}/products/`; do not infer a new redirect from the canonical declaration. For every affected valuable deep link, open the original URL with its fragment in a browser, follow any redirect, and confirm the resulting fragment resolves to the actual corresponding visible target element. For a split page, confirm the old landing page retains each original ID and links directly to the correct new content, or separately approved client-side handling leads to the correct target. HTTP response checks alone cannot validate fragments. Confirm canonical/alternate links, sitemap and representative Journal and Library HTML/raw Markdown URLs; dated article chronology and historical status remain intelligible, with intentional internal discovery. If no equivalent is known, mark the mapping unresolved instead of accepting a misleading destination.
+**Approach:** Compare the pre-change route inventory and redirect map with authored and served routes in all three locales. Check each affected valuable path remains available or reaches its closest truthful equivalent by a locale-preserving permanent redirect; test mapped legacy campaign and article aliases. Verify `/{locale}/blog/` is the canonical Journal index, and `/{locale}/blog.html` remains a reachable noncanonical alias or redirects deliberately to the equivalent locale index. Check that Books canonical `/{locale}/products/` resolves without redirecting and that existing incoming forms remain reachable without loops. For every affected valuable deep link, open the original URL with its fragment in a browser, follow any redirect, and confirm the resulting fragment resolves to the actual corresponding visible target element. For a split page, confirm the old landing page retains each original ID and links directly to the correct new content, or separately approved client-side handling leads to the correct target. HTTP response checks alone cannot validate fragments. Confirm canonical/alternate links, sitemap and representative Journal and Library HTML/raw Markdown URLs; dated article chronology and historical status remain intelligible, with intentional internal discovery. If no equivalent is known, mark the mapping unresolved instead of accepting a misleading destination.
 
 **Expected observation:** Valuable URLs, history and locale remain intact; retired offers do not become current by redirect. New Research and retained destinations resolve consistently.
 

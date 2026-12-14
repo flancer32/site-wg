@@ -3,10 +3,10 @@ import test from 'node:test';
 
 import Plugin from '../../../../src/Back/Cli/Plugin.js';
 
-test('registers project handlers on startup and leaves shutdown clean', async () => {
+test('registers route continuity before standard CMS handler initialization', async () => {
     const registered = [];
-    const plugin = new Plugin({pipeline: {addHandler: (handler) => registered.push(handler)}, handRedirect: 'redirect', handMarkdown: 'markdown', handNotFound: 'not-found'});
+    const plugin = new Plugin({pipeline: {addHandler: (handler) => registered.push(handler)}, handRedirect: 'redirect'});
     await plugin.onStartup();
     await plugin.onShutdown();
-    assert.deepEqual(registered, ['redirect', 'markdown', 'not-found']);
+    assert.deepEqual(registered, ['redirect']);
 });

@@ -1,5 +1,6 @@
 ---
 title: "TeqFW Platform Philosophy"
+description: "Introduces TeqFW’s principles for building modular JavaScript applications with explicit boundaries."
 date: 2025-02-12
 ---
 

@@ -6,6 +6,10 @@ env:
   APP_DIR: /home/${{ vars.USER }}/inst/wg/site  # Directory of the application
   PRJ: site  # The name of the project
   SERVICE: site.service  # The name of the service to manage
+  TEQ_CMS__BASE_URL: https://wiredgeese.com
+  TEQFW_TMPL__ALLOWED_LOCALES: en,es,ru
+  TEQFW_TMPL__DEFAULT_LOCALE: en
+  TEQFW_TMPL__ENGINE: nunjucks
 
 jobs:
   build:
@@ -20,7 +24,7 @@ jobs:
 
       - name: Validate the site and refresh generated metadata.
         run: |
-          npm run sitemap
+          ./node_modules/.bin/teq cms:generate
           npm test
 
       - name: Remove development dependencies.

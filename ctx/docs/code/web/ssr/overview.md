@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/code/web/ssr/overview.md`
 - Template Version: `20260630`
-- Changed: `20261212`
+- Changed: `20261214`
 
 ## Purpose
 
@@ -22,7 +22,7 @@ It:
 
 ## Stable SSR Chain
 
-`HTTP request -> permanent legacy redirect or normalization -> Markdown handler for raw sources, articles and notices -> ordinary TeqCMS/Nunjucks route otherwise -> localized 404`
+`HTTP request -> continuity redirect -> CMS publication, standalone template or static resource -> CMS localized 404`
 
 Stable enrichments include locale metadata, route classification, journal-index assembly, and pipeline-level permanent redirects. A redirect map resolves locale-preserving legacy destinations before static or template rendering and responds with HTTP 301; it is never an internal rewrite.
 
@@ -38,6 +38,6 @@ The SSR site may publish PDE and eligible Desk deployments as existing products 
 
 The Agent Orchestration PoC route is removed and redirects to Work with Alex. No future agent should infer a landing page, form, route, state, or browser behavior from the retired campaign.
 
-## CMS 0.10 Host Publication Policy
+## CMS Publication Policy
 
-The host replaces the CMS publication policy with an empty families-mode policy so the project-owned Markdown handler and existing templates retain route ownership. The site does not register CMS publication families. Qualify this boundary through real CLI HTTP tests, including locale Journal index, HTML and Markdown articles, and a missing article.
+TeqCMS 0.12.1 site mode owns Markdown publication and discovery. The host supplies named-block enrichment, Journal and Library domain projections and an explicit inventory of public standalone HTML resources. Real CLI and HTTP checks verify the complete publication and URL contract.

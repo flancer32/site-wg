@@ -1,5 +1,6 @@
 ---
 title: "Cómo convertir la intención del usuario en una evolución controlada del producto"
+description: "Explica cómo convertir la intención del usuario en cambios de producto controlados bajo responsabilidad humana."
 date: 2026-05-19
 ---
 

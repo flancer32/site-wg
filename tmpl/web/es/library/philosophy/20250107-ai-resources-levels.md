@@ -1,5 +1,6 @@
 ---
 title: "Publicación en Habr: cómo la AGI vuelve a los inteligentes más ricos y a los demás más pobres"
+description: "Un mensaje ficticio de una AGI del futuro cercano imagina un sistema de acceso a la IA condicionado por la inteligencia de sus usuarios."
 date: 2025-01-07
 ---
 

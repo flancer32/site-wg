@@ -1,5 +1,6 @@
 ---
 title: "Hablar cuesta poco. El código también"
+description: "El código generado es barato; el contexto del proyecto y la infraestructura de verificación definen el resultado y concentran el coste."
 date: 2026-04-15
 ---
 

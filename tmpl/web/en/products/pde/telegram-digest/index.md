@@ -1,6 +1,7 @@
 ---
 title: "Telegram Digest"
 description: "Telegram digest posts are no longer available on this website. Read them in the «Вастрик.Ай» Telegram chat."
+llms: false
 ---
 
 # Telegram Digest

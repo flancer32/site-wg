@@ -2,34 +2,28 @@
 
 - Path: `ctx/agent/prompt/codex/translate.md`
 - Template Version: `20260629`
-- Changed: `20260908`
+- Changed: `20261214`
 
 ## Purpose
 
 This is an execution prompt for an agent that performs multilingual page translation in this repository.
 
-The agent must translate all changed and new documents located under `tmpl/web/ru/**`.
+Translate the requested authored content from its designated canonical source into the requested locales. English is the default canonical semantic source under project conventions.
 
 ## Pages
 
-- Source page pattern: `tmpl/web/ru/**/*.html`
-- English target pattern: `tmpl/web/en/**/*.html`
-- Spanish target pattern: `tmpl/web/es/**/*.html`
+- Authored Markdown and HTML sources under `tmpl/web/{ru,en,es}/` are translated as requested.
+- Preserve Markdown front matter, dates, relation identifiers, named block keys, links, anchors and template syntax.
 
 ## Task
 
-Translate the requested Russian pages according to the default translation chain defined below.
+Translate the requested pages from their canonical source.
 
 Preserve the page structure, translate only user-facing text, and keep links, markup, and technical identifiers consistent with the source unless the task explicitly requires changing them.
 
 ## Default Translation Chain
 
-The default chain is:
-
-- translate from Russian to English;
-- translate from English to Spanish.
-
-This preserves the current repository workflow for multilingual page evolution.
+The default source is English; translate it directly into Russian and Spanish. Follow any applicable explicit instruction establishing another source.
 
 ## Translation Requirements
 
@@ -50,14 +44,4 @@ The second pass should:
 
 ## Language-Specific Rules
 
-### English
-
-Translate the relevant source pages from Russian to English.
-
-Adapt the result for an English-speaking reader while preserving meaning.
-
-### Spanish
-
-Translate the corresponding English pages from English to Spanish.
-
-Adapt the result for a Spanish-speaking reader while preserving meaning.
+Adapt each translation naturally for its target-language reader while preserving meaning.

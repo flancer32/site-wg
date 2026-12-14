@@ -1,5 +1,6 @@
 ---
 title: "Inteligencia humana e inteligencia de los LLM"
+description: "Compara las capacidades humanas y las de los modelos de lenguaje dentro del marco ADSM."
 date: 2026-07-08
 ---
 

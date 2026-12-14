@@ -1,5 +1,6 @@
 ---
 title: "JavaScript en VSCode: lenguaje, herramienta y modelo de análisis"
+description: "Describe un flujo de trabajo de JavaScript y JSDoc en VSCode, incluidos los servicios de lenguaje, las herramientas y el análisis."
 date: 2025-12-24
 ---
 

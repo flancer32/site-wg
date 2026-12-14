@@ -1,102 +1,57 @@
 # wiredgeese.com
 
-The source code of the personal website [wiredgeese.com](https://wiredgeese.com), powered by [TeqCMS](https://cms.teqfw.com/) — a minimalist multilingual CMS with AI-assisted localization and server-side rendering.
+The source of [wiredgeese.com](https://wiredgeese.com), a multilingual SSR website powered by [TeqCMS](https://cms.teqfw.com/).
 
-## Features
+## Publication
 
-- Static multilingual site with Nunjucks templates.
-- Server-side rendering (SSR) without a database or frontend build.
-- AI-powered translation system based on OpenAI-compatible API.
-- Content stored as HTML/Nunjucks files in Git, with all dated Journal articles authored in canonical Markdown.
+Authored Markdown and Nunjucks templates live under `tmpl/web/`. Agents edit and translate version-controlled English, Spanish and Russian sources under human direction. TeqCMS publishes Markdown in site mode, renders shared presentations and generates discovery resources. Generated output under `web/` is not an authored source.
 
-## Requirements
+Journal articles require a real ISO `date`, `title` and `description`; ordinary pages need no date. Optional article metadata supports localized cards, images and relations. Seven composed pages use stable named Markdown blocks rendered by shared templates. Library indexes and other standalone HTML pages retain their own templates.
 
-- Node.js >= 20
-- Access to OpenAI-compatible API (for translation)
-- `@flancer32/teq-cms` and `@flancer32/teq-tmpl` (installed from GitHub `main` as runtime dependencies)
+Direct Markdown publications use extensionless canonical HTML URLs; nested indexes use trailing slashes. Existing `.html` and localized raw `.md` addresses remain available. CMS-generated `/sitemap.xml` advertises canonical HTML and available locales; `/llms.txt` lists neutral Markdown identities. Footer MD and Source controls link to the exact localized source when available.
 
-## Configuration
+## Requirements and configuration
 
-The site is configured via environment variables. Set these before starting the server:
+Install the dependencies with npm. This iteration uses `@flancer32/teq-cms` 0.12.1. The server and publication commands use the configured template engine, locales and trusted public origin, for example:
 
 ```env
 TEQ_CMS__BASE_URL=https://wiredgeese.com
-TEQFW_TMPL__ALLOWED_LOCALES=en,ru,es
+TEQFW_TMPL__ALLOWED_LOCALES=en,es,ru
 TEQFW_TMPL__DEFAULT_LOCALE=en
-TEQ_CMS__LOCALE_BASE_TRANSLATE=ru
 TEQFW_TMPL__ENGINE=nunjucks
 TEQFW_WEB__PORT=3000
 TEQFW_WEB__TYPE=http
-APP__EMAIL_HOST=smtp.example.com
-APP__EMAIL_PORT=465
-APP__EMAIL_SECURE=true
-APP__EMAIL_TO=recipient@example.com
-APP__EMAIL_AUTH_USER=sender@example.com
-APP__EMAIL_AUTH_PASS=app-password
 ```
 
-- `TEQ_CMS__BASE_URL` — trusted public origin used for canonical and alternate links.
-- `TEQFW_TMPL__ALLOWED_LOCALES` — comma-separated list of supported locales.
-- `TEQFW_TMPL__DEFAULT_LOCALE` — default locale for URL redirection.
-- `TEQ_CMS__LOCALE_BASE_TRANSLATE` — source locale for translations.
-- `TEQFW_TMPL__ENGINE` — template engine to use (`nunjucks` is recommended here).
-- `TEQFW_WEB__PORT` and `TEQFW_WEB__TYPE` — web-server transport settings.
-- `APP__EMAIL_*` — SMTP transport and recipient settings for form submissions. The `@teqfw/cfg` reader projects these values from the `APP` namespace; do not commit real credentials. Use port `465` with `APP__EMAIL_SECURE=true`, or usually port `587` with `APP__EMAIL_SECURE=false` for STARTTLS.
-
-## File structure
-
-Templates and translations are stored as:
-
-```
-tmpl/web/
-├── en/
-│   └── about.html
-├── es/
-│   └── about.html
-├── ru/
-│   └── about.html
-```
+The public origin supplies canonical and alternate links. Do not commit credentials or production environment files.
 
 ## Commands
 
-### Start development server
-
 ```bash
 npm start
-```
-
-This runs a local web server with SSR and locale routing.
-
-### Validate the site
-
-```bash
 npm test
+npm run typecheck
+npx teq cms:generate
 ```
 
-This checks render-data metadata, journal-card normalization, localized 404 behavior, form protection, and sitemap/template consistency.
+Generate discovery with the intended public origin, locales and host policy before packaging. The deployment workflow remains manual and requires human acceptance before production dispatch.
 
-### Refresh the sitemap
+## Rollback
+
+After external audit and a human decision to roll back, an authorized operator can restore the previous deployment on the site host. The manual workflow replaces `prod.old` on every deployment; it is the immediately preceding deployment only after the workflow has completed its directory switch. Confirm that `prod.old` is the intended working version and that the installed service starts from the workflow's `prod` directory before proceeding. The tracked service example specifies a different working directory, so the active unit must be checked on the host. Existing runtime configuration and state stay with their deployment directory; do not print their contents.
+
+From `/home/<user>/inst/wg/site`, stop the service, retain the current deployment under a free name, restore the previous directory, and restart:
 
 ```bash
-npm run sitemap
+test -d prod && test -d prod.old && test ! -e prod.rollback-current && \
+  sudo /bin/systemctl stop site.service && \
+  mv prod prod.rollback-current && \
+  mv prod.old prod && \
+  sudo /bin/systemctl start site.service && \
+  sudo /bin/systemctl status site.service
 ```
 
-This regenerates `web/sitemap.xml` from the current English, Russian, and Spanish templates with reciprocal alternate links.
-
-### Translate content
-
-```bash
-npm run translate
-```
-
-This uses LLM to auto-translate `.html` files from the base locale to the others.
-The translation metadata is stored in `/var/teq-cms/db_translate.json`.
-
-## Markdown publications
-
-Every dated Journal article is authored at `tmpl/web/{locale}/blog/{year}/{slug}.md`. Front matter requires `title`, `description`, and ISO `date`; optional `display_date`, `summary`, `image`, `image_alt`, and `relations` supply the existing Journal-card, locale display, and relation projections. Locale remains structural in the directory, not duplicated in front matter.
-
-Every existing locale is published at `/{locale}/blog/{year}/{slug}.html` as normal SSR HTML. Only the English source is additionally published at `/en/blog/{year}/{slug}.md` for agents; `/llms.txt` lists the complete English Journal corpus and never includes Russian or Spanish Markdown URLs. Shared layout, navigation, footer, relation panel, and discussion CTA remain SSR responsibilities. Keep Nunjucks/HTML for shared composition and pages whose human meaning depends on layout or components. Run `npm test`, `npm run typecheck`, and `npm run sitemap` after changes.
+Stop if either check fails or a command fails; inspect the directory and service state before continuing. Verify production HTTP, canonical/discovery metadata and representative localized pages after the restart. Preserve `prod.rollback-current` for investigation until the operator decides how to handle it.
 
 ## License
 

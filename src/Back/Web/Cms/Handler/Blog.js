@@ -2,12 +2,11 @@
 
 /**
  * @namespace App_Back_Web_Cms_Handler_Blog
- * @description Builds localized Journal indexes and relation projections from Markdown metadata.
+ * @description Projects Journal cards from validated TeqCMS catalog entries.
  */
 
-const YEAR_DIRECTORY_PATTERN = /^\d{4}$/;
-const MARKDOWN_EXTENSION_PATTERN = /\.md$/i;
-const RELATION_ID_PATTERN = /^[a-z][a-z0-9-]*$/;
+const JOURNAL_ROUTE_PATTERN = /^blog\/(\d{4})\/([A-Za-z0-9_-]+)$/;
+const RELATION_IDS = new Set(['pde', 'teqcms']);
 
 // Keep routine updates in the full chronology without promoting them as recent evidence.
 const ARCHIVED_ENTRIES = new Set([
@@ -23,128 +22,83 @@ const ARCHIVED_ENTRIES = new Set([
     '20250212-01-doc-principles-updated',
 ]);
 
-/** @param {string} a @param {string} b @returns {number} */
-const sortNumericDesc = (a, b) => Number(b) - Number(a);
+/** @param {string} value @returns {boolean} */
+const validIsoDate = value => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(`${value}T00:00:00.000Z`);
+    return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value;
+};
 
-/** @param {string} a @param {string} b @returns {number} */
-const sortArticleFilesDesc = (a, b) =>
-    b.localeCompare(a, undefined, { numeric: true, sensitivity: 'base' });
+/** @param {{date: string, slug: string}} a @param {{date: string, slug: string}} b @returns {number} */
+const compareEntries = (a, b) => b.date.localeCompare(a.date) ||
+    b.slug.localeCompare(a.slug, undefined, {numeric: true, sensitivity: 'base'});
+
+/** @param {string} value @returns {string} */
+const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 export default class Blog {
     /**
      * @param {object} deps
-     * @param {typeof import('node:fs/promises')} deps.fs
-     * @param {typeof import('node:path')} deps.path
-     * @param {Fl32_Tmpl_Back_Config} deps.tmplConfig
-     * @param {App_Back_Web_Markdown_Publication} deps.publication
+     * @param {Fl32_Cms_Back_Publication_Catalog} deps.catalog
+     * @param {Fl32_Cms_Back_Publication_Routing} deps.routing
      */
-    constructor({fs, path, tmplConfig, publication}) {
-        /** @param {string} locale @returns {string} */
-        const resolveBlogRoot = (locale) =>
-            path.join(tmplConfig.getRootPath(), 'tmpl', 'web', locale, 'blog');
+    constructor({catalog, routing}) {
+        /** @param {string} route @returns {boolean} */
+        this.isJournalRoute = route => JOURNAL_ROUTE_PATTERN.test(route);
 
         /**
-         * @param {string} target
-         * @param {RegExp} pattern
-         * @returns {Promise<string[]>}
+         * @param {object} params
+         * @param {string} params.route
+         * @param {Fl32_Cms_Back_Publication_Metadata} params.metadata
+         * @returns {{year: string, slug: string, date: string, relations: string[]}}
          */
-        const listDirectoryNames = async (target, pattern) => {
-            const dirents = await fs.readdir(target, {withFileTypes: true});
-            return dirents
-                .filter((dirent) => dirent.isDirectory() && pattern.test(dirent.name))
-                .map((dirent) => dirent.name)
-                .sort(sortNumericDesc);
-        };
-
-        /** @param {string} target @returns {Promise<string[]>} */
-        const listYearDirectories = (target) =>
-            listDirectoryNames(target, YEAR_DIRECTORY_PATTERN);
-
-        /** @param {string} target @returns {Promise<string[]>} */
-        const listArticleFiles = async (target) => {
-            const dirents = await fs.readdir(target, {withFileTypes: true});
-            return dirents
-                .filter((dirent) => dirent.isFile()
-                    && MARKDOWN_EXTENSION_PATTERN.test(dirent.name))
-                .map((dirent) => dirent.name)
-                .sort(sortArticleFilesDesc);
-        };
-
-        /** @param {string} value @returns {string} */
-        const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-            .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-
-        /**
-         * @param {string} locale
-         * @param {string} year
-         * @param {string} fileName
-         * @returns {Promise<object>}
-         */
-        const extractMarkdownBlogItem = async (locale, year, fileName) => {
-            const slug = fileName.replace(MARKDOWN_EXTENSION_PATTERN, '');
-            const article = await publication.load({type: 'blog', locale, year, slug});
-            if (!article) return null;
-            const {metadata} = article;
-            const summary = typeof metadata.summary === 'string' ? metadata.summary : metadata.description;
-            const displayDate = typeof metadata.display_date === 'string'
-                ? metadata.display_date
-                : metadata.date;
-            const sourceImage = typeof metadata.image === 'string' ? metadata.image.trim() : '';
-            const image = sourceImage && !/^(null|undefined)$/i.test(sourceImage)
-                ? sourceImage : '/img/avatar.jpg';
-            const imageAlt = typeof metadata.image_alt === 'string' ? metadata.image_alt : '';
-            return {
-                html: `<li class="blog-item"><a class="card-link" href="/${locale}/blog/${year}/${slug}.html" aria-label="${escapeHtml(metadata.title)}"></a><img loading="lazy" decoding="async" src="${escapeHtml(image)}" alt="${escapeHtml(imageAlt)}"><div><h2>${escapeHtml(metadata.title)}</h2><p>${escapeHtml(summary)}</p><time datetime="${metadata.date}">${escapeHtml(displayDate)}</time></div></li>`,
-                relations: metadata.relations,
-                date: metadata.date,
-            };
+        this.validateJournalPublication = ({route, metadata}) => {
+            if (!this.isJournalRoute(route)) throw new Error(`Invalid Journal route: ${route}`);
+            const match = JOURNAL_ROUTE_PATTERN.exec(route);
+            if (!match) throw new Error(`Invalid Journal route: ${route}`);
+            const [, year, slug] = match;
+            if (typeof metadata.date !== 'string' || !validIsoDate(metadata.date)) {
+                throw new Error(`Journal entry ${route} requires a valid ISO date.`);
+            }
+            const rawRelations = metadata.relations ?? [];
+            if (!Array.isArray(rawRelations) || rawRelations.some(id =>
+                typeof id !== 'string' || !RELATION_IDS.has(id))) {
+                throw new Error(`Journal entry ${route} has invalid relation identifiers.`);
+            }
+            return {year, slug, date: metadata.date, relations: rawRelations};
         };
 
         /**
+         * Reads validated CMS publications and projects dated Journal records.
          * @param {string} locale
-         * @param {string} year
-         * @param {string} yearPath
          * @returns {Promise<object[]>}
          */
-        const collectEntriesFromYear = async (locale, year, yearPath) => {
-            const entries = [];
-            const files = await listArticleFiles(yearPath);
-            for (const fileName of files) {
-                const item = await extractMarkdownBlogItem(locale, year, fileName);
-                if (!item) continue;
-                entries.push({
-                    slug: fileName.replace(MARKDOWN_EXTENSION_PATTERN, ''),
-                    url: path.posix.join('/', locale, 'blog', year, `${fileName.replace(MARKDOWN_EXTENSION_PATTERN, '')}.html`),
-                    ...item,
+        this.collectBlogIndex = async locale => {
+            const publications = await catalog.listHtml({locale});
+            const items = [];
+            for (const publication of publications) {
+                if (!this.isJournalRoute(publication.route)) continue;
+                const {metadata} = publication;
+                const {year, slug, date, relations} = this.validateJournalPublication({route: publication.route, metadata});
+                const summary = typeof metadata.summary === 'string' ? metadata.summary : metadata.description;
+                const displayDate = typeof metadata.display_date === 'string'
+                    ? metadata.display_date : metadata.date;
+                const sourceImage = typeof metadata.image === 'string' ? metadata.image.trim() : '';
+                const image = sourceImage && !/^(null|undefined)$/i.test(sourceImage)
+                    ? sourceImage : '/img/avatar.jpg';
+                const imageAlt = typeof metadata.image_alt === 'string' ? metadata.image_alt : '';
+                const url = routing.getUrl({locale, route: publication.route});
+                items.push({
+                    slug,
+                    url,
+                    date,
+                    relations,
+                    html: `<li class="blog-item"><a class="card-link" href="${escapeHtml(url)}" aria-label="${escapeHtml(metadata.title)}"></a><img loading="lazy" decoding="async" src="${escapeHtml(image)}" alt="${escapeHtml(imageAlt)}"><div><h2>${escapeHtml(metadata.title)}</h2><p>${escapeHtml(summary)}</p><time datetime="${metadata.date}">${escapeHtml(displayDate)}</time></div></li>`,
+                    year,
                 });
             }
-            return entries;
-        };
-
-        /**
-         * @param {string} locale
-         * @param {string} blogRoot
-         * @param {string[]} years
-         * @returns {Promise<object[]>}
-         */
-        const collectEntriesFromYears = async (locale, blogRoot, years) => {
-            const entries = [];
-            for (const year of years) {
-                const yearPath = path.join(blogRoot, year);
-                entries.push(...await collectEntriesFromYear(locale, year, yearPath));
-            }
-            return entries;
-        };
-
-        /**
-         * Builds journal cards in reverse chronological order.
-         * @param {string} locale
-         * @returns {Promise<object[]>}
-         */
-        this.collectBlogIndex = async function (locale) {
-            const blogRoot = resolveBlogRoot(locale);
-            const yearDirectories = await listYearDirectories(blogRoot);
-            return collectEntriesFromYears(locale, blogRoot, yearDirectories);
+            return items.sort(compareEntries);
         };
 
         /**
@@ -156,60 +110,37 @@ export default class Blog {
             const cutoff = new Date(now);
             cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 1);
             const cutoffDate = cutoff.toISOString().slice(0, 10);
-            return items.filter((item) => item.date >= cutoffDate && !ARCHIVED_ENTRIES.has(item.slug));
+            return items.filter(item => item.date >= cutoffDate && !ARCHIVED_ENTRIES.has(item.slug));
         };
 
         /**
-         * Builds a deliberately small, deterministic projection for a page
-         * that needs recent Journal evidence without becoming the Journal index.
          * @param {string} locale
          * @param {number} [limit]
          * @param {Date} [now]
          * @returns {Promise<object[]>}
          */
-        this.collectRecentBlogEntries = async function (locale, limit = 3, now = new Date()) {
+        this.collectRecentBlogEntries = async (locale, limit = 3, now = new Date()) => {
             const items = await this.collectBlogIndex(locale);
             return this.selectJournalEntries(items, now).slice(0, Math.max(0, limit));
         };
 
         /**
-         * Projects a bounded, deterministic set of genuinely related Events
-         * from the same authored Journal content.
-         *
          * @param {string} locale
          * @param {string|string[]} relationId
          * @param {number} [limit]
          * @returns {Promise<object[]>}
          */
-        this.collectRelatedBlogEntries = async function (locale, relationId, limit = 3) {
+        this.collectRelatedBlogEntries = async (locale, relationId, limit = 3) => {
             const relationIds = Array.isArray(relationId) ? relationId : [relationId];
-            if (!relationIds.length || relationIds.some((id) => !RELATION_ID_PATTERN.test(id))) return [];
+            if (!relationIds.length || relationIds.some(id => !RELATION_IDS.has(id))) return [];
             const items = await this.collectBlogIndex(locale);
-            return items
-                .filter((item) => item.relations.some((relation) => relationIds.includes(relation)))
+            return items.filter(item => item.relations.some(relation => relationIds.includes(relation)))
                 .slice(0, Math.max(0, limit));
-        };
-
-        /**
-         * Finds optional authored relation identifiers for a localized Event.
-         * The relation only identifies what the dated Event concerns; it does
-         * not change the current state owned by the target destination.
-         *
-         * @param {string} locale
-         * @param {string} cleanPath
-         * @returns {Promise<string[]>}
-         */
-        this.collectEntryRelations = async function (locale, cleanPath) {
-            const normalized = (cleanPath || '').replace(/\/+$/, '') || '/';
-            const items = await this.collectBlogIndex(locale);
-            return items.find((item) => item.url === `/${locale}${normalized}`)?.relations || [];
         };
     }
 }
 
 export const __deps__ = Object.freeze({
-    fs: 'node:fs/promises',
-    path: 'node:path',
-    tmplConfig: 'Fl32_Tmpl_Back_Config$',
-    publication: 'App_Back_Web_Markdown_Publication$',
+    catalog: 'Fl32_Cms_Back_Publication_Catalog$',
+    routing: 'Fl32_Cms_Back_Publication_Routing$',
 });

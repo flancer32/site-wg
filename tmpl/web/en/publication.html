@@ -2,7 +2,7 @@
 {% block title %}{{ article.title }}{% endblock %}
 {% block description %}{{ article.description }}{% endblock %}
 {% block html_head_extra %}
-<link rel="alternate" type="text/markdown" href="{{ markdownUrl }}" title="{{ article.title }} (Markdown)">
+<link rel="alternate" type="text/markdown" href="{{ markdownAlternateUrl }}" title="{{ article.title }} (Markdown)">
 {% endblock %}
 {% block content %}
 {% if isLibrary %}
@@ -18,7 +18,7 @@
 </article>
 {% else %}
 <article class="card blog-post">
-    <time datetime="{{ article.date }}">{{ article.display_date or article.date }}</time>
+    {% if article.date %}<time datetime="{{ article.date }}">{{ article.display_date or article.date }}</time>{% endif %}
     {{ article.html | safe }}
 </article>
 {% endif %}

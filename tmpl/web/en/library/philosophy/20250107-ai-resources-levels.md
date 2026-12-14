@@ -1,5 +1,6 @@
 ---
 title: "Habr Publication: How AGI Makes the Smart Richer and Everyone Else Poorer"
+description: "A fictional address from a near-future AGI imagines access to AI resources priced according to users’ intelligence."
 date: 2025-01-07
 ---
 

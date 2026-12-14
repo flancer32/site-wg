@@ -1,5 +1,6 @@
 ---
 title: "Declaración de (No)Dependencias para ESM"
+description: "Presenta una forma de declarar dependencias y no dependencias de ESM para que herramientas y agentes inspeccionen los límites de módulos."
 date: 2026-02-25
 ---
 

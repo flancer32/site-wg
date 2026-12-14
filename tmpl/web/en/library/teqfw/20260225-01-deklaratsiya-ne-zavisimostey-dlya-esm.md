@@ -1,5 +1,6 @@
 ---
 title: "Declaration of (Non)Dependencies for ESM"
+description: "Presents a way to declare ESM dependencies and non-dependencies so tools and agents can inspect module boundaries."
 date: 2026-02-25
 ---
 
