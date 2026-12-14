@@ -11,35 +11,38 @@ import test from 'node:test';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const locales = ['en', 'es', 'ru'];
 
-function reorderProjects(source, locale) {
-    const start = source.indexOf('## <a id="systems-title"></a>');
-    const end = source.indexOf('## <a id="selected-title"></a>');
-    assert.ok(start >= 0 && end > start, `project section boundaries for ${locale}`);
-    const body = source.slice(start, end);
-    const pattern = /^### <a id="(teqcms|pde|adsm|mindstream|teqfw)"><\/a>.*$/gm;
-    const matches = [...body.matchAll(pattern)];
-    const sections = new Map(matches.map((match, index) => {
-        const from = match.index;
-        const to = matches[index + 1]?.index ?? body.length;
-        return [match[1], body.slice(from, to)];
-    }));
-    const added = `### Markdown-only acceptance project ${locale}\n\nAdded through Markdown in the temporary acceptance copy.\n\n`;
-    return source.slice(0, start) + body.slice(0, matches[0].index) +
-        ['pde', 'teqcms', 'adsm', 'teqfw'].map(key => sections.get(key)).join('') + added + source.slice(end);
+function projectsFixture(locale) {
+    return `---\ntitle: "Projects fixture ${locale}"\ndescription: "Isolated publication test."\n---\n\n` +
+        '# Fixture projects\n\n' +
+        '## Collection\n\n' +
+        '### <a id="fixture-alpha"></a>Alpha\n\nFirst fixture project.\n\n' +
+        '### <a id="fixture-beta"></a>Beta\n\nSecond fixture project.\n\n' +
+        '### <a id="fixture-gamma"></a>Gamma\n\nThird fixture project.\n';
 }
 
-function reorderHome(source, locale) {
-    const matches = [...source.matchAll(/^## <a id="(system-title|paths-title|research-title|discover-title)"><\/a>.*$/gm)];
-    const sections = new Map(matches.map((match, index) => {
-        const from = match.index;
-        const to = matches[index + 1]?.index ?? source.length;
-        return [match[1], source.slice(from, to)];
-    }));
-    assert.ok(matches.length >= 3, `Home sections for ${locale}`);
-    const prefix = source.slice(0, matches[0].index);
-    const added = `## Markdown-only acceptance section ${locale}\n\nAdded through Markdown in the temporary acceptance copy.\n\n`;
-    return prefix + ['system-title', 'research-title', 'paths-title']
-        .filter(key => sections.has(key)).map(key => sections.get(key)).join('') + added;
+function editedProjectsFixture(locale) {
+    return `---\ntitle: "Projects fixture ${locale}"\ndescription: "Isolated publication test."\n---\n\n` +
+        '# Fixture projects\n\n' +
+        '## Collection\n\n' +
+        '### <a id="fixture-gamma"></a>Gamma\n\nThird fixture project.\n\n' +
+        `### <a id="fixture-delta"></a>Delta ${locale}\n\nAdded using Markdown only.\n\n` +
+        '### <a id="fixture-alpha"></a>Alpha\n\nFirst fixture project.\n';
+}
+
+function homeFixture(locale) {
+    return `---\ntitle: "Home fixture ${locale}"\ndescription: "Isolated publication test."\n---\n\n` +
+        '# Fixture home\n\n' +
+        '## <a id="fixture-intro"></a>Introduction\n\nIntro fixture.\n\n' +
+        '## <a id="fixture-optional"></a>Optional section\n\nThis section can be removed.\n\n' +
+        '## <a id="fixture-outro"></a>Conclusion\n\nOutro fixture.\n';
+}
+
+function editedHomeFixture(locale) {
+    return `---\ntitle: "Home fixture ${locale}"\ndescription: "Isolated publication test."\n---\n\n` +
+        '# Fixture home\n\n' +
+        '## <a id="fixture-outro"></a>Conclusion\n\nOutro fixture.\n\n' +
+        `## <a id="fixture-added"></a>Added section ${locale}\n\nAdded using Markdown only.\n\n` +
+        '## <a id="fixture-intro"></a>Introduction\n\nIntro fixture.\n';
 }
 
 async function freePort() {
@@ -82,10 +85,10 @@ test('CMS serves valid sources and renders Markdown-driven Home and Projects in 
         for (const locale of locales) {
             const projectsPath = path.join(appRoot, 'tmpl/web', locale, 'projects.md');
             const homePath = path.join(appRoot, 'tmpl/web', locale, 'index.md');
-            const projects = await fs.readFile(projectsPath, 'utf8');
-            const homePage = await fs.readFile(homePath, 'utf8');
-            await fs.writeFile(projectsPath, reorderProjects(projects, locale));
-            await fs.writeFile(homePath, reorderHome(homePage, locale));
+            await fs.writeFile(projectsPath, projectsFixture(locale));
+            await fs.writeFile(homePath, homeFixture(locale));
+            await fs.writeFile(projectsPath, editedProjectsFixture(locale));
+            await fs.writeFile(homePath, editedHomeFixture(locale));
         }
 
         const fixture = path.join(appRoot, 'tmpl/web/en/safety');
@@ -140,9 +143,9 @@ test('CMS serves valid sources and renders Markdown-driven Home and Projects in 
             const projectsResponse = await fetch(`${origin}/${locale}/projects.html`);
             assert.equal(projectsResponse.status, 200, `/${locale}/projects.html`);
             const projectsHtml = await projectsResponse.text();
-            assert.ok(projectsHtml.includes(`Markdown-only acceptance project ${locale}`));
-            assert.ok(!projectsHtml.includes('id="mindstream"'), `${locale} removed project`);
-            assert.ok(projectsHtml.indexOf('id="pde"') < projectsHtml.indexOf('id="teqcms"'), `${locale} project order`);
+            assert.ok(projectsHtml.includes(`id="fixture-delta"`), `${locale} added project`);
+            assert.ok(!projectsHtml.includes('id="fixture-beta"'), `${locale} removed project`);
+            assert.ok(projectsHtml.indexOf('id="fixture-gamma"') < projectsHtml.indexOf('id="fixture-alpha"'), `${locale} project order`);
             assert.ok(projectsHtml.includes('id="teqcms-evidence-title"'), `${locale} derived Journal region`);
 
             const homePath = `/${locale}/index.md`;
@@ -153,9 +156,9 @@ test('CMS serves valid sources and renders Markdown-driven Home and Projects in 
             const homeResponse = await fetch(`${origin}/${locale}/`);
             assert.equal(homeResponse.status, 200, `/${locale}/`);
             const homeHtml = await homeResponse.text();
-            assert.ok(homeHtml.includes(`Markdown-only acceptance section ${locale}`));
-            assert.ok(!homeHtml.includes('id="discover-title"'), `${locale} removed Home section`);
-            assert.ok(homeHtml.indexOf('id="research-title"') < homeHtml.indexOf('id="paths-title"'), `${locale} Home order`);
+            assert.ok(homeHtml.includes(`id="fixture-added"`), `${locale} added Home section`);
+            assert.ok(!homeHtml.includes('id="fixture-optional"'), `${locale} removed arbitrary Home section`);
+            assert.ok(homeHtml.indexOf('id="fixture-outro"') < homeHtml.indexOf('id="fixture-intro"'), `${locale} Home order`);
             assert.ok(homeHtml.includes('property="og:image"'), `${locale} social preview`);
             assert.ok(homeHtml.includes('class="card home-preview"') && homeHtml.includes('class="blog-item"'), `${locale} dynamic Journal preview`);
         }

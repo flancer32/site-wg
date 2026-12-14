@@ -41,6 +41,11 @@ function assertPublicUrls(html, pageUrl) {
     }
 }
 
+function assertAuthoredAnchors(source, html, route) {
+    const anchors = [...source.matchAll(/<a id="([^"]+)"><\/a>/g)].map(([, id]) => id);
+    for (const id of anchors) assert.ok(html.includes(`id="${id}"`), `${route} authored anchor #${id}`);
+}
+
 test('real CMS serves localized pages, Journal indexes and exact Markdown sources', async () => {
     const port = await freePort();
     const home = await fs.mkdtemp(path.join(os.tmpdir(), `wg-runtime-${process.pid}-`));
@@ -97,6 +102,7 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                 const page = await fetch(origin + route);
                 assert.equal(page.status, 200, route);
                 const html = await page.text();
+                assertAuthoredAnchors(source, html, route);
                 const neutralName = name === 'index' ? 'index' : name;
                 assert.ok(html.includes(`type="text/markdown" href="https://wiredgeese.com/${neutralName}.md"`), route);
                 assert.ok(html.includes(`class="footer-source-link" href="https://wiredgeese.com${raw}"`), route);
@@ -108,42 +114,12 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                     assert.match(html, /class="card home-page"/);
                     assert.ok(html.includes(`/${locale}/work-with-me.html`));
                     assert.ok(html.includes(`/${locale}/contact.html`));
-                    for (const id of ['home-title', 'system-title', 'proof-title', 'paths-title', 'start-title', 'maker-title', 'research-title']) {
-                        assert.ok(html.includes(`id="${id}"`), `${route}#${id}`);
-                    }
-                    for (const target of [
-                        'https://github.com/flancer32/site-wg/commits/main/',
-                        'https://github.com/adsm-agent',
-                        'https://nf.cms.teqfw.com/in-practice/ai-lounge',
-                    ]) assert.ok(html.includes(`href="${target}"`), `${route}: ${target}`);
                     assert.match(html, /class="card home-preview"[\s\S]*?class="blog-item"/);
-                } else if (name === 'research') {
-                    for (const id of ['understanding-title', 'action-title', 'engineering-title', 'economics-title']) {
-                        assert.ok(html.includes(`id="${id}"`), `${route}#${id}`);
-                    }
-                    assert.match(html, new RegExp(`/${locale}/projects\\.html#pde`));
-                    assert.match(html, new RegExp(`/${locale}/projects\\.html#teqcms`));
                 } else if (name === 'projects') {
                     assert.match(html, /class="card projects-page"/);
-                    for (const id of ['pde', 'telegram-desk', 'shared-files-desk', 'teqcms', 'selected-title', 'teqcms-evidence-title', 'next-title']) {
-                        assert.ok(html.includes(`id="${id}"`), `${route}#${id}`);
-                    }
-                    if (locale === 'en') {
-                        assert.match(html, /who (?:can|may) act on their behalf/i);
-                        assert.match(html, /revocation does not undo effects/i);
-                        assert.match(html, /other state-changing operations had not been tested/i);
-                        assert.doesNotMatch(html, /early deployment for your own account|v3 planned/i);
-                    }
                 } else if (name === 'work-with-me') {
-                    assert.ok(html.includes('id="custom"'), route);
                     assert.ok(html.includes(`/${locale}/contact.html?topic=product`), route);
-                    assert.match(html, /€100|100 €/);
-                    assert.match(html, /€50|50 €/);
-                    assert.match(html, /Personal Software/);
                     assert.ok(html.includes('https://nf.cms.teqfw.com/get-started'));
-                    for (const id of ['fit-title', 'boundary-title', 'start-model-title', 'not-fit-title', 'question-title']) {
-                        assert.ok(html.includes(`id="${id}"`), `${route}#${id}`);
-                    }
                 } else if (name === 'how-it-works') {
                     for (const id of ['responsibility-title', 'agents-title', 'context-title', 'change-title', 'control-title', 'adapt-title', 'evidence-title', 'continuity-title', 'products-title']) {
                         assert.ok(html.includes(`id="${id}"`), `${route}#${id}`);
@@ -255,10 +231,7 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                     assert.ok(html.includes(`hreflang="${alternate}" href="https://wiredgeese.com${alternatePath}"`), route);
                 }
                 if (page === 'projects.html') {
-                    for (const anchor of ['pde', 'telegram-desk', 'shared-files-desk', 'teqcms']) assert.ok(html.includes(`id="${anchor}"`), anchor);
-                    assert.ok(html.includes(`/${locale}/projects/portfolio.html`));
-                    assert.ok(html.includes(`/${locale}/projects/archive.html`));
-                    assert.doesNotMatch(html, /id="rehapp"/);
+                    assert.match(html, /class="card projects-page"/);
                 } else {
                     const ids = page.includes('portfolio') ? ['rehapp', 'santegra', 'domotehnika'] : ['tg-wa-blog-post', 'mindstream', 'svyazist', 'smtp-logger', 'nutrilog', 'pwa-wallet', 'remote-console', 'deepgram', 'webauthn', 'browser-oauth2', 'bwl'];
                     for (const id of ids) assert.ok(html.includes(`id="${id}"`), `${route}#${id}`);

@@ -6,7 +6,7 @@ The source of [wiredgeese.com](https://wiredgeese.com), a multilingual SSR websi
 
 Authored Markdown and Nunjucks templates live under `tmpl/web/`. Agents edit and translate version-controlled English, Spanish and Russian sources under human direction. TeqCMS publishes Markdown in site mode, renders shared presentations and generates discovery resources. Generated output under `web/` is not an authored source.
 
-Journal articles require a real ISO `date`, `title` and `description`; ordinary pages need no date. Optional article metadata supports localized cards, images and relations. Home and Projects use named Markdown blocks and dedicated presentations; the Journal index has a dedicated presentation for its dynamic archive. Other pages, including the Library and Books indexes, use the shared publication template. Page-specific content is authored in Markdown.
+Journal articles require a real ISO `date`, `title` and `description`; ordinary pages need no date. Optional article metadata supports localized cards, images and relations. Home uses a shared template that renders authored Markdown in source order. Projects and other ordinary publications use the shared publication template, with page CSS where needed. The Journal index has a dedicated presentation for its dynamic archive. Page-specific content is authored in Markdown.
 
 Direct Markdown publications use extensionless canonical HTML URLs; nested indexes use trailing slashes. Existing `.html` and localized raw `.md` addresses remain available. CMS-generated `/sitemap.xml` advertises canonical HTML and available locales; `/llms.txt` lists neutral Markdown identities. Footer MD and Source controls link to the exact localized source when available.
 

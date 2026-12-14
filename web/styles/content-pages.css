@@ -1,7 +1,6 @@
 .home-page,
 .projects-page {
   display: block;
-  max-width: var(--content-reading);
   line-height: 1.68;
 }
 
@@ -13,7 +12,7 @@
 .home-page h1,
 .projects-page h1 {
   max-width: 22ch;
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.1rem;
   font-size: clamp(2.15rem, 3.8vw, 3rem);
   line-height: 1.08;
 }
@@ -21,8 +20,8 @@
 .home-page h2,
 .projects-page h2 {
   max-width: 34ch;
-  margin: clamp(2.5rem, 5vw, 3.5rem) 0 1rem;
-  padding-top: 1.35rem;
+  margin: clamp(2.25rem, 4vw, 3rem) 0 0.9rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--color-line);
   font-size: clamp(1.5rem, 2.5vw, 1.9rem);
   line-height: 1.2;
@@ -31,7 +30,7 @@
 .home-page h3,
 .projects-page h3 {
   max-width: 42ch;
-  margin: 1.9rem 0 0.75rem;
+  margin: 1.6rem 0 0.65rem;
   font-size: clamp(1.18rem, 1.8vw, 1.4rem);
   line-height: 1.3;
 }
@@ -56,15 +55,26 @@
   margin-bottom: 0;
 }
 
+:is(.home-page, .projects-page) > p:has(> a[href*="/work-with-me.html"]) {
+  margin-block: 1.25rem;
+  padding: 1rem 1.15rem;
+  border-left: 3px solid var(--color-brand);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-dark);
+}
+
 .home-preview {
-  display: grid;
-  grid-template-columns: minmax(12rem, 0.72fr) minmax(0, 1.28fr);
-  align-items: start;
-  gap: clamp(1.25rem, 3vw, 2rem);
+  display: block;
+  line-height: 1.5;
 }
 
 .home-preview .section-heading {
-  margin-bottom: 0;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .home-preview .journal-action {
@@ -78,7 +88,11 @@
 }
 
 .projects-page + .current-work-evidence {
-  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  margin-top: 0;
+}
+
+.current-work-evidence {
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 @media (max-width: 50rem) {
