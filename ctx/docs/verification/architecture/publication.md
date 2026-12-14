@@ -15,6 +15,8 @@ Read [Journal and evidence](../../product/journal-and-evidence.md), [architectur
 
 For [composed pages](../../code/web/ssr/page-composition.md#markdown-page-sources), compare each locale’s raw Markdown response to the authored file. Check metadata, heading keys, rendered copy, dynamic lists and the alternate source link on the established HTML route. Missing or malformed sources must not fall through to a different language or template execution.
 
+Verify editable page structure with temporary Markdown-only changes: add a previously unknown project section, remove an existing project and reorder two projects in each maintained locale. Confirm rendered membership and order, raw source, surviving anchors and successful normal build/tests/typecheck without changes to code, styles, templates or tests. Insert, remove and reorder an ordinary Home content section and verify visible membership/order, HTTP 200, metadata and retained dynamic Journal. Restore fixtures afterward. For composition-only evolution use these targeted checks and representative route checks; reuse unchanged migration evidence rather than repeating the full historical inventory audit.
+
 Check that generated `web/` content, indexes, sitemap, and `/llms.txt` match authored sources without becoming their authority. Run `npm test`, `npm run typecheck` and CMS discovery generation where the publication scope changes; inspect the resulting routes and sitemap rather than relying on command exit alone. A historical event may remain accurate while its current status has changed.
 
 **Applicability:** Page, Journal or Library Markdown is authored for a maintained locale.
