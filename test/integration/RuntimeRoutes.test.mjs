@@ -57,6 +57,20 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
         assert.ok(ready, 'CMS did not start');
         const checkedRaw = new Set();
         for (const locale of ['en', 'ru', 'es']) {
+            const query = 'source=legacy%20url&keep=1';
+            const legacyBlog = await fetch(`${origin}/${locale}/blog.html?${query}`, {redirect: 'manual'});
+            assert.equal(legacyBlog.status, 301);
+            assert.equal(legacyBlog.headers.get('location'), `/${locale}/blog/?${query}`);
+            const journal = await fetch(`${origin}/${locale}/blog/?${query}`, {redirect: 'manual', headers: {accept: 'text/html'}});
+            assert.equal(journal.status, 200, 'canonical Journal must not redirect');
+            assert.match(await journal.text(), /journal-archive/);
+            const journalMarkdown = await fetch(`${origin}/${locale}/blog/index.md`);
+            assert.equal(journalMarkdown.status, 200);
+            assert.match(journalMarkdown.headers.get('content-type'), /^text\/markdown/);
+            for (const index of ['library/index.html', 'products/index.html', 'products.html']) {
+                const response = await fetch(`${origin}/${locale}/${index}`, {headers: {accept: 'text/html'}});
+                assert.equal(response.status, 200, `historical index ${locale}/${index}`);
+            }
             for (const name of ['index', 'work-with-me', 'contact', 'about', 'projects', 'research', 'how-it-works']) {
                 const route = '/' + locale + '/' + (name === 'index' ? '' : name + '.html');
                 const raw = '/' + locale + '/' + name + '.md';
@@ -175,6 +189,9 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                 }
             }
         }
+        const neutralBlog = await fetch(`${origin}/blog.html?source=legacy`, {redirect: 'manual'});
+        assert.equal(neutralBlog.status, 301);
+        assert.equal(neutralBlog.headers.get('location'), '/en/blog/?source=legacy');
         for (const locale of ['en', 'ru', 'es']) {
             const files = await collectMarkdownFiles(path.join('tmpl', 'web', locale));
             const pending = files.map(file => {
@@ -239,7 +256,7 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
         const missing = await fetch(`${origin}/en/blog/2026/missing-article.html`);
         assert.equal(missing.status, 404);
         for (const locale of ['en', 'ru', 'es']) {
-            for (const privatePath of ['inc/layout.html', 'inc/nav.html', '404.html']) {
+            for (const privatePath of ['inc/layout.html', 'inc/nav.html', 'publication.html', '404.html']) {
                 const response = await fetch(`${origin}/${locale}/${privatePath}`);
                 assert.equal(response.status, 404, `private template ${locale}/${privatePath}`);
             }

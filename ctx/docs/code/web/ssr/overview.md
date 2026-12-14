@@ -16,19 +16,19 @@ It:
 
 - stores composition templates and canonical page and article Markdown under `tmpl/web/{locale}/`;
 - uses Nunjucks-style inheritance and includes;
-- injects bounded project behavior through `src/Back/Di/Replace/Adapter.js`;
+- injects bounded project behavior through CMS policy and publication-enricher replacements;
 - serves browser output through the CMS runtime;
 - treats light browser JavaScript as enhancement rather than the primary delivery mechanism.
 
 ## Stable SSR Chain
 
-`HTTP request -> continuity redirect -> CMS publication, standalone template or static resource -> CMS localized 404`
+`HTTP request -> continuity redirect -> CMS publication or static resource -> CMS localized 404`
 
 Stable enrichments include locale metadata, route classification, journal-index assembly, and pipeline-level permanent redirects. A redirect map resolves locale-preserving legacy destinations before static or template rendering and responds with HTTP 301; it is never an internal rewrite.
 
 ## Public Families
 
-The existing templates include locale roots, standalone pages, Journal, Library, project and book pages, and historical material. The target semantic families and provisional paths are in [pages](pages.md) and [routes](routes.md). Existing templates may lag this target. All families use the same SSR system and preserve meaningful historical discovery.
+Markdown sources include locale roots, Journal, Library, project and book pages, and historical material. Home, Projects and the Journal index use dedicated presentations; other pages use the shared publication template. The target semantic families and provisional paths are in [pages](pages.md) and [routes](routes.md). All families use the same SSR system and preserve meaningful historical discovery.
 
 ## Product Runtime Boundary
 
@@ -40,4 +40,4 @@ The Agent Orchestration PoC route is removed and redirects to Work with Alex. No
 
 ## CMS Publication Policy
 
-TeqCMS 0.12.1 site mode owns Markdown publication and discovery. The host supplies named-block enrichment, Journal and Library domain projections and an explicit inventory of public standalone HTML resources. Real CLI and HTTP checks verify the complete publication and URL contract.
+TeqCMS 0.12.1 site mode owns Markdown publication and discovery. The host supplies named-block enrichment and Journal and Library domain projections. Internal templates are not directly public resources.

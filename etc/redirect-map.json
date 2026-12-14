@@ -2,6 +2,7 @@
   "/index.html": "/",
   "/contacts.html": "/contact.html",
   "/posts.html": "/about.html",
+  "/blog.html": "/blog/",
   "/products.html": "/products/",
   "/products/chatgpt-telegram.html": "/projects.html",
   "/land/agent-orchestration-poc/": "/work-with-me.html",

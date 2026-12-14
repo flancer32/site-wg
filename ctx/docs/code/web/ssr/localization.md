@@ -10,9 +10,9 @@ Describe locale-aware SSR routes, metadata, shell copy, and locale switching.
 
 ## Supported Locales And URLs
 
-The authored trees are `en`, `ru`, and `es`, each with localized pages and shared includes. Public localized routes use `/{locale}/...`. CMS metadata supplies Markdown canonical and alternate URLs; standalone HTML alternatives reflect actual availability. An English `x-default` is emitted only where valid.
+The authored trees are `en`, `ru`, and `es`, each with localized pages and shared includes. Public localized routes use `/{locale}/...`. CMS metadata supplies Markdown canonical and alternate URLs based on actual availability. An English `x-default` is emitted only where valid.
 
-CMS uses extensionless canonical URLs for direct Markdown publications and trailing slashes for nested indexes and Home. Established `.html` and localized raw `.md` addresses remain reachable. CMS discovery lists neutral Markdown identities in `/llms.txt`; exact-language raw URLs remain available. Library indexes remain localized HTML templates.
+CMS uses extensionless canonical URLs for direct Markdown publications and trailing slashes for nested indexes and Home. Established `.html` and localized raw `.md` addresses remain reachable. CMS discovery lists neutral Markdown identities in `/llms.txt`; exact-language raw URLs remain available. Library indexes are localized Markdown publications.
 
 The layout metadata origin is a validated `TEQ_CMS__BASE_URL` using `http` or `https`, with `https://wiredgeese.com` fallback; request hosts and forwarding headers are not metadata sources.
 

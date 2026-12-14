@@ -10,7 +10,7 @@ Describe the shared SSR shell, its stable regions, and its accessibility baselin
 
 ## Shared Shell
 
-Each locale defines the structural layout under `tmpl/web/{locale}/inc/layout.html`. It owns localized document metadata, canonical and alternate links supplied by CMS publication or the standalone HTML policy, shared assets, a skip link, header, one focusable main region, optional publication-discussion CTA, and footer. The footer keeps the main `@wiredgeese` contact and the Alex Gusev Lab Telegram destination matching the current locale permanently discoverable. Markdown owns page-specific metadata and authored content; presentation templates supply shared interface and narrowly justified composition and assets.
+Each locale defines the structural layout under `tmpl/web/{locale}/inc/layout.html`. It owns localized document metadata, canonical and alternate links supplied by CMS publication, shared assets, a skip link, header, one focusable main region, optional publication-discussion CTA, and footer. The footer keeps the main `@wiredgeese` contact and the Alex Gusev Lab Telegram destination matching the current locale permanently discoverable. Markdown owns page-specific metadata and authored content; presentation templates supply shared interface and narrowly justified composition and assets.
 
 The shell supports brand, navigation, commercial action where required, locale switching, main content, and secondary discovery. Its eventual semantic grouping derives from Product and Architecture, not a Products/Knowledge split. The header remains subject to the navigation model in `navigation.md`.
 
