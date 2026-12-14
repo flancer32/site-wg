@@ -1,19 +1,15 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Bitácora — Alex Gusev{% endblock %}
-{% block description %}Registros de lo que Alex Gusev construye, observa, cambia y aprende al desarrollar software con agentes de IA.{% endblock %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block description %}{{ article.description }}{% endblock %}
 
 {% block html_head_extra %}
 <link rel="stylesheet" href="/styles/blog.css">
+{% if markdownAlternateUrl %}<link rel="alternate" type="text/markdown" href="{{ markdownAlternateUrl }}">{% endif %}
 {% endblock %}
 
 {% block content %}
-<div class="card">
-    <p class="eyebrow">Bitácora</p>
-    <h1>Notas del trabajo en curso</h1>
-    <p class="lead">Registros de lo que construyo, observo, cambio y aprendo al desarrollar software con agentes de IA. Los ensayos y materiales técnicos de consulta están en la <a href="/{{ locale }}/library/">biblioteca</a>.</p>
-    <p>Documentan una práctica en evolución y sus resultados, incluidos supuestos cambiados y fallos relevantes, no una guía genérica para todos los equipos.</p>
-</div>
+<div class="card">{{ article.html | safe }}</div>
 
 <div class="blog-container">
     <details class="journal-archive">

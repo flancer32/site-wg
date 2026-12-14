@@ -1,19 +1,15 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Журнал — Алекс Гусев{% endblock %}
-{% block description %}Записи о том, что Алекс Гусев создаёт, наблюдает, меняет и узнаёт, разрабатывая ПО с ИИ-агентами.{% endblock %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block description %}{{ article.description }}{% endblock %}
 
 {% block html_head_extra %}
 <link rel="stylesheet" href="/styles/blog.css">
+{% if markdownAlternateUrl %}<link rel="alternate" type="text/markdown" href="{{ markdownAlternateUrl }}">{% endif %}
 {% endblock %}
 
 {% block content %}
-<div class="card">
-    <p class="eyebrow">Журнал</p>
-    <h1>Заметки из текущей работы</h1>
-    <p class="lead">Записи о том, что я создаю, наблюдаю, меняю и узнаю, разрабатывая ПО с ИИ-агентами. Большие статьи и материалы, к которым стоит возвращаться, собраны в <a href="/{{ locale }}/library/">библиотеке</a>.</p>
-    <p>Это документация развивающейся практики и её результатов, включая изменившиеся предположения и важные неудачи, а не универсальная инструкция для всех команд.</p>
-</div>
+<div class="card">{{ article.html | safe }}</div>
 
 <div class="blog-container">
     <details class="journal-archive">

@@ -5,23 +5,14 @@ import path from 'node:path';
 import {spawn} from 'node:child_process';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
+import {parseDocument} from 'yaml';
+import {marked} from 'marked';
+import Catalog from '@flancer32/teq-cms/src/Back/Publication/Catalog.mjs';
+import Routing from '@flancer32/teq-cms/src/Back/Publication/Routing.mjs';
+import Source from '@flancer32/teq-cms/src/Back/Publication/Source.mjs';
+import Policy from '../../src/Back/Di/Replace/PublicationPolicy.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const pages = ['index', 'work-with-me', 'contact', 'projects', 'how-it-works', 'about', 'research'];
-
-async function markdownPaths(directory, prefix) {
-    const result = [];
-    for (const entry of await fs.readdir(directory, {withFileTypes: true})) {
-        const file = path.join(directory, entry.name);
-        const route = `${prefix}/${entry.name}`;
-        if (entry.isDirectory()) result.push(...await markdownPaths(file, route));
-        else if (entry.isFile() && entry.name.endsWith('.md')) {
-            const source = await fs.readFile(file, 'utf8');
-            if (!/^llms:\s*false\s*$/m.test(source.split('---')[1] ?? '')) result.push(route);
-        }
-    }
-    return result;
-}
 
 function command(cwd, env, args) {
     return new Promise((resolve, reject) => {
@@ -63,18 +54,19 @@ test('CMS generated llms.txt lists each neutral English Markdown publication onc
         assert.equal(generated.status, 0, `CMS generation failed: ${generated.output}`);
         const content = await fs.readFile(path.join(appRoot, 'web/llms.txt'), 'utf8');
         const listed = content.split(/\r?\n/).filter(line => line.startsWith('- ')).map(line => line.slice(2));
-        const sourceRoutes = (await Promise.all(['blog', 'library'].map(family =>
-            markdownPaths(path.join(appRoot, 'tmpl/web/en', family), `/${family}`)))).flat();
-        for (const name of pages) {
-            const source = path.join(appRoot, 'tmpl/web/en', `${name}.md`);
-            await fs.access(source);
-            sourceRoutes.push(`/${name}`);
-        }
-        const expected = sourceRoutes.map(route => `https://wiredgeese.com${route.replace(/\.md$/, '')}.md`);
-
+        const tmplConfig = {getRootPath: () => appRoot, getAvailableLocales: () => ['en', 'es', 'ru'], getDefaultLocale: () => 'en'};
+        const policy = new Policy();
+        const routing = new Routing({policy, tmplConfig, config: {getPublicationFamilies: () => []}});
+        const source = new Source({fs, path, tmplConfig, routing, policy, parseDocument, marked});
+        const catalog = new Catalog({fs, path, tmplConfig, routing, source});
+        const expected = (await catalog.listNeutral())
+            .filter(item => item.metadata.indexable !== false && item.metadata.llms !== false)
+            .map(item => new URL(routing.getMarkdownUrl({route: item.route}), env.TEQ_CMS__BASE_URL).href).sort();
+        assert.deepEqual(listed, expected, 'Discovery must include the complete eligible neutral corpus');
         assert.equal(listed.length, new Set(listed).size, 'Discovery contains duplicate URLs');
-        assert.deepEqual([...listed].sort(), [...expected].sort());
-        assert.ok(listed.every(url => /^https:\/\/wiredgeese\.com\/(?:(?:blog|library)\/)?[a-z0-9/-]+\.md$/.test(url)));
+        assert.ok(listed.includes('https://wiredgeese.com/about.md'));
+        assert.ok(listed.includes('https://wiredgeese.com/research.md'));
+        assert.ok(listed.every(url => url.startsWith('https://wiredgeese.com/') && url.endsWith('.md')));
         assert.ok(!content.includes('/products/pde/telegram-digest/'), 'llms excludes the digest notice marked llms:false');
     } finally {
         await fs.rm(tempRoot, {recursive: true, force: true});

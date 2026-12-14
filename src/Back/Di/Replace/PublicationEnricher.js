@@ -7,12 +7,7 @@
 
 const PAGE_BLOCK_KEYS = Object.freeze({
     index: ['intro', 'system', 'maker', 'proof', 'paths', 'research', 'discover'],
-    'work-with-me': ['intro', 'fit', 'terms', 'demo', 'custom', 'boundary', 'pde', 'question'],
-    contact: ['intro', 'details', 'next'],
     projects: ['intro', 'systems', 'teqcms', 'pde', 'desks', 'telegram', 'files', 'adsm', 'mindstream', 'teqfw', 'alarisa', 'selected', 'next'],
-    'how-it-works': ['intro', 'responsibility', 'agents', 'context', 'change', 'control', 'systems', 'adapt', 'evidence', 'continuity', 'products'],
-    about: ['intro', 'bio', 'motivation', 'business'],
-    research: ['intro', 'understanding', 'action', 'engineering', 'economics', 'continue'],
 });
 
 /** @param {string} route @param {string} locale @param {Record<string, Fl32_Cms_Back_Publication_Block>} page @returns {void} */
@@ -42,7 +37,7 @@ export default class PublicationEnricher {
         this.enrich = async ({req, publication, data}) => {
             const {locale, route, metadata: publicationMeta, markdown, html} = publication;
             const pageRoute = new Set([
-                'index', 'work-with-me', 'contact', 'projects', 'how-it-works', 'about', 'research',
+                'index', 'projects',
             ]).has(route);
             const page = pageRoute ? blocks.project({markdown}) : undefined;
             if (pageRoute) validatePageBlocks(route, locale, page);
@@ -75,6 +70,11 @@ export default class PublicationEnricher {
                     journalRelations: blog.validateJournalPublication({route, metadata: publicationMeta}).relations,
                 } : {}),
             };
+
+            if (route === 'blog/index') {
+                const archive = await blog.collectBlogIndex(locale);
+                result.blogIndex = {items: blog.selectJournalEntries(archive), archive};
+            }
 
             if (route === 'index') {
                 const previewLocale = locale || tmplConfig.getDefaultLocale();

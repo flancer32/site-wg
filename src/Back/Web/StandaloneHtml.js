@@ -6,19 +6,6 @@
  */
 
 const PAGES = Object.freeze([
-    {template: 'blog.html', path: '/blog/'},
-    {template: 'books/browser-as-operating-system.html', path: '/books/browser-as-operating-system.html'},
-    {template: 'library/index.html', path: '/library/'},
-    {template: 'products/index.html', path: '/products/'},
-    {template: 'projects/alarisa.html', path: '/projects/alarisa.html'},
-    {template: 'projects/archive.html', path: '/projects/archive.html'},
-    {template: 'projects/cases/20230123-01-browser-oauth2.html', path: '/projects/cases/20230123-01-browser-oauth2.html'},
-    {template: 'projects/cases/20230310-01-deepgram-pwa.html', path: '/projects/cases/20230310-01-deepgram-pwa.html'},
-    {template: 'projects/cases/20230519-01-publickeycredential.html', path: '/projects/cases/20230519-01-publickeycredential.html'},
-    {template: 'projects/custom-gpt/solo-teqfw-guide-dto.html', path: '/projects/custom-gpt/solo-teqfw-guide-dto.html'},
-    {template: 'projects/custom-gpt/solo-teqfw-guide-enum.html', path: '/projects/custom-gpt/solo-teqfw-guide-enum.html'},
-    {template: 'projects/portfolio.html', path: '/projects/portfolio.html'},
-    {template: 'projects/remote-console/20220318-01-log-monitoring.html', path: '/projects/remote-console/20220318-01-log-monitoring.html'},
 ]);
 
 export default class StandaloneHtml {

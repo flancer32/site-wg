@@ -8,10 +8,10 @@
 
 Record current durable architecture decisions and relevant rationale, refining product authority. Git preserves superseded decisions.
 
-## Decision 17: Author Main Page Copy In Markdown
+## Decision 17: Author Page Content In Markdown
 
-- **Decision:** retain localized SSR templates for composition and controls. Use the [page sources](../code/web/ssr/page-composition.md) for prose and metadata. This extends the Markdown boundary in Decision 13 to the seven main destinations.
-- **Reasoning:** agents can review and edit copy directly. Readers can compare the source with the page. Templates still handle layout, stable anchors and dynamic Journal lists without maintaining a second copy.
+- **Decision:** use localized Markdown as the authored source of page-specific content and metadata; HTML is derived. Prefer the shared template and styles, then named blocks and individual CSS, then dedicated templates only for demonstrated composition or functional needs. Standalone HTML is exceptional where Markdown has no useful equivalent. Shared interface chrome and localized interface labels may remain in templates. See [page composition](../code/web/ssr/page-composition.md).
+- **Reasoning:** shared presentation reduces duplication while readable sources preserve reviewability. Existing CMS capabilities provide composition without a new layout engine.
 
 ## Decision 13: Publish The Journal From Canonical Markdown
 
@@ -21,8 +21,8 @@ Record current durable architecture decisions and relevant rationale, refining p
 
 ## Decision 14: Publish Library Articles From Localized Markdown
 
-- **Decision:** author every Library article in locale-specific Markdown. Render through the shared SSR layout, retain established `.html` access and expose the matching raw `.md` route in English, Russian, and Spanish. Keep Library indexes and shared composition as Nunjucks templates; preserve specialized elements as raw HTML inside Markdown where needed.
-- **Rejected alternatives:** duplicate authored HTML and Markdown, remove established human URLs, convert collection indexes into Markdown, or publish only one locale's durable knowledge to agents.
+- **Decision:** author every Library article in locale-specific Markdown. Render through the shared SSR layout, retain established `.html` access and expose the matching raw `.md` route in English, Russian, and Spanish. Use shared composition and preserve specialized elements as raw HTML inside Markdown where needed.
+- **Rejected alternatives:** duplicate authored HTML and Markdown, remove established human URLs, or publish only one locale's durable knowledge to agents.
 - **Reasoning:** Library articles are durable explanatory material that benefits from agent-friendly editing and direct machine reading in each maintained language. Localized sources preserve the site's human-language parity while derived HTML retains established URL access and the shared shell.
 
 ## Decision 16: Keep Telegram Digests In Their Source Channel

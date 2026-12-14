@@ -26,7 +26,7 @@ function render(locale, template, context = {}) {
 
 test('Each locale exposes the main Telegram contact and its matching language channel', async () => {
     for (const locale of locales) {
-        const contact = render(locale, 'contact.html');
+        const contact = await fs.readFile(path.join(root, 'tmpl/web', locale, 'contact.md'), 'utf8');
         const footer = render(locale, 'inc/footer.html');
 
         for (const [name, url] of Object.entries({main: channels.main, [locale]: channels[locale]})) {
@@ -75,7 +75,7 @@ test('Publication discussion CTA follows the page locale', () => {
 test('Telegram channel links use safe external-link attributes', async () => {
     for (const locale of locales) {
         const [contact, footer] = await Promise.all([
-            fs.readFile(path.join(root, 'tmpl/web', locale, 'contact.html'), 'utf8'),
+            fs.readFile(path.join(root, 'tmpl/web', locale, 'contact.md'), 'utf8'),
             fs.readFile(path.join(root, 'tmpl/web', locale, 'inc/footer.html'), 'utf8'),
         ]);
 

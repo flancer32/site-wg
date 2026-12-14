@@ -10,12 +10,8 @@ export default class PublicationPolicy {
     constructor() {
         const presentations = new Map([
             ['index', 'index.html'],
-            ['work-with-me', 'work-with-me.html'],
-            ['contact', 'contact.html'],
+            ['blog/index', 'blog.html'],
             ['projects', 'projects.html'],
-            ['how-it-works', 'how-it-works.html'],
-            ['about', 'about.html'],
-            ['research', 'research.html'],
         ]);
         /** @returns {Fl32_Cms_Back_Publication_Policy_Mode} */
         this.getMode = () => 'site';

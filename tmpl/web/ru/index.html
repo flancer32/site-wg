@@ -29,10 +29,6 @@
         <p class="eyebrow">Wired Geese · Алекс Гусев</p>
         <h1 id="home-title">{{ page.intro.title }}</h1>
         <div class="lead">{{ page.intro.html | safe }}</div>
-        <div class="hero-links">
-            <a class="button-primary" href="/{{ locale }}/work-with-me.html">Что можно заказать</a>
-            <a class="button-secondary" href="/{{ locale }}/contact.html">Написать мне</a>
-        </div>
     </section>
 
     <section class="home-section" aria-labelledby="system-title">
@@ -52,10 +48,6 @@
     <section class="home-section" aria-labelledby="paths-title">
         <h2 id="paths-title">{{ page.paths.title }}</h2>
         <div id="start-title">{{ page.paths.html | safe }}</div>
-        <div class="hero-links">
-            <a class="button-primary" href="/{{ locale }}/contact.html?topic=product">Обсудить идею</a>
-            <a class="button-secondary" href="/{{ locale }}/how-it-works.html">Как я работаю</a>
-        </div>
     </section>
 
     {% if recentJournal and recentJournal.items.length %}

@@ -1,7 +1,7 @@
 # SSR Page Composition
 
 - Path: `ctx/docs/code/web/ssr/page-composition.md`
-- Changed: `20261212`
+- Changed: `20261214`
 
 Locale `inc/layout.html`, `inc/nav.html`, and `inc/footer.html` form a shared SSR shell. Home follows the [product-authorized attention order](../../../product/website.md) as refined by [Home](pages/home.md). A readily reachable offer or contact link can be present in the shell independently of that order.
 
@@ -9,6 +9,8 @@ Present capabilities in ordinary language before named technologies and progress
 
 ## Markdown Page Sources
 
-Home, Work with Me, Contact, About, How I Work, Research and Projects each use a Markdown file beside the locale template. The file owns title and description in front matter, visible headings, prose and inline links. Use locale-specific paths directly. Keep the text readable without template execution.
+Markdown owns page-specific authored information, including prose, meaningful images and alternative text, links, calls to action and contact or commercial facts. Keep locale-specific sources readable without template execution. HTML is derived from these sources; shared interface chrome and localized interface labels may remain in templates.
 
-A plain heading ends with a stable comment key such as `## My story <!-- bio -->`. The first heading uses `intro`. Each key identifies one block of text up to the next keyed heading. Preserve keys across translations and match them to the template. Templates place headings and rendered blocks, controls, anchors and dynamic lists. Changes to ordinary prose need only the Markdown source.
+Prefer the shared publication template and common styles. Where needed, use semantic named blocks with individual CSS in the shared template. A dedicated Nunjucks template requires a demonstrated composition or functionality need; standalone HTML is exceptional when there is no useful Markdown equivalent. Use existing TeqCMS Blocks and dependency injection rather than introducing a page builder, metadata language or general layout engine. Preserve meaningful anchors, navigation, dynamic behavior, assets, accessibility and established URLs across locales.
+
+Where named blocks are necessary, stable heading comment keys identify blocks and remain consistent across translations. Templates may place blocks, controls, anchors and dynamic lists without duplicating authored content. An ordinary Markdown page must pass the complete publication build without changes to application code, templates or tests.

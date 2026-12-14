@@ -74,7 +74,7 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                 assert.ok(html.includes(`class="footer-source-link" href="https://wiredgeese.com${raw}"`), route);
                 const canonicalRoute = name === 'index' ? `/${locale}/` : `/${locale}/${name}`;
                 assert.ok(html.includes(`rel="canonical" href="https://wiredgeese.com${canonicalRoute}"`), route);
-                const title = source.match(/^# (.+) <!-- intro -->/m)[1];
+                const title = source.match(/^# (.+?)(?: <!-- intro -->)?$/m)[1];
                 assert.ok(html.includes('>' + title + '</h1>'), route);
                 assert.doesNotMatch(html, /<!-- intro -->/);
                 if (name === 'index') {
@@ -92,7 +92,9 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                     assert.ok(html.indexOf('id="paths-title"') < html.indexOf('id="research-title"'), route);
                     assert.match(html, /class="home-section home-preview"[\s\S]*?class="blog-item"/);
                 } else if (name === 'research') {
-                    assert.equal((html.match(/<section class="home-section"/g) ?? []).length, 4, `${route}: research questions`);
+                    for (const id of ['understanding-title', 'action-title', 'engineering-title', 'economics-title']) {
+                        assert.ok(html.includes(`id="${id}"`), `${route}#${id}`);
+                    }
                     assert.match(html, new RegExp(`/${locale}/projects\\.html#pde`));
                     assert.match(html, new RegExp(`/${locale}/projects\\.html#teqcms`));
                 } else if (name === 'projects') {
@@ -200,7 +202,12 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                     assert.match(html, /<title>[^<]+<\/title>/, canonical);
                     assert.ok(html.includes(`rel="canonical" href="https://wiredgeese.com${canonical}"`), canonical);
                     const neutral = route.replace(/^\/(en|ru|es)\//, '/');
-                    assert.ok(html.includes(`type="text/markdown" href="https://wiredgeese.com${neutral}"`), canonical);
+                    const neutralResponse = await fetch(origin + neutral, {headers: {accept: 'text/markdown'}});
+                    if (neutralResponse.status === 200) {
+                        assert.ok(html.includes(`type="text/markdown" href="https://wiredgeese.com${neutral}"`), canonical);
+                    } else {
+                        assert.doesNotMatch(html, /<link rel="alternate" type="text\/markdown"/);
+                    }
                     assert.match(html, /<body[^>]*>[\s\S]*?\S[\s\S]*<\/body>/, canonical);
                 }));
             }
@@ -211,11 +218,10 @@ test('real CMS serves localized pages, Journal indexes and exact Markdown source
                 const response = await fetch(origin + route, {headers: {accept: 'text/html'}});
                 assert.equal(response.status, 200, route);
                 const html = await response.text();
-                const canonicalPath = page === 'projects.html' ? `/${locale}/projects` : route;
+                const canonicalPath = route.slice(0, -'.html'.length);
                 assert.ok(html.includes(`<link rel="canonical" href="https://wiredgeese.com${canonicalPath}">`));
                 for (const alternate of ['en', 'ru', 'es']) {
-                    const alternatePath = page === 'projects.html'
-                        ? `/${alternate}/projects` : `/${alternate}/${page}`;
+                    const alternatePath = `/${alternate}/${page.slice(0, -'.html'.length)}`;
                     assert.ok(html.includes(`hreflang="${alternate}" href="https://wiredgeese.com${alternatePath}"`), route);
                 }
                 if (page === 'projects.html') {

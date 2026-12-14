@@ -2,7 +2,7 @@
 {% block title %}{{ article.title }}{% endblock %}
 {% block description %}{{ article.description }}{% endblock %}
 {% block html_head_extra %}
-<link rel="alternate" type="text/markdown" href="{{ markdownAlternateUrl }}" title="{{ article.title }} (Markdown)">
+{% if markdownAlternateUrl %}<link rel="alternate" type="text/markdown" href="{{ markdownAlternateUrl }}" title="{{ article.title }} (Markdown)">{% endif %}
 {% endblock %}
 {% block content %}
 {% if isLibrary %}

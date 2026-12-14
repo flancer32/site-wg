@@ -1,19 +1,15 @@
 {% extends "inc/layout.html" %}
 
-{% block title %}Journal — Alex Gusev{% endblock %}
-{% block description %}Records of what Alex Gusev builds, observes, changes, and learns while developing software with AI agents.{% endblock %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block description %}{{ article.description }}{% endblock %}
 
 {% block html_head_extra %}
 <link rel="stylesheet" href="/styles/blog.css">
+{% if markdownAlternateUrl %}<link rel="alternate" type="text/markdown" href="{{ markdownAlternateUrl }}">{% endif %}
 {% endblock %}
 
 {% block content %}
-<div class="card">
-    <p class="eyebrow">Journal</p>
-    <h1>Notes from active work</h1>
-    <p class="lead">Records of what I build, observe, change, and learn while developing software with AI agents. Longer essays and technical reference material live in the <a href="/{{ locale }}/library/">library</a>.</p>
-    <p>These entries document an evolving practice and its results, including changed assumptions and failures where they matter—not a generic guide for how every team should work.</p>
-</div>
+<div class="card">{{ article.html | safe }}</div>
 
 <div class="blog-container">
     <details class="journal-archive">

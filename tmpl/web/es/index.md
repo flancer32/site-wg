@@ -7,6 +7,8 @@ description: "Así desarrollo software con agentes de IA. Puedo crear para ti un
 
 Soy Alex Gusev. Desarrollo este sitio con agentes de IA y sigo averiguando qué más puedo delegar en ellos. Puedo crear una web que actualices por chat o desarrollar una aplicación y encargarme de los cambios.
 
+[Qué puedes encargarme](/es/work-with-me.html) · [Escríbeme](/es/contact.html)
+
 ## Lo que he hecho con IA hasta ahora <!-- system -->
 
 ### El primer ejemplo lo tienes delante <!-- maker -->
@@ -21,15 +23,23 @@ Después de una charla en AI Lounge le pedí a ChatGPT que añadiera una secció
 
 Puedes [leer lo que le pedí](https://nf.cms.teqfw.com/in-practice/ai-lounge) y [ver la sección](https://nf.cms.teqfw.com/in-practice). Ambas páginas están en inglés.
 
+
+
+
 ## Qué puedo hacer por ti <!-- paths -->
 
 **¿Aún no tienes sitio web?** [La puesta en marcha de tu primer sitio](/es/work-with-me.html) cuesta 100 € para los tres primeros clientes del piloto. Para comprobar que funciona, le pides un cambio a la IA y lo revisas en la página publicada.
 
 **¿Tienes una idea para una aplicación o un servicio?** Puedo [desarrollarla contigo](/es/work-with-me.html#custom) y, si lo acordamos, encargarme también de las actualizaciones. Puedes dejar en mis manos el trabajo con los agentes de IA.
 
+[Cuéntame tu idea](/es/contact.html?topic=product) · [Cómo trabajo](/es/how-it-works.html)
+
 ## ¿Qué más puedo hacer con IA? <!-- research -->
 
 ¿Qué parte de mi trabajo puedo delegar sin dejar de comprobar yo mismo el resultado? Es algo que investigo en [mis proyectos](/es/projects.html). Aquí te cuento [qué intento averiguar](/es/research.html).
+
+
+
 
 ## Más sobre mi trabajo <!-- discover -->
 
